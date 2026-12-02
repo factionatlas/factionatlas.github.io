@@ -49,3 +49,11 @@
 /* Homepage hero: #search also has the legacy .search-big class. */
 #search.search-big{display:block;max-width:46rem}
 #search.search-big .atlas-search{margin:1.4rem 0 .5rem;max-width:46rem}
+
+/* Background facets on /search/ (appear when the Pagefind index has the filters) */
+.atlas-facets{margin:.65rem 0 0;font:.88rem/1.4 var(--f-ui)}
+.atlas-facets[hidden]{display:none}
+.atlas-facets summary{cursor:pointer;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.atlas-facet-grid{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin:.55rem 0 0}
+.atlas-facet-grid label{display:flex;flex-direction:column;gap:.2rem;color:var(--muted);font-weight:500;font-size:.8rem}
+.atlas-facet-grid select{font:500 .9rem var(--f-ui);padding:.3rem .5rem;border:1.5px solid var(--strong);border-radius:6px;background:var(--surface);color:var(--text);min-width:11rem}

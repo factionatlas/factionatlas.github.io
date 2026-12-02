@@ -1,8 +1,11 @@
 // Faction Atlas: interactive faction map (/map/), one view: the descent tree. ES module, no third-party requests.
 // Data: map/graph.json (v2). Library: assets/vendor/cytoscape.min.js. The browser draws every box and line from the data.
-// The drawing rules are a port of the layered faction chart: rows are generations (one below the deepest parent),
-// pre-1900 historical factions sit in a shaded band across the top, and living factions (including post-1900 defunct ones) sit below in columns
-// (left, center, outside, the right). A faction's wings are packed inside its box in a compact grid, lines run with
+// The drawing rules come from the shared layout (graph.layout and each node's x, y, w, h, start year).
+// The vertical axis is years, not generations, on one continuous timeline (decades until 1950, years after).
+// A light taupe wash and a small Historical label mark the years before 1950; they are not a hard section.
+// Wings sit inside their parent box; a parent box starts at its earliest member and spans downward.
+// Factions that ended before 1950, and later defunct factions, are drawn in grey. Left, center, and the right
+// are packed the same way. Lines run with
 // right-angle turns through the gaps between boxes (routed in the browser, see "line routing"), colours are the
 // chart's branch colours.
 const ROOT = document.getElementById("atlas-map");
@@ -16,14 +19,14 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const status = $("#map-status");
 const LAYER_WORD = { coalition: "Coalition", alignment: "Alignment", organization: "Organization", other: "Other" };
 const SPEC_WORD = { left: "Left", "center-left": "Center-left", center: "Center", "center-right": "Center-right", right: "Right",
-  outside_right: "Outside left, center and right", historical: "Pre-1900 camp", nonpolitical: "Non-political", none: "Not recorded" };
+  historical: "Ended before 1950", nonpolitical: "Non-political", none: "Not recorded" };
 const LEVEL_WORD = { alliance: "Alliance", friendly: "Friendly", neutral: "Neutral", feuding: "Feuding", hostile: "Hostile" };
 const LEVEL_COLOR = { alliance: "#2e7d32", friendly: "#43a047", neutral: "#8a8a8a", feuding: "#e67e22", hostile: "#c62828" };
 
 // ---------- chart geometry (model units: chart units x 100) ----------
-const BW = 120, BH = 70, PADX = 20, TH = 40, PADB = 20, VG = 28, HG = 28, UG = 60, GUT = 80, SIDEW = 320, BANDGAP = 40;
-const BANDS = ["left", "center", "out", "right"];   // living columns; pre-1900 historical sit in a top band, not a side column
-const BAND_WORD = { left: "Left", center: "Center", out: "Outside left, center and right", hist: "HISTORICAL MOVEMENTS",
+const BW = 120, BH = 70, PADX = 20, TH = 40, PADB = 20, VG = 28, HG = 28, UG = 60, GUT = 80, BANDGAP = 40;
+const BANDS = ["left", "center", "right"];   // living columns, same packing; pre-1950 historical sit in the decade band
+const BAND_WORD = { left: "Left", center: "Center", hist: "Historical",
   right: "Right" };
 const HIST_HEAD = 64, HIST_GUT = 36, HIST_LABW = 210, HIST_GAP = 24;   // tighter packing inside the historical band
 const SPC = "#c2189b";
@@ -171,11 +174,11 @@ function fitLabel(n, extra) {   // box label: wrap by measured width, break a lo
 }
 
 // ---------- graph helpers ----------
-const isLineage = e => e.type !== "relation";
+const isLineage = e => e.type !== "relation" && e.type !== "joined" && e.type !== "lifeline";
 function closure(id, map) { const seen = new Set(), st = [id]; while (st.length) for (const x of map.get(st.pop()) || []) if (!seen.has(x)) { seen.add(x); st.push(x); } return seen; }
 const ancestorsOf = id => closure(id, lparents), descendantsOf = id => closure(id, lkids);
 function treeSize(id) { let n = 0; for (const k of kidsT.get(id) || []) n += 1 + treeSize(k); return n; }
-function edgeKey(e) { return e.type === "relation" ? `r|${e.s}|${e.t}|${e.level}` : `l|${e.s}|${e.t}`; }
+function edgeKey(e) { return e.type === "relation" ? `r|${e.s}|${e.t}|${e.level}` : e.type === "lifeline" ? `life|${e.s}` : e.type === "joined" ? `j|${e.s}|${e.t}` : `l|${e.s}|${e.t}`; }
 function reveal(id) { for (let x = byId.get(id).tp; x; x = byId.get(x).tp) expanded.add(x); }
 
 function visibleSet() {
@@ -184,152 +187,37 @@ function visibleSet() {
   return V;
 }
 
-// ---------- layout (port of the chart's band, row, flow and box packing) ----------
-// Pre-1900 historical factions (n.hist) are packed in a full-width shaded band at the top, still in
-// generation order (parents above children). Living factions, including post-1900 defunct ones
-// (n.defunct), are packed below in the left / center / outside / right columns. A living or defunct
-// child of a deep historical chain starts in the living area, one generation below its deepest parent
-// relative to other living rows (empty historical-only generations are not kept as gaps). A pre-1900
-// child of a living parent stays in the historical band, usually near its bottom, so that line may run upward.
+// ---------- layout (shared year-axis positions from graph.layout) ----------
+// Every box uses the x, y, width and height written by the shared layout.
+// Families stay grouped: wings sit inside the parent box, and a parent box
+// starts at its own founding year and spans downward, with each box's top at
+// its start year. A light taupe wash marks the years before 1950. Left, center
+// and right are packed the same way. Expanding or collapsing a branch hides
+// descendants but does not move the boxes, so the open map stays in step with the chart.
 function layout(V) {
-  const aspect = cy ? Math.max(0.45, Math.min(2.4, cy.width() / Math.max(cy.height(), 1))) : 1.6;
-  const sameRegion = (a, b) => !!byId.get(a).hist === !!byId.get(b).hist;
-  const nested = id => (kidsT.get(id) || []).filter(k => V.has(k) && byId.get(k).nest === id && sameRegion(id, k) && expanded.has(id))
-    .sort((a, b) => byId.get(a).ox - byId.get(b).ox || byId.get(a).label.localeCompare(byId.get(b).label));
-  const SZ = new Map();
-  function flow(items, lim, gap) {
-    const L = [[]]; let w = 0;
-    for (const it of items) { if (L[L.length - 1].length && w + gap + it.w > lim) { L.push([]); w = 0; } w += (L[L.length - 1].length ? gap : 0) + it.w; L[L.length - 1].push(it); }
-    return L.filter(l => l.length);
-  }
-  function size(f, lim) {
-    const ks = nested(f);
-    if (!ks.length) { const s = { w: BW, h: BH }; SZ.set(f, s); return s; }
-    const it = ks.map(g => ({ id: g, ...size(g, lim - 2 * PADX) }));
-    const A = it.reduce((a, i) => a + (i.w + HG) * (i.h + VG), 0);
-    const tw = Math.max(Math.max(...it.map(i => i.w)), BW * 1.6, Math.sqrt(A * 1.8));   // compact grid, about 1.8:1 (chart)
-    const L = flow(it, Math.min(lim - 2 * PADX, tw), HG);
-    const w = Math.max(BW * 1.6, Math.max(...L.map(l => l.reduce((a, i) => a + i.w, 0) + HG * (l.length - 1)))) + 2 * PADX;
-    const h = TH + L.reduce((a, l) => a + Math.max(...l.map(i => i.h)), 0) + VG * (L.length - 1) + PADB;
-    const s = { w, h, L }; SZ.set(f, s); return s;
-  }
+  const L = G.layout;
   const P = new Map(), BOX = new Map();
-  function place(f, x0, yt) {
-    const s = SZ.get(f);
-    if (!s.L) { P.set(f, { x: x0 + BW / 2, y: yt + BH / 2 }); return; }
-    BOX.set(f, { x0, yt, w: s.w, h: s.h });
-    let yy = yt + TH;
-    s.L.forEach((l, k) => {
-      const lw = l.reduce((a, i) => a + i.w, 0) + HG * (l.length - 1); let xx = x0 + (s.w - lw) / 2; yy += k ? VG : 0;
-      for (const i of l) { place(i.id, xx, yy); xx += i.w + HG; }
-      yy += Math.max(...l.map(i => i.h));
-    });
+  if (!L) return { P, BOX, X0: {}, caps: {}, CAP: 0, bandsUsed: [], rowY: [], histRowY: [],
+    hasHist: false, histBottom: 0, histWidth: 800, liveTop: 0, bottom: 800, width: 800, ticks: [] };
+  for (const n of G.nodes) {
+    if (!V.has(n.id) || n.x == null) continue;
+    const w = n.w, h = n.h;
+    P.set(n.id, { x: n.cx != null ? n.cx : n.x + w / 2, y: n.cy != null ? n.cy : n.y + h / 2 });
+    BOX.set(n.id, { x0: n.x, yt: n.y, w, h });
   }
-  const bandRank = id => { const b = byId.get(id).band, i = ["left", "center", "out", "hist", "right"].indexOf(b); return i < 0 ? 3 : i; };
-  const byOx = (p, q) => bandRank(p) - bandRank(q) || byId.get(p).ox - byId.get(q).ox || byId.get(p).label.localeCompare(byId.get(q).label);
-  const tops = [...V].filter(id => {
-    const n = byId.get(id);
-    if (!n.nest || !V.has(n.nest)) return true;
-    return !!n.hist !== !!byId.get(n.nest).hist;   // a pre-1900 / living pair is not packed inside one box
-  });
-  const histTops = tops.filter(id => byId.get(id).hist);
-  const liveTops = tops.filter(id => !byId.get(id).hist);
-  const bandsUsed = BANDS.filter(b => liveTops.some(id => byId.get(id).band === b));
-  // capacity of the right band: wide enough that the whole drawing roughly matches the canvas shape
-  const rightTops = liveTops.filter(id => byId.get(id).band === "right");
-  let area = 0; for (const id of rightTops) { const s = size(id, 1e9); area += (s.w + UG) * (s.h + GUT); }
-  const maxW = Math.max(BW, ...rightTops.map(id => SZ.get(id).w), BW);
-  const sideW = bandsUsed.filter(b => b !== "right").length * (SIDEW + BANDGAP);
-  // first guess from the area, then widen until the drawing's shape is close to the canvas shape (rows are fixed by
-  // generation, so a tall drawing needs a wider right band, not more rows)
-  // never wider than the widest generation laid out on one line
-  const natural = Math.max(maxW, ...[...new Set(rightTops.map(id => byId.get(id).row))].map(r => {
-    const ws = rightTops.filter(id => byId.get(id).row === r).map(id => SZ.get(id).w); return ws.reduce((a, w) => a + w, 0) + UG * Math.max(0, ws.length - 1); }), maxW);
-  let CAP = Math.max(maxW, Math.min(natural, 6000, Math.sqrt(Math.max(area, 1) * aspect)));
-  for (let it = 0; it < 4; it++) {
-    const H = passHeight(CAP);
-    const want = Math.max(maxW, Math.min(natural, 6000, H * aspect - sideW - 2 * PADX));
-    if (Math.abs(want - CAP) < 0.08 * CAP) break;
-    CAP = want;
-  }
-  return pass(CAP);
-  function passHeight(cap) { return pass(cap).bottom; }
-  function hintX(id, X0, CAP, width) {
-    const b = byId.get(id).band;
-    if (b === "right" && X0.right != null) return X0.right + PADX + CAP / 2;
-    if (X0[b] != null) return X0[b] + SIDEW / 2;
-    if (b === "hist" && X0.right != null) return Math.max(HIST_LABW, X0.right - BANDGAP);
-    return width / 2;
-  }
-  function packAcross(ids, x0, width, y, lim, X0, CAP) {
-    const ns = ids.slice().sort(byOx);
-    const inner = Math.max(lim, BW);
-    const L = flow(ns.map(id => ({ id, ...size(id, inner) })), inner, UG);
-    let yy = y, bottom = y + BH;
-    for (const l of L) {
-      const lw = l.reduce((a, i) => a + i.w, 0) + UG * (l.length - 1);
-      const mean = l.reduce((a, i) => a + hintX(i.id, X0, CAP, x0 + width), 0) / l.length;
-      let xx = mean - lw / 2;
-      xx = Math.max(x0, Math.min(xx, x0 + width - lw));
-      for (const i of l) { place(i.id, xx, yy); xx += i.w + UG; }
-      const rowH = Math.max(...l.map(i => i.h));
-      yy += rowH + 16;
-      bottom = Math.max(bottom, yy - 16);
-    }
-    return bottom;
-  }
-  function pass(CAP) {
-  P.clear(); BOX.clear();
-  const X0 = {}; let x = 0;
-  for (const b of bandsUsed) { X0[b] = x; x += (b === "right" ? CAP + 2 * PADX : SIDEW) + BANDGAP; }
-  const liveWidth = Math.max(x - BANDGAP, SIDEW);
-  const histX0 = HIST_LABW, histInner = Math.max(liveWidth - HIST_LABW - PADX, BW * 3);
-  const histRowY = [];
-  let y = 8;
-  let histBottom = 0;
-  if (histTops.length) {
-    y = HIST_HEAD;
-    const hRows = [...new Set(histTops.map(id => byId.get(id).row))].sort((a, b) => a - b);
-    for (const r of hRows) {
-      const inRow = histTops.filter(id => byId.get(id).row === r);
-      histRowY.push({ r, y });
-      const bottom = packAcross(inRow, histX0, histInner, y, histInner, X0, CAP);
-      y = bottom + HIST_GUT;
-    }
-    histBottom = y - HIST_GUT / 2;
-    y = histBottom + HIST_GAP + 36;   // a short unshaded gap, then room for living-column headings
-  } else {
-    y = 60;
-  }
-  const liveTop = y;
-  const rowY = [];
-  const rows = [...new Set(liveTops.map(id => byId.get(id).row))].sort((a, b) => a - b);
-  for (const r of rows) {
-    const inRow = liveTops.filter(id => byId.get(id).row === r);
-    let bottom = y + BH;
-    for (const b of bandsUsed) {
-      const ns = inRow.filter(id => byId.get(id).band === b).sort((p, q) => byId.get(p).ox - byId.get(q).ox || byId.get(p).label.localeCompare(byId.get(q).label));
-      if (!ns.length) continue;
-      if (b !== "right") {   // two-column grid inside a side band (chart _side)
-        ns.forEach((id, k) => { size(id, SIDEW); const cx = X0[b] + SIDEW * (k % 2 ? 0.73 : 0.27), cyy = y + Math.floor(k / 2) * (BH + 26) + BH / 2;
-          P.set(id, { x: cx, y: cyy }); bottom = Math.max(bottom, cyy + BH / 2); });
-        continue;
-      }
-      const L = flow(ns.map(id => ({ id, ...size(id, CAP) })), CAP, UG); let yy = y;
-      for (const l of L) {
-        const lw = l.reduce((a, i) => a + i.w, 0) + UG * (l.length - 1);
-        const g = l.length > 1 ? Math.min(80, (CAP - lw) / (l.length + 1)) : 0;
-        let xx = X0.right + PADX + (CAP - lw - g * (l.length - 1)) / 2;
-        for (const i of l) { place(i.id, xx, yy); xx += i.w + UG + g; }
-        yy += Math.max(...l.map(i => i.h)) + 45;
-      }
-      bottom = Math.max(bottom, yy - 45);
-    }
-    rowY.push({ r, y }); y = bottom + GUT;
-  }
-  return { P: new Map(P), BOX: new Map(BOX), X0, CAP, bandsUsed, rowY, histRowY, hasHist: histTops.length > 0,
-    histBottom, histWidth: liveWidth, liveTop, bottom: y, width: liveWidth };
-  }
+  return {
+    P, BOX, X0: L.X0 || {}, caps: L.caps || {}, CAP: (L.caps && L.caps.right) || 0,
+    bandsUsed: L.bandsUsed || [], rowY: [], histRowY: [],
+    hasHist: (L.bandsUsed || []).indexOf("hist") >= 0,
+    histBottom: L.cutoff_y,
+    histWidth: L.width,
+    liveTop: 0,
+    cutoffY: L.cutoff_y,
+    bottom: L.height, width: L.width, ticks: L.ticks || [],
+    undated_y0: L.undated_y0, cutoff: L.cutoff, leftAxis: L.left_axis || 64,
+    regions: L.regions || [],
+    lifelines: L.lifelines || []
+  };
 }
 
 // ---------- line routing: right-angle lines through the gaps between boxes ----------
@@ -507,7 +395,7 @@ function touch(p, r) {   // where a line meets its box: the port moved back onto
   return `${(x - r.cx).toFixed(2)} ${(y - r.cy).toFixed(2)}`;
 }
 function routeAll(V, Lt, lineageEdges, relEdges) {
-  const key = [...V].sort().join(",") + "|" + Math.round(Lt.CAP) + "|" + Math.round(Lt.bottom);
+  const key = [...V].sort().join(",") + "|" + BANDS.map(b => Math.round((Lt.caps && Lt.caps[b]) || 0)).join(",") + "|" + Math.round(Lt.bottom);
   if (!ROUTER || ROUTER.key !== key) {
     const T0 = performance.now(), r = makeRouter(V, Lt), routes = new Map(), T1 = performance.now();
     const order = lineageEdges.slice().sort((a, b) => (a.cls.includes("ln-primary") ? 0 : 1) - (b.cls.includes("ln-primary") ? 0 : 1));
@@ -531,39 +419,43 @@ function nodeLabel(n) {
 function relRep(id, V) { let x = id; while (x && !V.has(x)) x = byId.get(x).tp; return x; }
 function elements(V, Lt) {
   const els = [], pal = chartPalette();
-  // bands (zones) and their headings, drawn behind everything and never tappable
-  if (Lt.hasHist) {
-    const hw = Lt.histWidth, hh = Lt.histBottom + 8;
-    els.push({ group: "nodes", data: { id: "zone-hist", label: BAND_WORD.hist, w: hw, h: hh, fill: pal.zone.hist }, position: { x: hw / 2, y: hh / 2 }, classes: "zone zone-hist" });
-    els.push({ group: "nodes", data: { id: "zone-hist-rule", w: hw, h: 4, fill: pal.histRule }, position: { x: hw / 2, y: hh }, classes: "zone-rule" });
+  // bands (zones), the 1950 time band, and year / decade labels
+  const hw = Lt.width || Lt.histWidth || 800, hh = (Lt.cutoffY || Lt.histBottom || 0);
+  if (hh) {
+    els.push({ group: "nodes", data: { id: "zone-hist-time", label: "Historical", w: hw, h: hh, fill: pal.zone.hist }, position: { x: hw / 2, y: hh / 2 }, classes: "zone zone-hist" });
   }
-  const liveTop = Lt.hasHist ? Lt.liveTop - 36 : 0;
-  const liveH = Lt.bottom - liveTop + 40;
-  for (const b of Lt.bandsUsed) {
-    const w = b === "right" ? Lt.CAP + 2 * PADX : SIDEW;
-    els.push({ group: "nodes", data: { id: "zone-" + b, label: BAND_WORD[b], w, h: liveH, fill: pal.zone[b] }, position: { x: Lt.X0[b] + w / 2, y: liveTop + liveH / 2 }, classes: "zone" });
+  const liveH = (Lt.bottom || 0) + 40;
+  for (const b of Lt.bandsUsed || []) {
+    if (b === "hist") continue;
+    const w = ((Lt.caps && Lt.caps[b]) || 0) + 2 * PADX;
+    const x0 = (Lt.X0 && Lt.X0[b]) || 0;
+    els.push({ group: "nodes", data: { id: "zone-" + b, label: BAND_WORD[b], w, h: liveH, fill: pal.zone[b] }, position: { x: x0 + w / 2, y: liveH / 2 }, classes: "zone" });
   }
-  const rowWord = (r, hist) => {
-    if (r === 0) return hist ? "Historical roots" : "Root movements";
-    if (r === 1) return hist ? "Historical children" : "Children";
-    if (r === 2) return hist ? "Historical grandchildren" : "Grandchildren";
-    return hist ? `Historical generation ${r + 1}` : `Generation ${r + 1}`;
-  };
-  for (const { r, y } of (Lt.histRowY || [])) {
-    const lw = HIST_LABW - 16;
-    els.push({ group: "nodes", data: { id: "hrow-" + r, label: rowWord(r, true), w: lw, h: 52 }, position: { x: lw / 2, y: y + 18 }, classes: "rowlabel rowlabel-hist" });
+  const axisX = (Lt.leftAxis || 64) / 2;
+  for (const t of (Lt.ticks || [])) {
+    if (!t.label) continue;
+    els.push({ group: "nodes", data: { id: "ytick-" + t.kind + "-" + t.year, label: t.label }, position: { x: axisX, y: t.y }, classes: t.kind === "decade" ? "rowlabel rowlabel-hist" : "rowlabel" });
   }
-  for (const { r, y } of Lt.rowY) {
-    const x0 = (Lt.X0.right ?? Lt.X0[Lt.bandsUsed[0]]) + 10;
-    els.push({ group: "nodes", data: { id: "row-" + r, label: rowWord(r, false) }, position: { x: x0 + 70, y: y - 22 }, classes: "rowlabel" });
+  if (Lt.undated_y0) {
+    els.push({ group: "nodes", data: { id: "undated-label", label: "Start date not recorded" }, position: { x: hw / 2, y: Lt.undated_y0 - 18 }, classes: "rowlabel" });
+  }
+  for (const rg of (Lt.regions || [])) {
+    (rg.rects || []).forEach((rec, j) => {
+      els.push({ group: "nodes", data: { id: "coal-rg-" + rg.id + "-" + j, w: rec.w, h: rec.h, fill: rg.col || "#7a8aa0", label: "" },
+        position: { x: rec.x + rec.w / 2, y: rec.y + rec.h / 2 }, classes: "coal-region" });
+    });
   }
   for (const id of V) {
     const n = byId.get(id), box = Lt.BOX.get(id);
     const cls = ["fac", `layer-${n.layer}`, `band-${n.band}`]; if (n.hist) cls.push("hist"); if (n.defunct) cls.push("defunct"); if (n.prov) cls.push("prov");
     if (n.row === 0) cls.push("root");
-    const d = { id, col: n.col, ink: n.hist ? pal.histInk : n.band === "out" ? pal.outInk : (lum(n.col) < 0.5 ? "#fff" : "#1E2A2F"),
-      fill: n.hist ? pal.histBox : n.band === "out" ? pal.outBox : n.col, edge: shade(n.col, 0.8) };
-    if (n.nest && V.has(n.nest) && Lt.BOX.has(n.nest)) d.parent = n.nest;
+    const grayed = n.hist || n.defunct || n.grayed;
+    const d = { id, col: n.col, ink: grayed ? pal.histInk : (lum(n.col) < 0.5 ? "#fff" : "#1E2A2F"),
+      fill: grayed ? pal.histBox : n.col, edge: shade(n.col, 0.8) };
+    if (n.nest && V.has(n.nest) && Lt.BOX.has(n.nest) && box) {
+      const pb = Lt.BOX.get(n.nest);
+      if (pb && box.x0 >= pb.x0 - 1 && box.yt >= pb.yt - 1 && box.x0 + box.w <= pb.x0 + pb.w + 1 && box.yt + box.h <= pb.yt + pb.h + 1) d.parent = n.nest;
+    }
     if (box) {
       d.label = wrap(n.label, 60, 1); d.fs = FONT;
       els.push({ group: "nodes", data: d, classes: cls.concat("box").join(" ") });
@@ -577,8 +469,12 @@ function elements(V, Lt) {
   for (const e of G.edges) {
     if (!isLineage(e) || !V.has(e.s) || !V.has(e.t)) continue;
     const c = byId.get(e.s);
-    if (c.nest === e.t && Lt.BOX.has(e.t) && !!c.hist === !!byId.get(e.t).hist) continue;   // the box already shows it
+    if (c.nest === e.t && Lt.BOX.has(e.t) && Lt.BOX.has(e.s)) {
+      const pb = Lt.BOX.get(e.t), cb = Lt.BOX.get(e.s);
+      if (cb.x0 >= pb.x0 - 1 && cb.yt >= pb.yt - 1 && cb.x0 + cb.w <= pb.x0 + pb.w + 1 && cb.yt + cb.h <= pb.yt + pb.h + 1) continue;
+    }
     const cls = ["ln"];
+    if (e.inverted) cls.push("ln-inverted");
     if (e.type === "ancestor") cls.push("ln-ancestor");
     else if (c.coeq && e.type !== "ancestor") cls.push("ln-coeq");
     else if (e.type === "parent") cls.push("ln-primary");
@@ -595,6 +491,21 @@ function elements(V, Lt) {
     const cls = ["rel", `rel-${e.level}`]; if (a !== e.s || b !== e.t) cls.push("rel-via");
     RE.push({ id: edgeKey(e), source: a, target: b, col: LEVEL_COLOR[e.level] || "#888", cls });
   }
+  const JE = [];
+  const lives = (Lt.lifelines && Lt.lifelines.length) ? Lt.lifelines : G.edges.filter(e => e.type === "lifeline");
+  for (const lf of lives) {
+    const id = lf.id || lf.s;
+    if (!V.has(id) || lf.x == null || lf.y0 == null || lf.y1 == null) continue;
+    const a = "life-a-" + id, b = "life-b-" + id;
+    els.push({ group: "nodes", data: { id: a, w: 1, h: 1 }, position: { x: lf.x, y: lf.y0 }, classes: "life-ep" });
+    els.push({ group: "nodes", data: { id: b, w: 1, h: 1 }, position: { x: lf.x, y: lf.y1 }, classes: "life-ep" });
+    const cls = ["ln-life", lf.guessed ? "ln-life-guessed" : "ln-life-known"];
+    JE.push({ id: "life|" + id, source: a, target: b, col: lf.guessed ? "#9a9a9a" : "#2b2b2b", cls });
+    for (const [k, cr] of (lf.crossings || []).entries()) {
+      els.push({ group: "nodes", data: { id: "life-x-" + id + "-" + k, w: 8, h: 2 },
+        position: { x: lf.x, y: cr.y }, classes: "life-cross" });
+    }
+  }
   const get = routeAll(V, Lt, LE, RE), R = ROUTER.r.R;
   for (const e of LE.concat(RE)) {
     const rt = get(e.id), d = { id: e.id, source: e.source, target: e.target, col: e.col };
@@ -602,6 +513,9 @@ function elements(V, Lt) {
     if (sd) { Object.assign(d, sd); d.p0 = rt.pts[0]; d.se = touch(rt.pts[0], R.get(e.source)); d.te = touch(rt.pts[rt.pts.length - 1], R.get(e.target)); e.cls.push("routed"); }
     else e.cls.push("unrouted");
     els.push({ group: "edges", data: d, classes: e.cls.join(" ") });
+  }
+  for (const e of JE) {
+    els.push({ group: "edges", data: { id: e.id, source: e.source, target: e.target, col: e.col, year: e.year }, classes: e.cls.join(" ") });
   }
   return els;
 }
@@ -635,19 +549,31 @@ function styles() {
     { selector: "node.fac.prov", style: { "border-style": "dashed", "border-width": 1.6, "border-color": "#222" } },
     { selector: "node.box", style: { shape: "round-rectangle", "background-color": "data(col)", "background-opacity": 0.13, "border-width": 2.2,
       "border-color": "data(col)", color: "data(edge)", "font-weight": 700, "font-size": 15, "text-valign": "top", "text-halign": "center",
-      "text-margin-y": 26, "text-wrap": "ellipsis", "text-max-width": e => (e.children(".frame").data("w") || 200) - 16, padding: 0,
+      "text-margin-y": 6, "text-wrap": "ellipsis", "text-max-width": e => (e.children(".frame").data("w") || 200) - 16, padding: 0,
       "compound-sizing-wrt-labels": "exclude", "z-index": 10 } },
     { selector: "node.box.prov", style: { "border-style": "dashed", "border-width": 2.2, "border-color": "data(col)" } },
     { selector: "node.frame", style: { shape: "rectangle", width: "data(w)", height: "data(h)", "background-opacity": 0, "border-width": 0, label: "", events: "no" } },
+    { selector: "node.coal-region", style: { shape: "round-rectangle", width: "data(w)", height: "data(h)",
+      "background-color": "data(fill)", "background-opacity": 0.14, "border-width": 1.2, "border-style": "dashed",
+      "border-color": "data(fill)", label: "", events: "no", "z-compound-depth": "bottom", "z-index": 2 } },
+    { selector: "node.life-ep", style: { width: 1, height: 1, "background-opacity": 0, "border-width": 0, label: "",
+      events: "no", "z-compound-depth": "top", "z-index": 45 } },
+    { selector: "node.life-cross", style: { shape: "rectangle", width: 8, height: 2, "background-color": "#2b2b2b",
+      "background-opacity": 0.9, "border-width": 0, label: "", events: "no", "z-compound-depth": "top", "z-index": 46 } },
     { selector: "edge", style: { "curve-style": "taxi", "taxi-direction": "vertical", "taxi-turn": "50%", "taxi-turn-min-distance": 12,
-      width: px(2.4, 1.2), "line-color": "data(col)", opacity: 0.85, "z-index": 15, "target-arrow-shape": "none" } },
+      width: px(2.4, 1.2), "line-color": "data(col)", opacity: 0.85, "z-index": 40, "z-compound-depth": "top", "target-arrow-shape": "none" } },
     { selector: "edge.ln-primary", style: { width: px(3, 1.4) } },
     { selector: "edge.ln-wing", style: { width: px(1.5, 1), opacity: 0.6, "line-style": "dashed", "line-dash-pattern": [8, 4] } },
     { selector: "edge.ln-second", style: { "line-color": SPC, width: px(2, 1.2), "line-style": "dashed", "line-dash-pattern": [10, 4, 2, 4], opacity: 0.85 } },
     { selector: "edge.ln-coeq", style: { "line-color": pal.edgeCoeq, width: px(3.2, 1.5), opacity: 0.95 } },
     { selector: "edge.ln-ancestor", style: { "line-color": pal.edgeAncestor, width: px(2.4, 1.2), "line-style": "dotted", opacity: 0.9 } },
+    { selector: "edge.ln-life", style: { "curve-style": "straight", "target-arrow-shape": "none",
+      width: px(1.6, 1.1), "line-color": "data(col)", opacity: 0.9, "z-index": 43, "z-compound-depth": "top" } },
+    { selector: "edge.ln-life-guessed", style: { opacity: 0.5, width: px(1.2, 0.9) } },
+    { selector: "edge.ln-inverted", style: { "line-color": "#b71c1c", width: px(3.2, 1.6), opacity: 0.95,
+      "z-index": 44, "z-compound-depth": "top" } },
     { selector: "edge.rel", style: { "curve-style": "unbundled-bezier", "control-point-distances": [-80], "control-point-weights": [0.5],
-      "line-color": "data(col)", width: px(3, 1.4), opacity: 0.8, "z-index": 16 } },
+      "line-color": "data(col)", width: px(3, 1.4), opacity: 0.8, "z-index": 41, "z-compound-depth": "top" } },
     { selector: "edge.rel-alliance", style: { width: px(5, 2.2) } },
     { selector: "edge.rel-neutral", style: { "line-style": "dotted" } },
     { selector: "edge.rel-feuding", style: { "line-style": "dashed", "line-dash-pattern": [8, 5] } },
@@ -661,8 +587,8 @@ function styles() {
     { selector: "node.pick", style: { "border-width": 4, "border-color": "#000", "border-style": "double", "underlay-color": "#ff8f00", "underlay-opacity": 0.8, "underlay-padding": 10 } },
     { selector: "node.box.hl", style: { "border-width": 6, "underlay-opacity": 0 } },
     { selector: "node.box.pick", style: { "border-color": "#ff8f00", "border-style": "solid", "underlay-opacity": 0 } },
-    { selector: "edge.hl", style: { opacity: 1, width: px(6, 3), "z-index": 30, "underlay-color": "#ffbf00", "underlay-opacity": 0.6, "underlay-padding": 5 } },
-    { selector: "edge.hover", style: { opacity: 1, width: px(6, 3), "z-index": 31, "underlay-color": "#4fc3f7", "underlay-opacity": 0.6, "underlay-padding": 5 } },
+    { selector: "edge.hl", style: { opacity: 1, width: px(6, 3), "z-index": 50, "z-compound-depth": "top", "underlay-color": "#ffbf00", "underlay-opacity": 0.6, "underlay-padding": 5 } },
+    { selector: "edge.hover", style: { opacity: 1, width: px(6, 3), "z-index": 51, "z-compound-depth": "top", "underlay-color": "#4fc3f7", "underlay-opacity": 0.6, "underlay-padding": 5 } },
   ];
 }
 
@@ -770,6 +696,7 @@ function runTrace(a, b) {
 // ---------- panel ----------
 function btn(id, text) { return `<button type="button" class="map-link" data-go="${esc(id)}">${esc(text ?? byId.get(id).label)}</button>`; }
 const EDGE_WORD = e => e.type === "relation" ? `${LEVEL_WORD[e.level] || e.level} relation`
+  : e.type === "lifeline" ? (e.guessed ? "Lifespan (guessed end)" : "Lifespan, to its end date or today")
   : e.type === "ancestor" ? "Recorded ancestor (descent)"
   : (e.type === "parent" ? "Primary parent" : e.type === "second_parent" ? "Second parent" : "Also under") + (e.link ? ` · ${e.link}` : "") + (e.anc ? " · recorded ancestor" : "");
 function edgeSentence(e) {
@@ -823,7 +750,7 @@ function openEdgePanel(e) {
 function openTracePanel(r, a, b) {
   const steps = [...r.nodes].map(x => byId.get(x)).sort((p, q) => p.row - q.row || p.label.localeCompare(q.label));
   setPanel(`<p class="kind">Line of descent</p><h2 id="map-panel-h">${esc(byId.get(a).label)} and ${esc(byId.get(b).label)}</h2><p>${esc(r.msg)}</p>` +
-    `<h3>On the line (${steps.length}), oldest generation first</h3><ol>` + steps.map(n => `<li>${btn(n.id)}</li>`).join("") + "</ol>" +
+    `<h3>On the line (${steps.length}), earliest start first</h3><ol>` + steps.map(n => `<li>${btn(n.id)}</li>`).join("") + "</ol>" +
     `<p class="map-panel-acts"><button type="button" data-act="untrace">Clear</button></p>`);
 }
 function closePanel() { $("#map-panel").hidden = true; sel = null; computeHighlight(); applyHighlight(); announce(); }
@@ -937,7 +864,7 @@ function wire() {
     relOn = new Set($$('input[name="rel"]').filter(x => x.checked).map(x => x.value)); render({ keep: null }); }));
   ROOT.addEventListener("click", ev => {
     const t = ev.target.closest("[data-act],[data-go],[data-show],[data-sort],[data-edge],[data-band]"); if (!t) return;
-    if (t.dataset.band) { const b = t.dataset.band; if (b === "hist") { viewAt(cy.nodes(".fac.hist"), { top: true }); return; } if (b === "right") { const c = cy.nodes(".fac.band-right.layer-coalition").filter(n => !n.hasClass("hist")); viewAt(c.nonempty() ? c : cy.nodes(".fac.band-right").filter(n => !n.hasClass("hist")), { top: true }); } else viewAt(cy.nodes(`.fac.band-${b}`).filter(n => !n.hasClass("hist")), { top: true }); return; }
+    if (t.dataset.band) { const b = t.dataset.band; if (b === "hist") { viewAt(cy.nodes(".fac.hist"), { top: true }); return; } if (b === "right") { const c = cy.nodes(".fac.band-right.layer-coalition"); viewAt(c.nonempty() ? c : cy.nodes(".fac.band-right"), { top: true }); } else viewAt(cy.nodes(`.fac.band-${b}`), { top: true }); return; }
     if (t.dataset.edge) { selectEdge(t.dataset.edge); return; }
     if (t.dataset.go) { if (t.closest("#map-q-results")) pick(t.dataset.go); else selectNode(t.dataset.go, { focusPanel: true }); return; }
     if (t.dataset.show) { selectNode(t.dataset.show); $("#map-canvas").scrollIntoView({ block: "center", behavior: REDUCED.matches ? "auto" : "smooth" }); $("#map-panel").focus({ preventScroll: true }); return; }
@@ -1119,7 +1046,7 @@ function bandButtons() {
   const used = [];
   if (cy.nodes(".fac.hist").nonempty()) used.push("hist");
   for (const b of BANDS) if (cy.nodes(`.fac.band-${b}`).filter(n => !n.hasClass("hist")).nonempty()) used.push(b);
-  const word = { left: "Left", center: "Center", out: "Outside", hist: "Historical", right: "Right" };
+  const word = { left: "Left", center: "Center", hist: "Historical", right: "Right" };
   $("#map-bands").innerHTML = `<span class="b-none">Jump to:</span> ` + used.map(b => `<button type="button" data-band="${b}">${word[b]}</button>`).join(" ");
 }
 

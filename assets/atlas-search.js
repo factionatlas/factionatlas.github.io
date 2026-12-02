@@ -24,6 +24,14 @@ const FILTERS = [
   { id: "page", label: "Pages" },
 ];
 
+// Pagefind filters written at publish (apply_filters.py): background facets on person pages.
+const FACETS = [
+  { id: "sex", label: "Sex" },
+  { id: "generation", label: "Generation", order: ["Boomer", "Gen X", "Millennial", "Zoomer"] },
+  { id: "race", label: "Race / heritage" },
+];
+const BROWSE_STEP = 40;
+
 let names = [];
 let namesPromise = null;
 let factionNames = new Set();
@@ -38,7 +46,9 @@ function loadNames() {
         names = rows;
         const parenStrip = /\s*\([^)]*\)/g;
         for (const rec of names) {
-          if (rec.k !== "faction") continue;
+          // Retired factions are hidden and sorted last, so a person who shares a name or alias with one
+          // is not a "duplicate" worth demoting ("Tim Pool" is an alias of the retired Timcast network).
+          if (rec.k !== "faction" || rec.r) continue;
           factionNames.add(norm(rec.t));
           factionNames.add(norm(rec.t.replace(parenStrip, "")));
           for (const a of rec.a || []) factionNames.add(norm(a));
@@ -246,9 +256,39 @@ function isFactionDuplicate(rec) {
   return false;
 }
 
+// 2026-12-02: person/org ids (p_9d896229bc) and YouTube channel ids (UC...) are exact keys.
+const PID_RE = /^p_[0-9a-f]{3,10}$/i;
+const CHAN_RE = /^uc[\w-]{8,22}$/i;
+function collapse(s) {
+  return norm(s).replace(/[\s._-]+/g, "");
+}
+function pidOf(rec) {
+  const m = /^\/(?:person|org)\/(p_[0-9a-f]{10})\//.exec(rec.u || "");
+  return m ? m[1] : "";
+}
+function idScore(q, rec) {
+  const raw = q.trim().toLowerCase();
+  if (PID_RE.test(raw)) {
+    const pid = pidOf(rec);
+    if (pid && pid === raw) return { s: 10500, reason: "id", id: pid };
+    if (pid && pid.startsWith(raw) && raw.length >= 6) return { s: 9500, reason: "id", id: pid };
+    return { s: 0, reason: "", only: true };
+  }
+  if (CHAN_RE.test(raw) && rec.c) {
+    for (const c of rec.c) {
+      const cl = c.toLowerCase();
+      if (cl === raw) return { s: 10500, reason: "channel", id: c };
+      if (raw.length >= 10 && cl.startsWith(raw)) return { s: 9500, reason: "channel", id: c };
+    }
+  }
+  return null;
+}
+
 function scoreRecord(q, rec) {
   const qt = tokens(q);
   if (!qt.length) return { s: 0, reason: "" };
+  const idHit = idScore(q, rec);
+  if (idHit) return idHit.only ? { s: 0, reason: "" } : idHit;
   const qn = qt.join(" ");
   const queryHasAt = q.trim().startsWith("@");
   let best = 0;
@@ -259,8 +299,16 @@ function scoreRecord(q, rec) {
     fields.push(["handle@", "@" + rec.h, true]);
   }
   for (const a of rec.a || []) fields.push(["alias", a, false]);
+  // YouTube channel handles and channel names (names.json "y"): below an exact title, above a name prefix.
+  for (const y of rec.y || []) fields.push(["youtube", y, false]);
   for (const [name, val, isH] of fields) {
-    const s = fieldScore(qn, qt, val, isH, queryHasAt, true);
+    let s = fieldScore(qn, qt, val, isH, queryHasAt, true);
+    if (name === "youtube" && s) {
+      // The record's own channel (its title is the channel name, spaces aside) ranks like an exact
+      // handle; a channel merely linked from the page ranks below a name-prefix match.
+      const own = collapse(val) === collapse(rec.t);
+      s = s >= 10000 ? (own ? 9300 : 8800) : Math.min(s, 8600);
+    }
     if (s > best) {
       best = s;
       reason = name;
@@ -315,12 +363,13 @@ function retiredUrlSet() {
   return s;
 }
 
-function searchNames(q, typ, limit, includeRetired) {
+function searchNames(q, typ, limit, includeRetired, pred) {
   const hits = [];
   for (const rec of names) {
     if (!typeMatches(rec, typ)) continue;
-    const { s, reason } = scoreRecord(q, rec);
-    if (s) hits.push({ s, reason, rec });
+    if (pred && !pred(rec)) continue;
+    const { s, reason, id } = scoreRecord(q, rec);
+    if (s) hits.push({ s, reason, rec, id });
   }
   hits.sort((a, b) => (a.rec.r ? 1 : 0) - (b.rec.r ? 1 : 0) || b.s - a.s || a.rec.t.localeCompare(b.rec.t, "en", { sensitivity: "base" }) || a.rec.u.localeCompare(b.rec.u));
   const active = hits.filter((h) => !h.rec.r);
@@ -359,7 +408,7 @@ function pathOnly(url) {
   return u;
 }
 
-async function searchPagefind(q, typ, nameHits, includeRetired, limit) {
+async function searchPagefind(q, typ, nameHits, includeRetired, limit, pfFilters) {
   const pf = await loadPagefind();
   if (!pf || !q.trim()) return [];
   const exclude = new Set();
@@ -371,7 +420,7 @@ async function searchPagefind(q, typ, nameHits, includeRetired, limit) {
   }
   if (hasIssueAnchor) exclude.add("/issues/");
   const retired = includeRetired ? new Set() : retiredUrlSet();
-  const res = await pf.search(q);
+  const res = await pf.search(q, pfFilters && Object.keys(pfFilters).length ? { filters: pfFilters } : undefined);
   const out = [];
   for (const r of res.results) {
     if (out.length >= limit) break;
@@ -426,6 +475,14 @@ function renderHit(hit, idx, prefix, q) {
   if (rec.h) subBits.push("@" + rec.h);
   if (rec.f) subBits.push(rec.f);
   if (hit.reason === "alias" && rec.a && rec.a.length) subBits.push("also " + rec.a[0]);
+  if (hit.reason === "youtube" && rec.y && rec.y.length) {
+    const qt = tokens(q || "");
+    const m = rec.y.find((y) => qt.length && qt.every((t) => tokens(y).some((w) => w.startsWith(t)) || norm(y).includes(t))) || rec.y[0];
+    subBits.push("YouTube " + (/\s/.test(m) ? m : "@" + m));
+  }
+  if (hit.reason === "channel" && hit.id) subBits.push("YouTube channel " + hit.id);
+  if (hit.reason === "id" && hit.id) subBits.push("id " + hit.id);
+  if (hit.reason === "facet" && rec.d) subBits.push(rec.d.map((x) => x.split(":")[1]).join(" · "));
   if (hit.reason === "office" && rec.o && rec.o.length) {
     const qt = tokens(q || "");
     let shown = rec.o[0];
@@ -487,6 +544,12 @@ function mount(root, opts = {}) {
     }
     if (mode !== "header") form.append(filters);
   }
+  // Background facets (page mode only; appear once the Pagefind index reports the filters).
+  const facetSel = {};
+  const facets = el("details", { class: "atlas-facets", hidden: true });
+  const facetGrid = el("div", { class: "atlas-facet-grid" });
+  facets.append(el("summary", { text: "Filter people by background details" }), facetGrid);
+  if (showFilters && mode === "page") form.append(facets);
   const status = el("div", { class: "atlas-status", id: uid + "-status", "aria-live": "polite" });
   const list = el("ul", {
     class: "atlas-results" + (mode === "header" ? " atlas-dropdown" : ""),
@@ -498,6 +561,8 @@ function mount(root, opts = {}) {
   form.append(status, list);
 
   let typ = "all";
+  let browseLimit = BROWSE_STEP;
+  let browseTotal = 0;
   let showRetired = false;
   let active = -1;
   let current = [];
@@ -544,7 +609,7 @@ function mount(root, opts = {}) {
     if (!current.length && hiddenRetired === 0) {
       list.dataset.empty = "true";
       input.setAttribute("aria-expanded", "false");
-      status.textContent = q ? (pending ? "Searching…" : "No matches.") : "";
+      status.textContent = q || facetPairs().length ? (pending ? "Searching…" : "No matches.") : "";
       return;
     }
     list.dataset.empty = "false";
@@ -552,6 +617,11 @@ function mount(root, opts = {}) {
     if (nameHits.length) {
       list.append(el("li", { class: "atlas-group", role: "presentation", text: "Names" }));
       nameHits.forEach((h, i) => list.append(renderHit(h, i, uid + "-n", q)));
+    }
+    if (!q && browseTotal > nameHits.length) {
+      const more = el("li", { class: "atlas-retired-toggle", role: "presentation" });
+      more.append(el("button", { type: "button", "data-browse-more": "1", text: `Show ${Math.min(BROWSE_STEP, browseTotal - nameHits.length)} more` }));
+      list.append(more);
     }
     const toggle = retiredToggle(hiddenRetired);
     if (toggle) list.append(toggle);
@@ -562,7 +632,10 @@ function mount(root, opts = {}) {
     const n = nameHits.length;
     const m = mentionHits.length;
     const bits = [];
-    if (n) bits.push(n === 1 ? "1 name" : n + " names");
+    const fp = facetPairs();
+    if (!q && fp.length) {
+      bits.push(`${browseTotal} ${browseTotal === 1 ? "person matches" : "people match"} ${fp.map((x) => x[1]).join(" + ")}`);
+    } else if (n) bits.push(n === 1 ? "1 name" : n + " names");
     if (m) bits.push(m === 1 ? "1 mention" : m + " mentions");
     if (hiddenRetired) bits.push(hiddenRetired === 1 ? "1 retired hidden" : hiddenRetired + " retired hidden");
     status.textContent = (bits.join(" and ") || "No matches") + (pending ? "…" : "") + ".";
@@ -573,19 +646,81 @@ function mount(root, opts = {}) {
     const my = ++gen;
     q = q.trim();
     lastQ = q;
-    if (!q) {
+    const pairs = facetPairs();
+    if (!q && !pairs.length) {
+      browseTotal = 0;
       paint([], [], "", false, 0);
       return;
     }
     await loadNames();
     if (my !== gen) return;
-    const found = searchNames(q, typ, nameLimit, showRetired);
+    const pred = facetPred();
+    let found;
+    if (!q) found = browseNames(pred, typ, browseLimit, showRetired);
+    else found = searchNames(q, typ, nameLimit, showRetired, pred);
+    browseTotal = found.total || 0;
     const nameHits = found.hits;
-    paint(nameHits, [], q, true, found.hiddenRetired);
-    if (!withPagefind) return;
-    const mentionHits = await searchPagefind(q, typ, nameHits, showRetired, mentionLimit);
+    paint(nameHits, [], q, !!q, found.hiddenRetired);
+    if (!withPagefind || !q) return;
+    const pfFilters = {};
+    for (const [n, v] of pairs) pfFilters[n] = v;
+    const mentionHits = await searchPagefind(q, typ, nameHits, showRetired, mentionLimit, pfFilters);
     if (my !== gen) return;
     paint(nameHits, mentionHits, q, false, found.hiddenRetired);
+  }
+
+  function facetPairs() {
+    return FACETS.filter((f) => facetSel[f.id]).map((f) => [f.id, facetSel[f.id]]);
+  }
+  function facetPred() {
+    const ps = facetPairs();
+    if (!ps.length) return null;
+    return (rec) => !!rec.d && ps.every(([n, v]) => rec.d.includes(n + ":" + v));
+  }
+  function browseNames(pred, typeFilter, limit, includeRetired) {
+    const all = names.filter((rec) => typeMatches(rec, typeFilter) && (!pred || pred(rec)) && (includeRetired || !rec.r));
+    all.sort((a, b) => a.t.localeCompare(b.t, "en", { sensitivity: "base" }) || a.u.localeCompare(b.u));
+    return {
+      hits: all.slice(0, limit).map((rec) => ({ s: 0, reason: "facet", rec })),
+      hiddenRetired: 0,
+      retiredTotal: 0,
+      total: all.length,
+    };
+  }
+  async function initFacets() {
+    if (!(showFilters && mode === "page")) return;
+    const pf = await loadPagefind();
+    if (!pf || typeof pf.filters !== "function") return;
+    let avail;
+    try {
+      avail = await pf.filters();
+    } catch {
+      return;
+    }
+    let built = 0;
+    for (const f of FACETS) {
+      const vals = avail && avail[f.id];
+      if (!vals || !Object.keys(vals).length) continue;
+      const entries = Object.entries(vals);
+      if (f.order) entries.sort((a, b) => f.order.indexOf(a[0]) - f.order.indexOf(b[0]));
+      else entries.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+      const sel = el("select", { "data-facet": f.id, "aria-label": f.label });
+      sel.append(el("option", { value: "", text: "Any" }));
+      for (const [v, n] of entries) sel.append(el("option", { value: v, text: `${v} (${n})` }));
+      const initial = new URLSearchParams(location.search).get(f.id);
+      if (initial && vals[initial]) {
+        sel.value = initial;
+        facetSel[f.id] = initial;
+      }
+      facetGrid.append(el("label", {}, [el("span", { text: f.label }), sel]));
+      built += 1;
+    }
+    if (!built) return;
+    facets.hidden = false;
+    if (facetPairs().length) {
+      facets.open = true;
+      schedule(input.value);
+    }
   }
 
   function schedule(q) {
@@ -649,7 +784,23 @@ function mount(root, opts = {}) {
     if (lastQ) schedule(lastQ);
     if (mode === "page") syncUrl();
   });
+  facets.addEventListener("change", (e) => {
+    const sel = e.target.closest("select[data-facet]");
+    if (!sel) return;
+    if (sel.value) facetSel[sel.dataset.facet] = sel.value;
+    else delete facetSel[sel.dataset.facet];
+    browseLimit = BROWSE_STEP;
+    schedule(input.value);
+    if (mode === "page") syncUrl();
+  });
   list.addEventListener("click", (e) => {
+    const more = e.target.closest("[data-browse-more]");
+    if (more) {
+      e.preventDefault();
+      browseLimit += BROWSE_STEP;
+      schedule(input.value);
+      return;
+    }
     const b = e.target.closest("[data-retired-toggle]");
     if (!b) return;
     e.preventDefault();
@@ -669,6 +820,10 @@ function mount(root, opts = {}) {
     else url.searchParams.delete("q");
     if (typ && typ !== "all") url.searchParams.set("type", typ);
     else url.searchParams.delete("type");
+    for (const f of FACETS) {
+      if (facetSel[f.id]) url.searchParams.set(f.id, facetSel[f.id]);
+      else url.searchParams.delete(f.id);
+    }
     history.replaceState(null, "", url);
   }
 
@@ -687,6 +842,7 @@ function mount(root, opts = {}) {
   }
   loadNames();
   loadPagefind();
+  initFacets();
   return { input, run, schedule };
 }
 

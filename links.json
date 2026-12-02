@@ -1,4 +1,34 @@
 {
+ "person/p_0073a753b6/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wendy_Rogers_(politician)",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Wendy Rogers (politician)",
+   "related": null
+  }
+ ],
+ "person/p_0161aed3ad/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Robert_A._Heinlein",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Robert A. Heinlein",
+   "related": null
+  }
+ ],
+ "person/p_018bfacf65/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bret_Johnsen",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Bret Johnsen",
+   "related": null
+  }
+ ],
  "org/p_02ba24bbc7/": [
   {
    "label": "Faith Church of Christ (official site)",
@@ -35,9 +65,19 @@
   {
    "label": "Facebook: Faith Church of Christ",
    "url": "https://www.facebook.com/FaithChurchOfChrist/",
-   "kind": "other_social",
+   "kind": "facebook",
    "confirms_name": false,
    "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_03509342c0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pat_McAfee",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Pat McAfee",
    "related": null
   }
  ],
@@ -51,6 +91,36 @@
    "related": null
   }
  ],
+ "person/p_041dc65a40/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Levi_Strauss",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Levi Strauss",
+   "related": null
+  }
+ ],
+ "person/p_053e95eff1/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chris_Cuomo",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Chris Cuomo",
+   "related": null
+  }
+ ],
+ "person/p_060070d560/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Henry_Stapp",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Henry Stapp",
+   "related": null
+  }
+ ],
  "person/p_06e1e9a142/": [
   {
    "label": "Wikipedia: Nick Fuentes",
@@ -58,6 +128,16 @@
    "kind": "wikipedia",
    "confirms_name": true,
    "name_shown": "Nick Fuentes",
+   "related": null
+  }
+ ],
+ "person/p_0740469187/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stephen_King",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Stephen King",
    "related": null
   }
  ],
@@ -79,6 +159,36 @@
    "related": null
   }
  ],
+ "person/p_0873e946f7/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wil_Wheaton",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Wil Wheaton",
+   "related": null
+  }
+ ],
+ "person/p_088fd893ea/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Phil_Collins",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Phil Collins",
+   "related": null
+  }
+ ],
+ "person/p_098a16da2b/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jake_Tapper",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jake Tapper",
+   "related": null
+  }
+ ],
  "person/p_0997242942/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -94,6 +204,76 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Jerry Frey",
+   "related": null
+  }
+ ],
+ "person/p_09ca4571c9/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Matt_Goodwin",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Matt Goodwin",
+   "related": null
+  }
+ ],
+ "person/p_09f42d65f9/": [
+  {
+   "label": "Based Camp | Simone & Malcolm Collins",
+   "url": "https://basedcamppodcast.substack.com/feed",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_0a5e565abf/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Michael_Carrick",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Michael Carrick",
+   "related": null
+  }
+ ],
+ "person/p_0aa7360fe0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Billie_Eilish",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Billie Eilish",
+   "related": null
+  }
+ ],
+ "person/p_0b3c261db2/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jake_Sullivan",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jake Sullivan",
+   "related": null
+  }
+ ],
+ "org/p_0b7e279ec0/": [
+  {
+   "label": "Libs of TikTok RSS feed",
+   "url": "https://www.libsoftiktok.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_0bfa3d02bf/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ron_Watkins",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ron Watkins",
    "related": null
   }
  ],
@@ -117,6 +297,16 @@
    "related": null
   }
  ],
+ "person/p_0caad7cdfc/": [
+  {
+   "label": "TFTC RSS feed",
+   "url": "https://www.tftc.io/rss.xml",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_0cb8865b21/": [
   {
    "label": "Wikipedia: Elon Musk",
@@ -134,6 +324,66 @@
    "kind": "wikipedia",
    "confirms_name": true,
    "name_shown": "Ashley Moody",
+   "related": null
+  }
+ ],
+ "person/p_0d29e14fcf/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hunter_Schafer",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Hunter Schafer",
+   "related": null
+  }
+ ],
+ "person/p_0d6b04d8fe/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chad_Ripperger",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Chad Ripperger",
+   "related": null
+  }
+ ],
+ "person/p_0dcbbbe1b7/": [
+  {
+   "label": "Christopher F. Rufo (Substack)",
+   "url": "https://christopherrufo.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_0f4dbd3686/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ezra_Taft_Benson",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ezra Taft Benson",
+   "related": null
+  }
+ ],
+ "person/p_0f6290275d/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Rich",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "John Rich",
+   "related": null
+  }
+ ],
+ "person/p_0fc1511db0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bruce_Blakeman",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Bruce Blakeman",
    "related": null
   }
  ],
@@ -172,6 +422,26 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Chris Albaugh",
+   "related": null
+  }
+ ],
+ "person/p_128e564a90/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chris_Sununu",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Chris Sununu",
+   "related": null
+  }
+ ],
+ "person/p_132d77637d/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mark_Manson",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Mark Manson",
    "related": null
   }
  ],
@@ -231,6 +501,46 @@
    "related": null
   }
  ],
+ "person/p_151166aba3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Travis_Kelce",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Travis Kelce",
+   "related": null
+  }
+ ],
+ "person/p_1519c694a1/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Killing_of_Kate_Steinle",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Killing of Kate Steinle",
+   "related": null
+  }
+ ],
+ "person/p_15c1be1aa7/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Katie_Porter",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Katie Porter",
+   "related": null
+  }
+ ],
+ "person/p_16166cec17/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jon_Stewart",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jon Stewart",
+   "related": null
+  }
+ ],
  "person/p_16586e4729/": [
   {
    "label": "City of Delphi: Council Members",
@@ -238,6 +548,26 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Kamron Yates",
+   "related": null
+  }
+ ],
+ "person/p_1671766ac5/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Steve_McQueen",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Steve McQueen",
+   "related": null
+  }
+ ],
+ "person/p_169b272ead/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Paul_Ryan",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Paul Ryan",
    "related": null
   }
  ],
@@ -373,6 +703,16 @@
    "related": null
   }
  ],
+ "person/p_16d0969373/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bob_Dole",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Bob Dole",
+   "related": null
+  }
+ ],
  "person/p_16d6b893a3/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -388,6 +728,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Scott D. Sisson",
+   "related": null
+  }
+ ],
+ "person/p_1732e8a4b7/": [
+  {
+   "label": "Ronald Dodson (Substack)",
+   "url": "https://rondodson.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -419,6 +769,16 @@
    "related": null
   }
  ],
+ "person/p_1785b14388/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jake_Paul",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jake Paul",
+   "related": null
+  }
+ ],
  "person/p_17d2b7bcf7/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -429,6 +789,16 @@
    "related": null
   }
  ],
+ "person/p_17e936bba6/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Robert_McNamara",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Robert McNamara",
+   "related": null
+  }
+ ],
  "person/p_198f2b4b6b/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -436,6 +806,16 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Kathy Zink",
+   "related": null
+  }
+ ],
+ "person/p_19dd1e60f3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Roy_Childs",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Roy Childs",
    "related": null
   }
  ],
@@ -459,6 +839,36 @@
    "related": null
   }
  ],
+ "person/p_1a5bc1ba98/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jill_Underly",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jill Underly",
+   "related": null
+  }
+ ],
+ "person/p_1b5b7e35a0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gabriel_Luna",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Gabriel Luna",
+   "related": null
+  }
+ ],
+ "person/p_1c6751046c/": [
+  {
+   "label": "General Flynn's Substack - Official (Substack)",
+   "url": "https://genflynn.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_1d82559bae/": [
   {
    "label": "Carroll County Comet: Yeoman Community Park officially opens (16 Oct 2019)",
@@ -466,6 +876,46 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Shirley Larson",
+   "related": null
+  }
+ ],
+ "person/p_1f7c48b5cf/": [
+  {
+   "label": "Unreported Truths (Substack)",
+   "url": "https://alexberenson.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_217671a822/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/David_Koch",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "David Koch",
+   "related": null
+  }
+ ],
+ "person/p_21c371882d/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jim_Acosta",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jim Acosta",
+   "related": null
+  }
+ ],
+ "org/p_220eccb8c1/": [
+  {
+   "label": "Blaze Media RSS feed",
+   "url": "https://www.theblaze.com/feeds/feed.rss",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -533,6 +983,16 @@
    "related": null
   }
  ],
+ "person/p_261bc1ff3a/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kate_O'Beirne",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Kate O'Beirne",
+   "related": null
+  }
+ ],
  "person/p_26e604aec8/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -579,6 +1039,56 @@
    "related": null
   }
  ],
+ "person/p_2920677b15/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Norman_Rockwell",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Norman Rockwell",
+   "related": null
+  }
+ ],
+ "person/p_29829e7412/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Michael_Jackson",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Michael Jackson",
+   "related": null
+  }
+ ],
+ "person/p_2a6ad28edb/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heidi_Overton",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Heidi Overton",
+   "related": null
+  }
+ ],
+ "person/p_2a73d56882/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Michelle_Obama",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Michelle Obama",
+   "related": null
+  }
+ ],
+ "person/p_2b200e528c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Edmond",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "John Edmond",
+   "related": null
+  }
+ ],
  "person/p_2b677d1a23/": [
   {
    "label": "Delphi Community School Board",
@@ -586,6 +1096,36 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Chris Nipple",
+   "related": null
+  }
+ ],
+ "person/p_2b88f27752/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Pete_Rose",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Pete Rose",
+   "related": null
+  }
+ ],
+ "person/p_2bcd0efcc0/": [
+  {
+   "label": "Dusty Deevers (Substack)",
+   "url": "https://dustydeevers.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_2c143f44dd/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Charlie_Vickers",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Charlie Vickers",
    "related": null
   }
  ],
@@ -609,6 +1149,16 @@
    "related": null
   }
  ],
+ "person/p_2d07b98e37/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Napoleon",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Napoleon",
+   "related": null
+  }
+ ],
  "person/p_2d17514319/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -616,6 +1166,16 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Kathleen Shoemaker",
+   "related": null
+  }
+ ],
+ "person/p_2d40f2768a/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Frank_Caliendo",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Frank Caliendo",
    "related": null
   }
  ],
@@ -629,6 +1189,50 @@
    "related": null
   }
  ],
+ "person/p_2dbc540016/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Leonard_Nimoy",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Leonard Nimoy",
+   "related": null
+  }
+ ],
+ "org/p_2e15dc02d8/": [
+  {
+   "label": "The Podcast of the Lotus Eaters (@ThePodcastoftheLotusEaters) on YouTube",
+   "url": "https://www.youtube.com/channel/UC7edjYPNhTm5LYJMT7UMt0Q",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  },
+  {
+   "label": "Lotuseaters Dot Com (@LotuseatersDotCom) on YouTube",
+   "url": "https://www.youtube.com/channel/UCnw5I-wliudW8YO1vr5O4IQ",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  },
+  {
+   "label": "Lotus Eaters Daily (@LotusEatersDaily) on YouTube",
+   "url": "https://www.youtube.com/channel/UCK2nGbJkxJNDckF6uMeaY0A",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  },
+  {
+   "label": "Shorts of the Lotus Eaters (@shortsofthelotuseaters) on YouTube",
+   "url": "https://www.youtube.com/channel/UCeJxvExqai6-qeu4oIhooFQ",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_2e54bfed05/": [
   {
    "label": "Carroll County Townships",
@@ -636,6 +1240,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Linda Heinzelman",
+   "related": null
+  }
+ ],
+ "person/p_2e82e1aad7/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/David_Walters",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "David Walters",
    "related": null
   }
  ],
@@ -649,6 +1263,46 @@
    "related": null
   }
  ],
+ "person/p_2ef970886f/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Ratcliffe",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "John Ratcliffe",
+   "related": null
+  }
+ ],
+ "person/p_2f2de0949c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Joseph_Ladapo",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Joseph Ladapo",
+   "related": null
+  }
+ ],
+ "person/p_2f92207b4b/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kevin_Hart",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Kevin Hart",
+   "related": null
+  }
+ ],
+ "person/p_2fac44c786/": [
+  {
+   "label": "Zoomer Historian (Substack)",
+   "url": "https://zoomerhistorian.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_2fdf34ce4f/": [
   {
    "label": "Wikipedia: Marjorie Taylor Greene",
@@ -659,6 +1313,46 @@
    "related": null
   }
  ],
+ "person/p_302612aec2/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Allison_Okamura",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Allison Okamura",
+   "related": null
+  }
+ ],
+ "person/p_3063dff045/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Joe_Lieberman",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Joe Lieberman",
+   "related": null
+  }
+ ],
+ "person/p_310c7f2dfb/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Danny_Tommo",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Danny Tommo",
+   "related": null
+  }
+ ],
+ "person/p_312958c2b0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Christopher_Ruddy",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Christopher Ruddy",
+   "related": null
+  }
+ ],
  "person/p_31fe72d47e/": [
   {
    "label": "Town of Camden: Contact Us",
@@ -666,6 +1360,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Mark Schock",
+   "related": null
+  }
+ ],
+ "org/p_32b0b1d9a0/": [
+  {
+   "label": "The New Christian Right (Substack)",
+   "url": "https://nxrstudios.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -695,6 +1399,26 @@
    "related": null
   }
  ],
+ "person/p_32d11cf3fa/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/George_Gilder",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "George Gilder",
+   "related": null
+  }
+ ],
+ "person/p_33f4097e6d/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Reckless_Ben",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Reckless Ben",
+   "related": null
+  }
+ ],
  "person/p_3451c25dc6/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -713,6 +1437,16 @@
    "related": null
   }
  ],
+ "person/p_34820118e6/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marc_Elias",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Marc Elias",
+   "related": null
+  }
+ ],
  "person/p_34a9795143/": [
   {
    "label": "Delphi Community School Board",
@@ -720,6 +1454,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Mike Priest",
+   "related": null
+  }
+ ],
+ "person/p_3510ddf86a/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Arthur_C._Clarke",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Arthur C. Clarke",
    "related": null
   }
  ],
@@ -733,6 +1477,16 @@
    "related": null
   }
  ],
+ "person/p_36013ef1d0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andrew_Garfield",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Andrew Garfield",
+   "related": null
+  }
+ ],
  "person/p_3642cd912f/": [
   {
    "label": "Carroll County Townships",
@@ -743,6 +1497,16 @@
    "related": null
   }
  ],
+ "person/p_36eb7a38ed/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Devon_Dampier",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Devon Dampier",
+   "related": null
+  }
+ ],
  "person/p_36f3d00467/": [
   {
    "label": "Delphi Community School Board",
@@ -750,6 +1514,46 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Tim Strasser",
+   "related": null
+  }
+ ],
+ "person/p_37b56f137a/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Charles_E._Rice",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Charles E. Rice",
+   "related": null
+  }
+ ],
+ "person/p_3834fa5512/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Peter_Jackson",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Peter Jackson",
+   "related": null
+  }
+ ],
+ "person/p_39471c51b2/": [
+  {
+   "label": "Shane Cashman (Substack)",
+   "url": "https://shanecashman.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_3983a215e3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jordan_Bardella",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jordan Bardella",
    "related": null
   }
  ],
@@ -781,6 +1585,36 @@
    "related": null
   }
  ],
+ "person/p_3acee3f6e4/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Paul_Giamatti",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Paul Giamatti",
+   "related": null
+  }
+ ],
+ "person/p_3af06cf8d8/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rebecca_Cooke",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Rebecca Cooke",
+   "related": null
+  }
+ ],
+ "person/p_3b66d30c03/": [
+  {
+   "label": "Seeing Clearly (Substack)",
+   "url": "https://cxgonzalez.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_3c56791b98/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -809,6 +1643,16 @@
    "related": null
   }
  ],
+ "person/p_3cbbdd3878/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Mappin",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "John Mappin",
+   "related": null
+  }
+ ],
  "person/p_3d4d90ae1f/": [
   {
    "label": "Carroll County Council Members",
@@ -819,6 +1663,116 @@
    "related": null
   }
  ],
+ "person/p_3ebc1a8402/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/James_Franco",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "James Franco",
+   "related": null
+  }
+ ],
+ "person/p_3ed483b32c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Robert_Lewis_Dabney",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Robert Lewis Dabney",
+   "related": null
+  }
+ ],
+ "person/p_4003673728/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Joseph_Campbell",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Joseph Campbell",
+   "related": null
+  }
+ ],
+ "person/p_4119d7d1e9/": [
+  {
+   "label": "Judging Freedom w/ Judge Andrew Napolitano (Substack)",
+   "url": "https://judgenap.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_4200c74809/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Maria_Callas",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Maria Callas",
+   "related": null
+  }
+ ],
+ "person/p_42823d9dcf/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/David_Wurmser",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "David Wurmser",
+   "related": null
+  }
+ ],
+ "person/p_44125cf9ca/": [
+  {
+   "label": "Stew Peters RSS feed",
+   "url": "https://www.stewpeters.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_44b6e661a3/": [
+  {
+   "label": "Insight to Incite (Substack)",
+   "url": "https://insighttoincite.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_44bf403699/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Charles_Krauthammer",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Charles Krauthammer",
+   "related": null
+  }
+ ],
+ "person/p_45dcb0e8bb/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Daniel_Craig",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Daniel Craig",
+   "related": null
+  }
+ ],
+ "org/p_45f600cdbf/": [
+  {
+   "label": "ZeroHedge News RSS feed",
+   "url": "https://feeds.feedburner.com/zerohedge/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_4657de0429/": [
   {
    "label": "Carroll County Information (county officers)",
@@ -826,6 +1780,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Kathi O'Farrell",
+   "related": null
+  }
+ ],
+ "person/p_468580d0d4/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dick_Cheney",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Dick Cheney",
    "related": null
   }
  ],
@@ -852,6 +1816,36 @@
    "kind": "name_source",
    "confirms_name": true,
    "name_shown": "Beau Bayh",
+   "related": null
+  }
+ ],
+ "person/p_46c879db99/": [
+  {
+   "label": "Zachary M. Garris (Substack)",
+   "url": "https://zacharygarris.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_472c973fd6/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kelly_Armstrong",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Kelly Armstrong",
+   "related": null
+  }
+ ],
+ "person/p_48c5bd3fa8/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/William_Gibson",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "William Gibson",
    "related": null
   }
  ],
@@ -899,6 +1893,66 @@
    "related": null
   }
  ],
+ "person/p_4a02dacadd/": [
+  {
+   "label": "The Unz Review RSS feed",
+   "url": "https://www.unz.com/feed/",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_4a4fb7e329/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Drew_Brees",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Drew Brees",
+   "related": null
+  }
+ ],
+ "person/p_4b8cccbfdf/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Killing_of_Corey_Ruiz",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Killing of Corey Ruiz",
+   "related": null
+  }
+ ],
+ "person/p_4cf4b9df6d/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dean_Ball",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Dean Ball",
+   "related": null
+  }
+ ],
+ "person/p_4fd9c01113/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marcus_Aurelius",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Marcus Aurelius",
+   "related": null
+  }
+ ],
+ "person/p_5052f978f8/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Steve_Irwin",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Steve Irwin",
+   "related": null
+  }
+ ],
  "person/p_5063f20ed4/": [
   {
    "label": "Delphi Community School Board",
@@ -919,6 +1973,36 @@
    "related": null
   }
  ],
+ "person/p_50f25411c2/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gene_Wu",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Gene Wu",
+   "related": null
+  }
+ ],
+ "person/p_516e2b7410/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eric_Hargan",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Eric Hargan",
+   "related": null
+  }
+ ],
+ "person/p_5200c10fb3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/James_Buchanan",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "James Buchanan",
+   "related": null
+  }
+ ],
  "person/p_526da43575/": [
   {
    "label": "Carroll County Commissioners",
@@ -926,6 +2010,26 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "William R. Brown",
+   "related": null
+  }
+ ],
+ "org/p_54582e7f13/": [
+  {
+   "label": "The Post Millennial RSS feed",
+   "url": "https://thepostmillennial.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_54592e06c8/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brad_Gerstner",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Brad Gerstner",
    "related": null
   }
  ],
@@ -962,6 +2066,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Karlee Sparks",
+   "related": null
+  }
+ ],
+ "person/p_56462bbaab/": [
+  {
+   "label": "Echoes from an Old Hollow Tree (Substack)",
+   "url": "https://oldhollowtree.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -1003,6 +2117,26 @@
    "related": null
   }
  ],
+ "person/p_57ba7dfe83/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ross_Perot",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ross Perot",
+   "related": null
+  }
+ ],
+ "person/p_58ba03062e/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Rob_McColley",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Rob McColley",
+   "related": null
+  }
+ ],
  "person/p_58c3833fe0/": [
   {
    "label": "Town of Flora: Local Government",
@@ -1010,6 +2144,76 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Pamela J. Beck",
+   "related": null
+  }
+ ],
+ "person/p_593e6fd7ca/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Phil_Weiser",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Phil Weiser",
+   "related": null
+  }
+ ],
+ "person/p_596f2c040c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tony_Fabrizio",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Tony Fabrizio",
+   "related": null
+  }
+ ],
+ "person/p_59bf418548/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Kathy_Hochul",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Kathy Hochul",
+   "related": null
+  }
+ ],
+ "person/p_59e770e51e/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Lori_Lightfoot",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Lori Lightfoot",
+   "related": null
+  }
+ ],
+ "person/p_5ada8f6e29/": [
+  {
+   "label": "American Tribune RSS feed",
+   "url": "https://americantribune.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_5b2e36c0d9/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dan_Cantor",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Dan Cantor",
+   "related": null
+  }
+ ],
+ "person/p_5b3cf1d452/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Raul_Julia",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Raul Julia",
    "related": null
   }
  ],
@@ -1023,6 +2227,16 @@
    "related": null
   }
  ],
+ "person/p_5c14b33823/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tim_Sweeney",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Tim Sweeney",
+   "related": null
+  }
+ ],
  "person/p_5c4e9ec8d8/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1033,6 +2247,16 @@
    "related": null
   }
  ],
+ "person/p_5c965ed61f/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tom_Perriello",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Tom Perriello",
+   "related": null
+  }
+ ],
  "person/p_5df4cafd50/": [
   {
    "label": "City of Delphi: Council Members",
@@ -1040,6 +2264,26 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Doyle Moore",
+   "related": null
+  }
+ ],
+ "person/p_5f2c4eabb7/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Patriot_Platform",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Patriot Platform",
+   "related": null
+  }
+ ],
+ "person/p_5f3c5d021d/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Julius_Evola",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Julius Evola",
    "related": null
   }
  ],
@@ -1074,6 +2318,26 @@
    "kind": "name_source",
    "confirms_name": true,
    "name_shown": "Daniel Stephens; Tim Radcliff",
+   "related": null
+  }
+ ],
+ "person/p_61d5622981/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stanley_Druckenmiller",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Stanley Druckenmiller",
+   "related": null
+  }
+ ],
+ "person/p_62aa6c9720/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chris_Lopez",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Chris Lopez",
    "related": null
   }
  ],
@@ -1133,6 +2397,26 @@
    "related": null
   }
  ],
+ "person/p_67507e11a3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Kasich",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "John Kasich",
+   "related": null
+  }
+ ],
+ "person/p_67ab9aa19b/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eli_Ben-Sasson",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Eli Ben-Sasson",
+   "related": null
+  }
+ ],
  "person/p_67cc8a9708/": [
   {
    "label": "Carroll County Townships",
@@ -1161,6 +2445,16 @@
    "related": null
   }
  ],
+ "person/p_699d371ad1/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gerald_Ford",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Gerald Ford",
+   "related": null
+  }
+ ],
  "person/p_69c4000c17/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1176,6 +2470,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Ronald Felz",
+   "related": null
+  }
+ ],
+ "person/p_6a320cb3b3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Craig_Federighi",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Craig Federighi",
    "related": null
   }
  ],
@@ -1207,6 +2511,16 @@
    "related": null
   }
  ],
+ "person/p_6c84973002/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stanley_Kurtz",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Stanley Kurtz",
+   "related": null
+  }
+ ],
  "person/p_6d70dc8876/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1235,6 +2549,16 @@
    "related": null
   }
  ],
+ "person/p_6ff8f32ca9/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Donald_J._Harris",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Donald J. Harris",
+   "related": null
+  }
+ ],
  "person/p_711b705270/": [
   {
    "label": "Carroll County Townships",
@@ -1255,6 +2579,16 @@
    "related": null
   }
  ],
+ "person/p_71be2d2e75/": [
+  {
+   "label": "The Martyr Made Substack (Substack)",
+   "url": "https://martyrmade.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_722a7e0619/": [
   {
    "label": "Carroll County Townships",
@@ -1262,6 +2596,46 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Dean Gangwer",
+   "related": null
+  }
+ ],
+ "person/p_7299ad8d18/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Trey_Gowdy",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Trey Gowdy",
+   "related": null
+  }
+ ],
+ "person/p_72b9f51b52/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/David_Meade",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "David Meade",
+   "related": null
+  }
+ ],
+ "person/p_72d284c75c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Warren_Buffett",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Warren Buffett",
+   "related": null
+  }
+ ],
+ "person/p_740a133506/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ben_Sasse",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ben Sasse",
    "related": null
   }
  ],
@@ -1285,6 +2659,16 @@
    "related": null
   }
  ],
+ "person/p_74cf116182/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Travis_Scott",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Travis Scott",
+   "related": null
+  }
+ ],
  "person/p_77e229abe3/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1300,6 +2684,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Larry Leach",
+   "related": null
+  }
+ ],
+ "person/p_78cddf4192/": [
+  {
+   "label": "Supercycle Theory (Substack)",
+   "url": "https://supercycletheory.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -1329,6 +2723,66 @@
    "related": null
   }
  ],
+ "person/p_79fff5f835/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brian_Stelter",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Brian Stelter",
+   "related": null
+  }
+ ],
+ "person/p_7a0cad00b8/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Cleese",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "John Cleese",
+   "related": null
+  }
+ ],
+ "person/p_7aaec56e5e/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/William_Wilberforce",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "William Wilberforce",
+   "related": null
+  }
+ ],
+ "person/p_7b00ebee62/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bob_Costas",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Bob Costas",
+   "related": null
+  }
+ ],
+ "person/p_7be5787d83/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ann_Widdecombe",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ann Widdecombe",
+   "related": null
+  }
+ ],
+ "person/p_7cec492f29/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bill_Clinton",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Bill Clinton",
+   "related": null
+  }
+ ],
  "person/p_7e57e22468/": [
   {
    "label": "Carroll County Townships",
@@ -1346,6 +2800,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Spencer Kingery",
+   "related": null
+  }
+ ],
+ "person/p_7f0bc4ba1d/": [
+  {
+   "label": "The Total State (Substack)",
+   "url": "https://auronmacintyre.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -1369,6 +2833,26 @@
    "related": null
   }
  ],
+ "person/p_85231e50a2/": [
+  {
+   "label": "The Anglish Book of Sayings (Substack)",
+   "url": "https://anglishsayings.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_8552e0655b/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tim_McGraw",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Tim McGraw",
+   "related": null
+  }
+ ],
  "person/p_8640fd21b7/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1386,6 +2870,16 @@
    "kind": "wikipedia",
    "confirms_name": true,
    "name_shown": "Rick Scott",
+   "related": null
+  }
+ ],
+ "person/p_86aed53c67/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Graham_Platner",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Graham Platner",
    "related": null
   }
  ],
@@ -1407,6 +2901,26 @@
    "related": null
   }
  ],
+ "person/p_8757e1f0a3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alexander_Soros",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Alexander Soros",
+   "related": null
+  }
+ ],
+ "person/p_878c930238/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aiden_Flora",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Aiden Flora",
+   "related": null
+  }
+ ],
  "person/p_8819c1200d/": [
   {
    "label": "Wikipedia: Jim Jordan",
@@ -1414,6 +2928,16 @@
    "kind": "wikipedia",
    "confirms_name": true,
    "name_shown": "Jim Jordan",
+   "related": null
+  }
+ ],
+ "person/p_884ae70d5f/": [
+  {
+   "label": "Tomlinson Talks (Substack)",
+   "url": "https://connortomlinson.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -1443,6 +2967,26 @@
    "related": null
   }
  ],
+ "person/p_8926c8d7e1/": [
+  {
+   "label": "Thaddeus Russell (Substack)",
+   "url": "https://thaddeusrussell.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_89edced269/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bobby_Fischer",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Bobby Fischer",
+   "related": null
+  }
+ ],
  "person/p_89f39d4fed/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1468,6 +3012,36 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Loren Hylton",
+   "related": null
+  }
+ ],
+ "person/p_8ab1594165/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tyler_Cowen",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Tyler Cowen",
+   "related": null
+  }
+ ],
+ "person/p_8ac6410793/": [
+  {
+   "label": "Geeks + Gamers RSS feed",
+   "url": "https://www.geeksandgamers.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "org/p_8b1b078132/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Young_Turks",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "The Young Turks",
    "related": null
   }
  ],
@@ -1507,6 +3081,56 @@
    "related": null
   }
  ],
+ "person/p_8d121cad8e/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/John_Allen_Chau",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "John Allen Chau",
+   "related": null
+  }
+ ],
+ "person/p_8d271954d0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eli_Crane",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Eli Crane",
+   "related": null
+  }
+ ],
+ "person/p_8e9181344d/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Reid",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Harry Reid",
+   "related": null
+  }
+ ],
+ "org/p_9026e2f08f/": [
+  {
+   "label": "Pop Culture Crisis podcast feed",
+   "url": "https://rss.libsyn.com/shows/552272/destinations/4768087.xml",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_904e4882b7/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bret_Weinstein",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Bret Weinstein",
+   "related": null
+  }
+ ],
  "person/p_9426a07188/": [
   {
    "label": "Wikipedia: Don Bacon",
@@ -1524,6 +3148,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Jared Goltz",
+   "related": null
+  }
+ ],
+ "person/p_94d38543d1/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/David_Duke",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "David Duke",
    "related": null
   }
  ],
@@ -1552,6 +3186,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Neda K. Duff",
+   "related": null
+  }
+ ],
+ "person/p_9791256e35/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Curtis_Sliwa",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Curtis Sliwa",
    "related": null
   }
  ],
@@ -1591,6 +3235,16 @@
    "related": null
   }
  ],
+ "person/p_99486319c1/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Donald_Rumsfeld",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Donald Rumsfeld",
+   "related": null
+  }
+ ],
  "person/p_998974ced1/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1598,6 +3252,16 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Mary Ann Blue",
+   "related": null
+  }
+ ],
+ "person/p_9a20e1740c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Steve_Forbes",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Steve Forbes",
    "related": null
   }
  ],
@@ -1611,6 +3275,34 @@
    "related": null
   }
  ],
+ "org/p_9d896229bc/": [
+  {
+   "label": "Timcast IRL (@TimcastIRL) on YouTube",
+   "url": "https://www.youtube.com/@TimcastIRL",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  },
+  {
+   "label": "Timcast IRL podcast feed",
+   "url": "https://rss.libsyn.com/shows/574450/destinations/4973860.xml",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "org/p_9dc719c653/": [
+  {
+   "label": "Old Glory Club (Substack)",
+   "url": "https://oldgloryclub.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_9e9549f3ec/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1618,6 +3310,16 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Lauren E. Duff",
+   "related": null
+  }
+ ],
+ "person/p_9ea6af1c53/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brian_Poindexter",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Brian Poindexter",
    "related": null
   }
  ],
@@ -1649,6 +3351,16 @@
    "related": null
   }
  ],
+ "person/p_9eead6e878/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jason_Arday",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jason Arday",
+   "related": null
+  }
+ ],
  "person/p_9f17cf3223/": [
   {
    "label": "Coumba Kebe campaign: About",
@@ -1656,6 +3368,26 @@
    "kind": "website",
    "confirms_name": true,
    "name_shown": "Coumba Kebe",
+   "related": null
+  }
+ ],
+ "person/p_9f9b19011c/": [
+  {
+   "label": "Unsafe (Substack)",
+   "url": "https://anncoulter.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_a01321427e/": [
+  {
+   "label": "New Right Poast (Substack)",
+   "url": "https://newrightpoast.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -1677,6 +3409,26 @@
    "related": null
   }
  ],
+ "person/p_a03afea82a/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Amy_Wax",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Amy Wax",
+   "related": null
+  }
+ ],
+ "person/p_a03b735e88/": [
+  {
+   "label": "The Brian Roemmele Report (Substack)",
+   "url": "https://brianroemmele.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_a06ced2035/": [
   {
    "label": "Wikipedia: Tom Cotton",
@@ -1687,6 +3439,26 @@
    "related": null
   }
  ],
+ "person/p_a1724cfbaf/": [
+  {
+   "label": "The Bones of Things (Substack)",
+   "url": "https://bandy1803.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_a1b6eae736/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jim_Inhofe",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jim Inhofe",
+   "related": null
+  }
+ ],
  "person/p_a411c44a4f/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1694,6 +3466,16 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Brandi Nichols Farrer",
+   "related": null
+  }
+ ],
+ "person/p_a4ecf3eeb1/": [
+  {
+   "label": "Saifedean (Substack)",
+   "url": "https://saifedean.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -1731,6 +3513,54 @@
    "related": null
   }
  ],
+ "org/p_a8650a84e9/": [
+  {
+   "label": "Timcast News (@TimcastNews) on YouTube",
+   "url": "https://www.youtube.com/@TimcastNews",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  },
+  {
+   "label": "Timcast News podcast feed",
+   "url": "https://rss.libsyn.com/shows/574455/destinations/4973885.xml",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_a89e95e72a/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Amanda_Seyfried",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Amanda Seyfried",
+   "related": null
+  }
+ ],
+ "person/p_a9de5c7c37/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tom_Harkin",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Tom Harkin",
+   "related": null
+  }
+ ],
+ "person/p_aa1ed195dc/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stacey_Abrams",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Stacey Abrams",
+   "related": null
+  }
+ ],
  "person/p_aa72f0c296/": [
   {
    "label": "Carroll County Information (county officers)",
@@ -1741,6 +3571,36 @@
    "related": null
   }
  ],
+ "person/p_aadba2f472/": [
+  {
+   "label": "Trad West (Substack)",
+   "url": "https://tradwest.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_abfad7e287/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Albert_Bourla",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Albert Bourla",
+   "related": null
+  }
+ ],
+ "person/p_ac9b496501/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/David_Fincher",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "David Fincher",
+   "related": null
+  }
+ ],
  "person/p_acbf20b490/": [
   {
    "label": "Delphi Community School Board",
@@ -1748,6 +3608,44 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Gil Smith",
+   "related": null
+  }
+ ],
+ "person/p_ad5d8e1318/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andrew_Bacevich",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Andrew Bacevich",
+   "related": null
+  }
+ ],
+ "person/p_ad843e7f12/": [
+  {
+   "label": "Tim Pool Show (@timpool) on YouTube",
+   "url": "https://www.youtube.com/@timpool",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  },
+  {
+   "label": "Timcast IRL (@TimcastIRL) on YouTube",
+   "url": "https://www.youtube.com/@TimcastIRL",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_aec1b3be0e/": [
+  {
+   "label": "Profit/Minute Guy (Substack)",
+   "url": "https://toddhagopian.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -1791,6 +3689,26 @@
    "related": null
   }
  ],
+ "person/p_b0f037fea8/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jefferson_Davis",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jefferson Davis",
+   "related": null
+  }
+ ],
+ "person/p_b11ec474e2/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Corey_Stewart",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Corey Stewart",
+   "related": null
+  }
+ ],
  "person/p_b17c5b01e4/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1798,6 +3716,26 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Rod Moudy",
+   "related": null
+  }
+ ],
+ "person/p_b23e61f971/": [
+  {
+   "label": "Evangelical Dark Web RSS feed",
+   "url": "https://evangelicaldarkweb.org/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_b2f4294db0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Francis_Fukuyama",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Francis Fukuyama",
    "related": null
   }
  ],
@@ -1811,6 +3749,16 @@
    "related": null
   }
  ],
+ "person/p_b35d750563/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andrew_Breitbart",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Andrew Breitbart",
+   "related": null
+  }
+ ],
  "person/p_b49f361a86/": [
   {
    "label": "Carroll County Townships",
@@ -1818,6 +3766,56 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "John A. Campbell",
+   "related": null
+  }
+ ],
+ "person/p_b4f391073a/": [
+  {
+   "label": "Steve Sailer RSS feed",
+   "url": "https://www.stevesailer.net/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_b4f919d08b/": [
+  {
+   "label": "The Woodchipper (Substack)",
+   "url": "https://bonifaceoption.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_b65e181764/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stephanie_Garcia_Richard",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Stephanie Garcia Richard",
+   "related": null
+  }
+ ],
+ "person/p_b750ceae3e/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jim_Pillen",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jim Pillen",
+   "related": null
+  }
+ ],
+ "person/p_b93baa8cff/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Frank_Turek",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Frank Turek",
    "related": null
   }
  ],
@@ -1864,6 +3862,56 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Jamie Rough",
+   "related": null
+  }
+ ],
+ "person/p_bcc0befb82/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bob_Ferguson_(politician)",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Bob Ferguson (politician)",
+   "related": null
+  }
+ ],
+ "person/p_bd2718d6c4/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heidi_Levine",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Heidi Levine",
+   "related": null
+  }
+ ],
+ "person/p_bfe232d3a0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jessica_Tarlov",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jessica Tarlov",
+   "related": null
+  }
+ ],
+ "person/p_c0154d5d45/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Christina_Bohannan",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Christina Bohannan",
+   "related": null
+  }
+ ],
+ "person/p_c03caf5ce7/": [
+  {
+   "label": "Lauren Southern (Substack)",
+   "url": "https://laurensouthern.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -1915,6 +3963,46 @@
    "related": null
   }
  ],
+ "person/p_c47b6ffce3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heartbeat_International",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Heartbeat International",
+   "related": null
+  }
+ ],
+ "person/p_c4d6bdfd72/": [
+  {
+   "label": "Kingpilled (Substack)",
+   "url": "https://kingpilled.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_c599611cf4/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ian_Fleming",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ian Fleming",
+   "related": null
+  }
+ ],
+ "person/p_c6ab237929/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Frank_Zappa",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Frank Zappa",
+   "related": null
+  }
+ ],
  "person/p_c7aec6e818/": [
   {
    "label": "Delphi Community School Board",
@@ -1932,6 +4020,16 @@
    "kind": "wikipedia",
    "confirms_name": true,
    "name_shown": "Anna Paulina Luna",
+   "related": null
+  }
+ ],
+ "person/p_c7dade88c0/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jill_Biden",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jill Biden",
    "related": null
   }
  ],
@@ -1953,6 +4051,66 @@
    "related": null
   }
  ],
+ "person/p_c90a8b6e9c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Daniel_Morgan",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Daniel Morgan",
+   "related": null
+  }
+ ],
+ "person/p_c93acd809b/": [
+  {
+   "label": "Owen’s Substack (Substack)",
+   "url": "https://owenbroadcast.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_c9b907ccda/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Frank_Sinatra",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Frank Sinatra",
+   "related": null
+  }
+ ],
+ "person/p_c9dd5d01d1/": [
+  {
+   "label": "J. Chase Davis RSS feed",
+   "url": "https://jchasedavis.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_ca21198608/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ben_McAdams",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ben McAdams",
+   "related": null
+  }
+ ],
+ "person/p_caf85ac389/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Amanda_Tyler",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Amanda Tyler",
+   "related": null
+  }
+ ],
  "person/p_cb04d824d7/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -1960,6 +4118,16 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Vicki Criswell",
+   "related": null
+  }
+ ],
+ "person/p_cb49db8486/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Evan_Bacon",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Evan Bacon",
    "related": null
   }
  ],
@@ -2003,6 +4171,16 @@
    "related": null
   }
  ],
+ "person/p_ce8ed9db19/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/JoAnna_Mendoza",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "JoAnna Mendoza",
+   "related": null
+  }
+ ],
  "person/p_cf73422050/": [
   {
    "label": "Jessica Bailey campaign: Meet Jessica",
@@ -2013,6 +4191,16 @@
    "related": null
   }
  ],
+ "person/p_d0c352507a/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Henry_Kissinger",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Henry Kissinger",
+   "related": null
+  }
+ ],
  "person/p_d10e983706/": [
   {
    "label": "Carroll County Commissioners",
@@ -2020,6 +4208,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Scott Ayres",
+   "related": null
+  }
+ ],
+ "person/p_d1ddaf3d09/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ezra_Klein",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ezra Klein",
    "related": null
   }
  ],
@@ -2079,6 +4277,26 @@
    "related": null
   }
  ],
+ "person/p_d5132bbe9e/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ilya_Sutskever",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Ilya Sutskever",
+   "related": null
+  }
+ ],
+ "person/p_d54978fb67/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Enten",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Harry Enten",
+   "related": null
+  }
+ ],
  "person/p_d63bedcfd6/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -2104,6 +4322,26 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Shane Evans",
+   "related": null
+  }
+ ],
+ "person/p_d8561e0fd9/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Caroline_Sunshine",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Caroline Sunshine",
+   "related": null
+  }
+ ],
+ "person/p_d8b12597a4/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Elaine_Luria",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Elaine Luria",
    "related": null
   }
  ],
@@ -2165,6 +4403,26 @@
    "related": null
   }
  ],
+ "person/p_dd31dd10e5/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Gabe_Newell",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Gabe Newell",
+   "related": null
+  }
+ ],
+ "person/p_ddb570fc9c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jennifer_Jason_Leigh",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jennifer Jason Leigh",
+   "related": null
+  }
+ ],
  "person/p_def3804784/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -2172,6 +4430,26 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Jane L. Rehwinkel",
+   "related": null
+  }
+ ],
+ "person/p_df14911b2b/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Howard_Pyle",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Howard Pyle",
+   "related": null
+  }
+ ],
+ "person/p_df7e5febb2/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Walter_Koenig",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Walter Koenig",
    "related": null
   }
  ],
@@ -2203,6 +4481,16 @@
    "related": null
   }
  ],
+ "person/p_e1452beed7/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andrew_Wouters",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Andrew Wouters",
+   "related": null
+  }
+ ],
  "person/p_e1d72f530d/": [
   {
    "label": "Carroll County Townships",
@@ -2223,6 +4511,16 @@
    "related": null
   }
  ],
+ "person/p_e4fc7babed/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dallas_Jenkins",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Dallas Jenkins",
+   "related": null
+  }
+ ],
  "person/p_e6996d282c/": [
   {
    "label": "Wikipedia: Jack Posobiec",
@@ -2240,6 +4538,36 @@
    "kind": "ballotpedia",
    "confirms_name": true,
    "name_shown": "Katie Ellspermann",
+   "related": null
+  }
+ ],
+ "person/p_e753ee3fac/": [
+  {
+   "label": "Corey J. Mahler RSS feed",
+   "url": "https://coreyjmahler.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_e81bb1ff95/": [
+  {
+   "label": "A Son of Old Glory (Substack)",
+   "url": "https://kaiserloengramm.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_e8c0877ac3/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fernando_Mendoza",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Fernando Mendoza",
    "related": null
   }
  ],
@@ -2293,6 +4621,14 @@
    "confirms_name": true,
    "name_shown": "Jim Baird",
    "related": null
+  },
+  {
+   "label": "Congressman Jim Baird (IN-4) on Facebook",
+   "url": "https://www.facebook.com/RepJimBaird",
+   "kind": "facebook",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
   }
  ],
  "person/p_e9d8dce9e3/": [
@@ -2302,6 +4638,16 @@
    "kind": "wikipedia",
    "confirms_name": true,
    "name_shown": "Jim Banks",
+   "related": null
+  }
+ ],
+ "person/p_ea5e0ebb28/": [
+  {
+   "label": "American Renaissance RSS feed",
+   "url": "https://www.amren.com/feed/",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -2325,6 +4671,16 @@
    "related": null
   }
  ],
+ "person/p_eb3f6583be/": [
+  {
+   "label": "Blockstream RSS feed",
+   "url": "https://blockstream.com/feed.xml",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_eb4b6b990a/": [
   {
    "label": "Carroll County Townships",
@@ -2332,6 +4688,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Dwaine K. Ward",
+   "related": null
+  }
+ ],
+ "person/p_eb76a1250f/": [
+  {
+   "label": "Real Talk with Zuby (Substack)",
+   "url": "https://zubymusic.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -2391,6 +4757,26 @@
    "related": null
   }
  ],
+ "person/p_edb014452c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andy_Jassy",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Andy Jassy",
+   "related": null
+  }
+ ],
+ "person/p_ee7aa84cfd/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Brett_Kavanaugh",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Brett Kavanaugh",
+   "related": null
+  }
+ ],
  "person/p_ee7ebe7906/": [
   {
    "label": "Wikipedia: Tim Burchett",
@@ -2401,6 +4787,26 @@
    "related": null
   }
  ],
+ "person/p_eea692d640/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Jeff_Ruby",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Jeff Ruby",
+   "related": null
+  }
+ ],
+ "person/p_eee0320f65/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/William_E._Simon",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "William E. Simon",
+   "related": null
+  }
+ ],
  "person/p_eef35e7846/": [
   {
    "label": "Wikipedia: Eric Schmitt",
@@ -2408,6 +4814,34 @@
    "kind": "wikipedia",
    "confirms_name": true,
    "name_shown": "Eric Schmitt",
+   "related": null
+  }
+ ],
+ "person/p_ef3380be02/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Charles_Manson",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Charles Manson",
+   "related": null
+  }
+ ],
+ "org/p_f084662ff1/": [
+  {
+   "label": "Tim Pool's @Timcast channel (video of The Culture War)",
+   "url": "https://www.youtube.com/@Timcast",
+   "kind": "youtube",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  },
+  {
+   "label": "The Culture War Podcast with Tim Pool feed",
+   "url": "https://rss.libsyn.com/shows/552267/destinations/4768057.xml",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
@@ -2439,6 +4873,16 @@
    "related": null
   }
  ],
+ "person/p_f26131e151/": [
+  {
+   "label": "Fr Calvin Robinson (Substack)",
+   "url": "https://calvinrobinson.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_f26a037beb/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -2467,6 +4911,16 @@
    "related": null
   }
  ],
+ "person/p_f50a778cfc/": [
+  {
+   "label": "Gab News RSS feed",
+   "url": "https://news.gab.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_f527efb89c/": [
   {
    "label": "Carroll County Townships",
@@ -2487,6 +4941,46 @@
    "related": null
   }
  ],
+ "person/p_f5a634b972/": [
+  {
+   "label": "The Anglish Times (Substack)",
+   "url": "https://theanglishtimes.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_f97e8dcc5c/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Don_Toliver",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Don Toliver",
+   "related": null
+  }
+ ],
+ "person/p_f996d5b2a7/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Alan_Greenspan",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Alan Greenspan",
+   "related": null
+  }
+ ],
+ "person/p_f9de221cdc/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chris_Cillizza",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Chris Cillizza",
+   "related": null
+  }
+ ],
  "person/p_f9ee625303/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -2504,6 +4998,16 @@
    "kind": "official_bio",
    "confirms_name": true,
    "name_shown": "Jamie Musall",
+   "related": null
+  }
+ ],
+ "person/p_fa782c8405/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Coleman_Hughes",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Coleman Hughes",
    "related": null
   }
  ],
@@ -2563,6 +5067,16 @@
    "related": null
   }
  ],
+ "person/p_fb8708bf7e/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Andrew_Bridgen",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Andrew Bridgen",
+   "related": null
+  }
+ ],
  "person/p_fc4e86c77f/": [
   {
    "label": "Ballotpedia: Carroll County, Indiana, elections, 2026",
@@ -2581,6 +5095,44 @@
    "related": null
   }
  ],
+ "org/p_fca0215f06/": [
+  {
+   "label": "The Green Room at Timcast podcast feed",
+   "url": "https://rss.libsyn.com/shows/591915/destinations/5143330.xml",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
+ "person/p_fce70e6af5/": [
+  {
+   "label": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wes_Moore",
+   "kind": "wikipedia",
+   "confirms_name": true,
+   "name_shown": "Wes Moore",
+   "related": null
+  }
+ ],
+ "person/p_fe247a4f2f/": [
+  {
+   "label": "Protestia RSS feed",
+   "url": "https://protestia.com/feed",
+   "kind": "rss",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  },
+  {
+   "label": "Insurgency News (Substack)",
+   "url": "https://protestia.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
+   "related": null
+  }
+ ],
  "person/p_fe3e1ca489/": [
   {
    "label": "Wikipedia: Rand Paul",
@@ -2588,6 +5140,16 @@
    "kind": "wikipedia",
    "confirms_name": true,
    "name_shown": "Rand Paul",
+   "related": null
+  }
+ ],
+ "person/p_fe6c10c948/": [
+  {
+   "label": "Peter McCormack (Substack)",
+   "url": "https://petermccormack.substack.com/",
+   "kind": "substack",
+   "confirms_name": false,
+   "name_shown": null,
    "related": null
   }
  ],
