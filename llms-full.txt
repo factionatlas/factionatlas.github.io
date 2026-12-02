@@ -45,6 +45,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Americans United for Life (AUL)](https://factionatlas.github.io/faction/org_aul/) — Own site: 'Since 1971, Americans United for Life (AUL) has advanced the human right to life in culture, law, and policy'; 'The first national pro-life organization in the country, AUL is a nonprofit, public-interest law…
 - [Andreessen Horowitz (a16z)](https://factionatlas.github.io/faction/org_a16z/) — Venture firm founded in 2009 by Marc Andreessen and Ben Horowitz (Wikipedia).
 - [Anduril Industries (defense-tech founders)](https://factionatlas.github.io/faction/org_anduril/) — Defense technology company founded 20 April 2017 by Palmer Luckey, Trae Stephens, Matt Grimm, Joe Chen and Brian Schimpf (Wikipedia), backed by Founders Fund.
+- [Anglosphere national-populist right (Canada, Australia)](https://factionatlas.github.io/faction/ca_national_populist_right/) — National-populist and conservative-populist current on the Canadian right, provisionally grouped around media and commentary that oppose the Liberal government and what they call regime media. Created Q6 'for now'; coun…
 - [Antelope Hill Publishing](https://factionatlas.github.io/faction/org_antelope_hill/) — Faction entry: Antelope Hill Publishing
 - [Anti-Federalists (1787–1789)](https://factionatlas.github.io/faction/hist_anti_federalists/) — Opponents of ratifying the 1787 Constitution without amendment, led by Patrick Henry with George Mason, Richard Henry Lee, George Clinton, Melancton Smith and Robert Yates. They feared a consolidated national government…
 - [Anti-Israel / anti-war right](https://factionatlas.github.io/faction/anti_israel_antiwar/) — Accounts organized around opposing U.S. support for Israel and new Mideast wars, including Iran in 2026. This cuts across the groypers, the CN NXR wing and the Tucker/Candace sphere. Former members are not automatically…
@@ -75,7 +76,6 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [California College Republicans (CRA)](https://factionatlas.github.io/faction/org_cra_chapter_california/) — Faction entry: California College Republicans (CRA)
 - [California Young Republicans (YRNF)](https://factionatlas.github.io/faction/org_yrnf_chapter_california/) — Faction entry: California Young Republicans (YRNF)
 - [Campus Martius (Ohio, OGC)](https://factionatlas.github.io/faction/org_ogc_campus_martius/) — Faction entry: Campus Martius (Ohio, OGC)
-- [Canadian national-populist right](https://factionatlas.github.io/faction/ca_national_populist_right/) — National-populist and conservative-populist current on the Canadian right, provisionally grouped around media and commentary that oppose the Liberal government and what they call regime media. Created Q6 'for now'; coun…
 - [Candace Owens orbit](https://factionatlas.github.io/faction/tc_candace_orbit/) — Candace Owens and the accounts that carry her Charlie Kirk / TPUSA / Erika Kirk narratives. Owens on 'Pro-Israel psychos' and TPUSA (post); Stew Peters on Mitch Snow's Fort Huachuca testimony to Owens (post); Sam Parker…
 - [Care Net](https://factionatlas.github.io/faction/org_care_net/) — Own About page: 'Founded in 1975, Care Net is a Pro Abundant Life ministry that empowers women and men considering abortion to choose life for their unborn children and find abundant life in Christ'; 'one of the largest…
 - [Cascade Frontier (Oregon and Western Washington, OGC)](https://factionatlas.github.io/faction/org_ogc_cascade_frontier/) — Faction entry: Cascade Frontier (Oregon and Western Washington, OGC)
@@ -201,6 +201,11 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Florida Young Republicans (YRNF)](https://factionatlas.github.io/faction/org_yrnf_chapter_florida/) — Faction entry: Florida Young Republicans (YRNF)
 - [FNT / anti-woke entertainment](https://factionatlas.github.io/faction/fnt_culture_war/) — Entertainment commentators who oppose 'woke' Hollywood and gaming (Nerdrotic, Critical Drinker, Geeks + Gamers). They are mostly culture-war rather than factional politics.
 - [Focus on the Family](https://factionatlas.github.io/faction/org_focus_on_the_family/) — American evangelical Protestant organization founded 1977 by James Dobson, based in Colorado Springs (Wikipedia).
+- [Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand)](https://factionatlas.github.io/faction/reg_anglosphere/) — Faction entry: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand)
+- [Foreign: Asia-Pacific](https://factionatlas.github.io/faction/reg_asia_pacific/) — Faction entry: Foreign: Asia-Pacific
+- [Foreign: Continental Europe](https://factionatlas.github.io/faction/reg_europe/) — Faction entry: Foreign: Continental Europe
+- [Foreign: Latin America](https://factionatlas.github.io/faction/reg_latin_america/) — Faction entry: Foreign: Latin America
+- [Foreign: Middle East](https://factionatlas.github.io/faction/reg_middle_east/) — Faction entry: Foreign: Middle East
 - [Foundation for Defense of Democracies (FDD)](https://factionatlas.github.io/faction/org_fdd/) — The Foundation for Defense of Democracies (FDD) describes itself as "a Washington, DC-based nonpartisan 501(c)(3) research institute focusing on national security and foreign policy", founded shortly after the attacks o…
 - [Foundation for Economic Education (FEE)](https://factionatlas.github.io/faction/org_fee/) — Faction entry: Foundation for Economic Education (FEE)
 - [Founder's Garden (Michigan Upper Peninsula, OGC)](https://factionatlas.github.io/faction/org_ogc_founders_garden/) — Faction entry: Founder's Garden (Michigan Upper Peninsula, OGC)
@@ -604,7 +609,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Tucker / Candace populist sphere](https://factionatlas.github.io/faction/tucker_candace_sphere/) — Populist media figures (Tucker Carlson, Candace Owens, Megyn Kelly and others) who broke with pro-Israel conservatism. Candace Owens is also feuding with TPUSA over Charlie Kirk's assassination. Critics call them 'woke…
 - [Tucker Carlson orbit](https://factionatlas.github.io/faction/tc_tucker_orbit/) — Tucker Carlson and accounts that amplify or defend him. In the saved posts he covers Israel arms transfers (post) and hosts guests that the mainstream right also uses, such as Andy Ngo on the Zizians (post).
 - [Turning Point USA / Turning Point Action](https://factionatlas.github.io/faction/org_tpusa/) — Campus conservative organization founded 2012 by Charlie Kirk and Bill Montgomery; affiliates include Turning Point Action (electoral arm) and TPUSA Faith (Wikipedia). Kirk led it until his assassination in September 20…
-- [UK & European right](https://factionatlas.github.io/faction/uk_euro_right/) — UK and European commentators. As of Sept–Oct 2026 the UK right is split between Nigel Farage's Reform UK and Rupert Lowe's Restore Britain (a registered party since 20 Mar 2026). Most of the followed accounts side with…
+- [UK & Anglosphere right](https://factionatlas.github.io/faction/uk_euro_right/) — UK and European commentators. As of Sept–Oct 2026 the UK right is split between Nigel Farage's Reform UK and Rupert Lowe's Restore Britain (a registered party since 20 Mar 2026). Most of the followed accounts side with…
 - [UK parliamentary right](https://factionatlas.github.io/faction/uk_parliamentary_right/) — Faction entry: UK parliamentary right
 - [UnidosUS](https://factionatlas.github.io/faction/org_unidosus/) — Official who-we-are page: 'UnidosUS is a nonprofit, nonpartisan organization that serves as the nation’s largest Hispanic civil rights and advocacy organization' and has, since 1968, 'built a stronger America by creatin…
 - [UNITE HERE](https://factionatlas.github.io/faction/org_unite_here/) — Official who-we-are page: 'UNITE HERE is a labor union that represents 300,000 working people across Canada and the United States' in hotels, gaming, food service, manufacturing, textile, distribution, laundry, transpor…
@@ -737,7 +742,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@CTGOP](https://factionatlas.github.io/org/p_8a8b858a43/) — republican
 - [@cutthrucrypto](https://factionatlas.github.io/org/p_6db272ce45/) — Exclusive home: Non-political . Public profile: @cutthrucrypto on X.
 - [@cvj_ai](https://factionatlas.github.io/org/p_69fcf06b28/) — Exclusive home: Non-political . Public profile: @cvj_ai on X.
-- [@dailymail](https://factionatlas.github.io/org/p_68483a960f/) — Exclusive home: UK & European right . Public profile: @dailymail on X.
+- [@dailymail](https://factionatlas.github.io/org/p_68483a960f/) — Exclusive home: UK & Anglosphere right . Public profile: @dailymail on X.
 - [@davola_exchange](https://factionatlas.github.io/org/p_d6ca63456d/) — Exclusive home: Non-political . Public profile: @davola_exchange on X.
 - [@DCCC](https://factionatlas.github.io/org/p_4a2c67c14d/) — Exclusive home: Democratic Congressional Campaign Committee (DCCC) . Public profile: @DCCC on X.
 - [@DEADLINE](https://factionatlas.github.io/org/p_fefea01999/) — Exclusive home: Non-political . Public profile: @DEADLINE on X.
@@ -763,7 +768,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@fortnite](https://factionatlas.github.io/org/p_4f4df62e0d/) — Exclusive home: Non-political . Public profile: @fortnite on X.
 - [@frontieratechit](https://factionatlas.github.io/org/p_225d8af778/) — Exclusive home: Non-political . Public profile: @frontieratechit on X.
 - [@FutureBit](https://factionatlas.github.io/org/p_30ecd5f1c2/) — Exclusive home: Non-political . Public profile: @FutureBit on X.
-- [@gbpolitcs](https://factionatlas.github.io/org/p_e0243c43c9/) — Exclusive home: UK & European right . Public profile: @gbpolitcs on X.
+- [@gbpolitcs](https://factionatlas.github.io/org/p_e0243c43c9/) — Exclusive home: UK & Anglosphere right . Public profile: @gbpolitcs on X.
 - [@gcandlegazette](https://factionatlas.github.io/org/p_f2424a3c2b/) — Exclusive home: Non-political . Public profile: @gcandlegazette on X.
 - [@GenOpp](https://factionatlas.github.io/org/p_e99157db99/) — Arlington, VA
 - [@GiveWell](https://factionatlas.github.io/org/p_d77d751f84/) — Oakland, CA
@@ -854,7 +859,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@teslaconomics](https://factionatlas.github.io/org/p_12dc57138f/) — Exclusive home: Non-political . Public profile: @teslaconomics on X.
 - [@thebitcoinlife_](https://factionatlas.github.io/org/p_4df85dd1a7/) — Exclusive home: Non-political . Public profile: @thebitcoinlife_ on X.
 - [@theblaze](https://factionatlas.github.io/org/p_220eccb8c1/) — news site account, The Blaze
-- [@theclipper795](https://factionatlas.github.io/org/p_dd55afdbbf/) — Exclusive home: UK & European right . Public profile: @theclipper795 on X.
+- [@theclipper795](https://factionatlas.github.io/org/p_dd55afdbbf/) — Exclusive home: UK & Anglosphere right . Public profile: @theclipper795 on X.
 - [@thedailydraught](https://factionatlas.github.io/org/p_c0cd3272d8/) — Exclusive home: Non-political . Public profile: @thedailydraught on X.
 - [@thedatagooroo](https://factionatlas.github.io/org/p_5d47a0d3ab/) — Exclusive home: MAGA movement . Public profile: @thedatagooroo on X.
 - [@tmz](https://factionatlas.github.io/org/p_298eccfe94/) — Exclusive home: Non-political . Public profile: @tmz on X.
@@ -907,7 +912,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Americans for Limited Government](https://factionatlas.github.io/org/p_fe0df20dab/) — Exclusive home: Free-speech Enlightenment liberals . Public profile: @LimitGovt on X.
 - [Angel](https://factionatlas.github.io/org/p_6116e518ef/) — Exclusive home: Non-political . Public profile: @AngelStudiosInc on X.
 - [Anglican Aesthetics](https://factionatlas.github.io/org/p_0c8029fb27/) — Exclusive home: Non-political theology / ministry . Public profile: @AngAesthetics on X.
-- [ANIA](https://factionatlas.github.io/org/p_4ee930a876/) — Exclusive home: Non-political . Public profile: @theaiagencysv on X.
+- [ANIA](https://factionatlas.github.io/org/p_4ee930a876/) — Exclusive home: Foreign: Latin America . Public profile: @theaiagencysv on X.
 - [Answers in Genesis](https://factionatlas.github.io/org/p_d923dc1563/) — USA
 - [Antelope Hill Publishing](https://factionatlas.github.io/org/p_dfe20e2b1d/) — Exclusive home: Antelope Hill Publishing . Public profile: @AntelopeHill on X.
 - [Anthropic](https://factionatlas.github.io/org/p_41f9cc1c21/) — Exclusive home: Non-political . Public profile: @anthropicai on X.
@@ -1351,7 +1356,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Rocky Mountain Groyper](https://factionatlas.github.io/org/p_30a960d9e6/) — Exclusive home: Groypers (Fuentes) . Public profile: @Rockymtngroyper on X.
 - [Ron Paul Institute](https://factionatlas.github.io/org/p_d0a526d4dc/) — Exclusive home: Ron Paul Institute for Peace and Prosperity . Public profile: @RonPaulInstitut on X.
 - [Roosevelt Institute](https://factionatlas.github.io/org/p_85af39d215/) — Exclusive home: Roosevelt Institute . Public profile: @rooseveltinst on X.
-- [RT](https://factionatlas.github.io/org/p_c2d5b0fbaa/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @RT_com on X.
+- [RT](https://factionatlas.github.io/org/p_c2d5b0fbaa/) — Exclusive home: Foreign: Continental Europe . Public profile: @RT_com on X.
 - [Ryze AI - autopilot for paid ads and SEO](https://factionatlas.github.io/org/p_976f249a26/) — Exclusive home: Non-political . Public profile: @getryze on X.
 - [S.ocks](https://factionatlas.github.io/org/p_e274f817b1/) — Exclusive home: Groypers (Fuentes) . Public profile: @whitesocksAF on X.
 - [San Antonio Young Republicans](https://factionatlas.github.io/org/p_a92acbf776/) — Exclusive home: San Antonio Young Republicans (YRNF) . Public profile: @SanAntonioYR on X.
@@ -1405,7 +1410,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [The Associated Press](https://factionatlas.github.io/org/p_6e2428dee2/) — Exclusive home: Non-political . Public profile: @ap on X.
 - [The Axe and Paddle Society](https://factionatlas.github.io/org/p_f3910b182a/) — Exclusive home: The Axe and Paddle Society (western Michigan, OGC) .
 - [The Babylon Bee](https://factionatlas.github.io/org/p_9e1a29ab7a/) — United States
-- [The Bitcoin Office](https://factionatlas.github.io/org/p_3863793eca/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @bitcoinofficesv on X.
+- [The Bitcoin Office](https://factionatlas.github.io/org/p_3863793eca/) — Exclusive home: Foreign: Latin America . Public profile: @bitcoinofficesv on X.
 - [The Black Apple Trading Company](https://factionatlas.github.io/org/p_31158410cf/) — Exclusive home: The Black Apple Trading Company (Northwest Arkansas, OGC) .
 - [The Blackland Prairie Riders](https://factionatlas.github.io/org/p_9ebcb83096/) — Exclusive home: The Blackland Prairie Riders (North Texas, OGC) .
 - [The Blockstream App](https://factionatlas.github.io/org/p_d75fe4f80a/) — Exclusive home: Non-political . Public profile: @BlockstreamApp on X.
@@ -1473,7 +1478,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [The State News](https://factionatlas.github.io/org/p_2faaaae266/) — Exclusive home: Non-political . Public profile: @thesnews on X.
 - [The Steam & Steel Society](https://factionatlas.github.io/org/p_0442234fb4/) — Exclusive home: The Steam & Steel Society (Omaha, Nebraska, OGC) .
 - [The Stonewall Society](https://factionatlas.github.io/org/p_a830f655a0/) — Exclusive home: The Stonewall Society (Shenandoah Valley, Virginia, OGC) .
-- [The Telegraph](https://factionatlas.github.io/org/p_6a96fb329f/) — Exclusive home: UK & European right . Public profile: @telegraph on X.
+- [The Telegraph](https://factionatlas.github.io/org/p_6a96fb329f/) — Exclusive home: UK & Anglosphere right . Public profile: @telegraph on X.
 - [The Verge](https://factionatlas.github.io/org/p_707419796a/) — Exclusive home: Non-political . Public profile: @verge on X.
 - [The Vetus Dominium Club](https://factionatlas.github.io/org/p_762cc47b95/) — Exclusive home: The Vetus Dominium Club (Virginia, OGC) .
 - [The Wall Street Journal](https://factionatlas.github.io/org/p_95125b56fd/) — Exclusive home: Mainstream Right . Public profile: @WSJ on X.
@@ -1506,7 +1511,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Vermont Libertarian Party](https://factionatlas.github.io/org/p_e90c0b3d82/) — libertarian
 - [Virginia Young Republicans](https://factionatlas.github.io/org/p_a1586e034c/) — Exclusive home: Virginia Young Republicans (YRNF) . Public profile: @VirginiaYRs on X.
 - [Visegrád 24](https://factionatlas.github.io/org/p_2e3e93c49c/) — Visegrad
-- [Vox Populi](https://factionatlas.github.io/org/p_b7adfa3ad3/) — Exclusive home: UK & European right . Public profile: @vpopulimedia on X.
+- [Vox Populi](https://factionatlas.github.io/org/p_b7adfa3ad3/) — Exclusive home: UK & Anglosphere right . Public profile: @vpopulimedia on X.
 - [VOX 🇪🇸](https://factionatlas.github.io/org/p_4a11a0c606/) — Exclusive home: Continental European right . Public profile: @vox_es on X.
 - [VT Republican Party](https://factionatlas.github.io/org/p_9b8009b337/) — republican
 - [Wall Street Apes](https://factionatlas.github.io/org/p_b8cd59cbae/) — United States of Corruption
@@ -1696,7 +1701,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@AlphaDoge12](https://factionatlas.github.io/person/p_95bbea76b1/) — Ohio, USA
 - [@amanitavirosa2](https://factionatlas.github.io/person/p_d797dc8cd7/) — Exclusive home: Non-political . Public profile: @amanitavirosa2 on X.
 - [@america](https://factionatlas.github.io/person/p_845ba7a52c/) — Exclusive home: Tech Right . Public profile: @america on X.
-- [@amjadt25](https://factionatlas.github.io/person/p_fdecc04514/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @amjadt25 on X.
+- [@amjadt25](https://factionatlas.github.io/person/p_fdecc04514/) — Exclusive home: Foreign: Middle East . Public profile: @amjadt25 on X.
 - [@anabology](https://factionatlas.github.io/person/p_2709019d41/) — Exclusive home: Non-political . Public profile: @anabology on X.
 - [@anacondaprocl](https://factionatlas.github.io/person/p_9899a2f3ce/) — Exclusive home: Anti-Israel / anti-war right . Public profile: @anacondaprocl on X.
 - [@AnarClips](https://factionatlas.github.io/person/p_b46d2f714e/) — Exclusive home: Ignored . Public profile: @AnarClips on X.
@@ -1783,7 +1788,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@bizzlegpt](https://factionatlas.github.io/person/p_4743d298aa/) — Exclusive home: Non-political . Public profile: @bizzlegpt on X.
 - [@blabberingc](https://factionatlas.github.io/person/p_11c8f92e56/) — Exclusive home: Non-political . Public profile: @blabberingc on X.
 - [@blankspeaker](https://factionatlas.github.io/person/p_1fd035e341/) — Exclusive home: Non-political . Public profile: @blankspeaker on X.
-- [@Blayney20](https://factionatlas.github.io/person/p_857c03f1f5/) — Exclusive home: UK & European right . Public profile: @Blayney20 on X.
+- [@Blayney20](https://factionatlas.github.io/person/p_857c03f1f5/) — Exclusive home: UK & Anglosphere right . Public profile: @Blayney20 on X.
 - [@blockchainchick](https://factionatlas.github.io/person/p_fa4967ebbd/) — Exclusive home: Non-political . Public profile: @blockchainchick on X.
 - [@Blockstream](https://factionatlas.github.io/person/p_eb3f6583be/) — Exclusive home: Non-political . Public profile: @Blockstream on X.
 - [@BlockstreamHelp](https://factionatlas.github.io/person/p_d96edc5fdb/) — Exclusive home: Non-political . Public profile: @BlockstreamHelp on X.
@@ -1940,7 +1945,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@CurtTigges](https://factionatlas.github.io/person/p_58ae954319/) — Exclusive home: Non-political . Public profile: @CurtTigges on X.
 - [@cvltteuton8001](https://factionatlas.github.io/person/p_1947131005/) — Exclusive home: Dissident Right . Public profile: @cvltteuton8001 on X.
 - [@cyber_razz](https://factionatlas.github.io/person/p_6f96180179/) — Exclusive home: Non-political . Public profile: @cyber_razz on X.
-- [@cyberpunkdingo](https://factionatlas.github.io/person/p_076fae2fbd/) — Exclusive home: National-populist right . Public profile: @cyberpunkdingo on X.
+- [@cyberpunkdingo](https://factionatlas.github.io/person/p_076fae2fbd/) — Exclusive home: Anglosphere national-populist right (Canada, Australia) . Public profile: @cyberpunkdingo on X.
 - [@cynthia1227494](https://factionatlas.github.io/person/p_41ed853770/) — Exclusive home: Non-political . Public profile: @cynthia1227494 on X.
 - [@cypher_tank](https://factionatlas.github.io/person/p_2f6d04b9ff/) — Exclusive home: Non-political . Public profile: @cypher_tank on X.
 - [@daisym090](https://factionatlas.github.io/person/p_b04e46a630/) — Exclusive home: Mainstream Right . Public profile: @daisym090 on X.
@@ -2022,7 +2027,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@elleren7](https://factionatlas.github.io/person/p_1661c4a55d/) — Exclusive home: MAGA-dissident independents . Public profile: @elleren7 on X.
 - [@emjay_too](https://factionatlas.github.io/person/p_ee8ba97faa/) — Exclusive home: Non-political . Public profile: @emjay_too on X.
 - [@emmachuuks](https://factionatlas.github.io/person/p_e4f2b0a43f/) — Exclusive home: Non-political . Public profile: @emmachuuks on X.
-- [@emmanuelmacron](https://factionatlas.github.io/person/p_037534e50c/) — Exclusive home: Center / moderates . Public profile: @emmanuelmacron on X.
+- [@emmanuelmacron](https://factionatlas.github.io/person/p_037534e50c/) — Exclusive home: Foreign: Continental Europe . Public profile: @emmanuelmacron on X.
 - [@emperorthickems](https://factionatlas.github.io/person/p_18ba575cff/) — Exclusive home: Dissident Right . Public profile: @emperorthickems on X.
 - [@enlightenedcyn1](https://factionatlas.github.io/person/p_cc2862d6df/) — Exclusive home: Mainstream Right . Public profile: @enlightenedcyn1 on X.
 - [@entosaleem](https://factionatlas.github.io/person/p_7634055232/) — Exclusive home: Non-political . Public profile: @entosaleem on X.
@@ -2086,7 +2091,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@gen0m1cs](https://factionatlas.github.io/person/p_2b27fb57ea/) — Exclusive home: Non-political . Public profile: @gen0m1cs on X.
 - [@geng_zast](https://factionatlas.github.io/person/p_6df8374950/) — Exclusive home: Non-political . Public profile: @geng_zast on X.
 - [@gentleman_ways](https://factionatlas.github.io/person/p_0383b5209a/) — Exclusive home: Non-political . Public profile: @gentleman_ways on X.
-- [@georgegalloway](https://factionatlas.github.io/person/p_4dcf0abf5d/) — Exclusive home: Socialist left . Public profile: @georgegalloway on X.
+- [@georgegalloway](https://factionatlas.github.io/person/p_4dcf0abf5d/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) . Public profile: @georgegalloway on X.
 - [@gerryjacks89548](https://factionatlas.github.io/person/p_579d400d84/) — Exclusive home: Dissident Right . Public profile: @gerryjacks89548 on X.
 - [@GetVideoHQ](https://factionatlas.github.io/person/p_c267d57887/) — Earth
 - [@GlobalViewShow](https://factionatlas.github.io/person/p_7fcb91981f/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @GlobalViewShow on X.
@@ -2286,7 +2291,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@kkondik](https://factionatlas.github.io/person/p_9e4b3b29c8/) — Exclusive home: Non-political . Public profile: @kkondik on X.
 - [@kmele](https://factionatlas.github.io/person/p_c600da5045/) — editor, @TangleNews
 - [@Kneon](https://factionatlas.github.io/person/p_9a7aa9a27b/) — Pittsburgh, PA
-- [@knightsbyben](https://factionatlas.github.io/person/p_9d43617425/) — Exclusive home: UK & European right . Public profile: @knightsbyben on X.
+- [@knightsbyben](https://factionatlas.github.io/person/p_9d43617425/) — Exclusive home: UK & Anglosphere right . Public profile: @knightsbyben on X.
 - [@knutsvanholm](https://factionatlas.github.io/person/p_b8b841f80f/) — Exclusive home: Non-political . Public profile: @knutsvanholm on X.
 - [@konig0000](https://factionatlas.github.io/person/p_8efe8e02ff/) — Exclusive home: Non-political . Public profile: @konig0000 on X.
 - [@koshercockney](https://factionatlas.github.io/person/p_6053838a49/) — Exclusive home: Pro-Israel right (RJC / ZOA / JPC / Commentary) . Public profile: @koshercockney on X.
@@ -2336,7 +2341,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@lucasanwyl](https://factionatlas.github.io/person/p_ea3ef7ddb8/) — Exclusive home: Non-political . Public profile: @lucasanwyl on X.
 - [@lucasbean91](https://factionatlas.github.io/person/p_a627b0c3dd/) — Exclusive home: Non-political . Public profile: @lucasbean91 on X.
 - [@lucasgagex](https://factionatlas.github.io/person/p_0317b5463a/) — Exclusive home: Non-political . Public profile: @lucasgagex on X.
-- [@lucyjaynewhite1](https://factionatlas.github.io/person/p_b642f99dc3/) — Exclusive home: UK & European right . Public profile: @lucyjaynewhite1 on X.
+- [@lucyjaynewhite1](https://factionatlas.github.io/person/p_b642f99dc3/) — Exclusive home: UK & Anglosphere right . Public profile: @lucyjaynewhite1 on X.
 - [@lukemoon1](https://factionatlas.github.io/person/p_ff8df4b57e/) — Exclusive home: Trump-loyal core . Public profile: @lukemoon1 on X.
 - [@lukeobrien](https://factionatlas.github.io/person/p_03556ec5c7/) — Exclusive home: Progressive left . Public profile: @lukeobrien on X.
 - [@LukeWSchmidt](https://factionatlas.github.io/person/p_01232afa89/) — Exclusive home: Restore Britain bloc . Public profile: @LukeWSchmidt on X.
@@ -2709,7 +2714,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@SteveLanceNTD](https://factionatlas.github.io/person/p_e3e5b8920e/) — Exclusive home: Mainstream Right . Public profile: @SteveLanceNTD on X.
 - [@steveneiselen](https://factionatlas.github.io/person/p_adde66d0dd/) — Exclusive home: Groypers (Fuentes) . Public profile: @steveneiselen on X.
 - [@StevenJ67130757](https://factionatlas.github.io/person/p_9abbc12088/) — Exclusive home: Non-political . Public profile: @StevenJ67130757 on X.
-- [@stevenjonmiller](https://factionatlas.github.io/person/p_258249fb1b/) — Exclusive home: UK & European right . Public profile: @stevenjonmiller on X.
+- [@stevenjonmiller](https://factionatlas.github.io/person/p_258249fb1b/) — Exclusive home: UK & Anglosphere right . Public profile: @stevenjonmiller on X.
 - [@stevenmarkryan](https://factionatlas.github.io/person/p_5c54cc32b2/) — Exclusive home: Non-political . Public profile: @stevenmarkryan on X.
 - [@SteveSimple](https://factionatlas.github.io/person/p_f663d42f1d/) — Raleigh, NC
 - [@Strategy](https://factionatlas.github.io/person/p_8608d17e8e/) — Exclusive home: Non-political . Public profile: @Strategy on X.
@@ -2750,7 +2755,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [@thekingsridge](https://factionatlas.github.io/person/p_5acb0132c3/) — Exclusive home: Christian Conservatives . Public profile: @thekingsridge on X.
 - [@thekosmicnomad](https://factionatlas.github.io/person/p_341b1bb4e1/) — Exclusive home: Non-political . Public profile: @thekosmicnomad on X.
 - [@TheLAPurchaser](https://factionatlas.github.io/person/p_39a56d618b/) — Exclusive home: Non-political . Public profile: @TheLAPurchaser on X.
-- [@thelastcockney](https://factionatlas.github.io/person/p_18cda4cbae/) — Exclusive home: UK & European right . Public profile: @thelastcockney on X.
+- [@thelastcockney](https://factionatlas.github.io/person/p_18cda4cbae/) — Exclusive home: UK & Anglosphere right . Public profile: @thelastcockney on X.
 - [@thenamanraj](https://factionatlas.github.io/person/p_fa353d275c/) — Exclusive home: Non-political . Public profile: @thenamanraj on X.
 - [@thepatosuaj](https://factionatlas.github.io/person/p_d4038b4fa4/) — Exclusive home: Non-political . Public profile: @thepatosuaj on X.
 - [@TheQuartering](https://factionatlas.github.io/person/p_f28eb53a09/) — Milwaukee, WI
@@ -2989,7 +2994,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Alan Gottlieb](https://factionatlas.github.io/person/p_624b03fadd/) — Exclusive home: Second Amendment Foundation (SAF) .
 - [Alan Greenspan](https://factionatlas.github.io/person/p_f996d5b2a7/) — Died 2026-06-22 (source).
 - [Alan Jackson](https://factionatlas.github.io/person/p_0806258582/) — Burlington Township, Trustee, Carroll County, IN, sitting source
-- [Alan Jones](https://factionatlas.github.io/person/p_1284f7953b/) — Exclusive home: National-populist right .
+- [Alan Jones](https://factionatlas.github.io/person/p_1284f7953b/) — Exclusive home: Anglosphere national-populist right (Canada, Australia) .
 - [Alan Keyes](https://factionatlas.github.io/person/p_240c831117/) — Exclusive home: Christian Conservatives .
 - [Alan Sears](https://factionatlas.github.io/person/p_3e253c7d81/) — founding president, Alliance Defending Freedom source
 - [Alan Watts](https://factionatlas.github.io/person/p_7a73687589/) — Died 1973-11-16 (source).
@@ -3210,7 +3215,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Andy Barr](https://factionatlas.github.io/person/p_c4036543d7/) — US Senator-elect (KY), won 2026-11-03; US House KY-06 until Jan 2027, KY-06, sitting source
 - [Andy Beshear](https://factionatlas.github.io/person/p_6a56789f9e/) — Exclusive home: Democratic Governors Association (DGA) . Public profile: @GovAndyBeshear on X.
 - [Andy Biggs](https://factionatlas.github.io/person/p_dcbcd8d5b4/) — US House; LOST the 2026-11-03 Arizona governor race to Katie Hobbs (D); House term ends Jan 2027, AZ-05, sitting source
-- [Andy Burnham](https://factionatlas.github.io/person/p_2a7782692b/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Andy Burnham](https://factionatlas.github.io/person/p_2a7782692b/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) .
 - [Andy froemel](https://factionatlas.github.io/person/p_1abfc87169/) — america first
 - [Andy Harris](https://factionatlas.github.io/person/p_e5dc107202/) — US House; re-elected 2026-11-03, MD-01, sitting source
 - [Andy Hopper](https://factionatlas.github.io/person/p_4f00f4a274/) — Texas State Representative, HD-64 (2025-present), TX, sitting source
@@ -3229,7 +3234,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Angela Alsobrooks](https://factionatlas.github.io/person/p_b54ece2a7a/) — US Senator, Maryland, MD, sitting source
 - [Angela C. (Angie) Brown](https://factionatlas.github.io/person/p_35e1c4db95/) — Carroll County Council, At-large, Carroll County, IN, sitting source
 - [Angela McArdle](https://factionatlas.github.io/person/p_de38e7f854/) — chair, @lpnational
-- [Angela Merkel](https://factionatlas.github.io/person/p_1b70844fac/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Angela Merkel](https://factionatlas.github.io/person/p_1b70844fac/) — Exclusive home: Foreign: Continental Europe .
 - [Angie Nixon](https://factionatlas.github.io/person/p_46130e4e6d/) — Exclusive home: Progressive left .
 - [AngIo Saxon](https://factionatlas.github.io/person/p_c6cdaf72ee/) — Exclusive home: Dissident Right . Public profile: @AngIo_Saxon_ on X.
 - [Anglicanon](https://factionatlas.github.io/person/p_20269f0034/) — Exclusive home: Christian Conservatives . Public profile: @AnglicanonMDiv on X.
@@ -3356,7 +3361,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [avery](https://factionatlas.github.io/person/p_e9065c5f3c/) — Exclusive home: Non-political . Public profile: @codeshaunted on X.
 - [Aves Rails](https://factionatlas.github.io/person/p_4bc44fae18/) — Wisconsistan
 - [Avi](https://factionatlas.github.io/person/p_525cdea3b9/) — Exclusive home: Non-political . Public profile: @fitnessempiree on X.
-- [Avi Lewis](https://factionatlas.github.io/person/p_d895628d32/) — Exclusive home: Progressive left . Public profile: @avilewis on X.
+- [Avi Lewis](https://factionatlas.github.io/person/p_d895628d32/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) . Public profile: @avilewis on X.
 - [Avi Yemini](https://factionatlas.github.io/person/p_6e0209b226/) — Melbourne, Victoria
 - [AWCY Arms](https://factionatlas.github.io/person/p_7cb3a2819b/) — Exclusive home: Non-political . Public profile: @awcy_arms on X.
 - [AWR Hawkins](https://factionatlas.github.io/person/p_b8ccab7e7e/) — columnist, @breitbartnews
@@ -3432,7 +3437,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Ben Dorr](https://factionatlas.github.io/person/p_69b144b2c4/) — america first, nationalist
 - [Ben Ferguson](https://factionatlas.github.io/person/p_f25a45f6d6/) — Exclusive home: Mainstream Right . Public profile: @benfergusonshow on X.
 - [Ben Garrett](https://factionatlas.github.io/person/p_794bff088f/) — Exclusive home: Christian Nationalists . Public profile: @tompawnbadil on X.
-- [Ben Gvir](https://factionatlas.github.io/person/p_6e28b6067d/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Ben Gvir](https://factionatlas.github.io/person/p_6e28b6067d/) — Exclusive home: Foreign: Middle East .
 - [Ben Horowitz](https://factionatlas.github.io/person/p_7fedb343a0/) — co-founder, Andreessen Horowitz (a16z)
 - [Ben Jordon](https://factionatlas.github.io/person/p_f3674ad9a8/) — Exclusive home: Republican Main Street Partnership (RMSP) .
 - [Ben Judge](https://factionatlas.github.io/person/p_755a4a7b3d/) — Exclusive home: American Ascent (young America First candidate pipeline) .
@@ -3458,7 +3463,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Benjamin Lepak](https://factionatlas.github.io/person/p_426f6e87c0/) — Secretary of State of OK, OK, sitting source
 - [Benjamin Michael Langlois](https://factionatlas.github.io/person/p_7f15985f4a/) — United States
 - [Benjamin Mileikowsky](https://factionatlas.github.io/person/p_bf780fde7a/) — Israhell
-- [Benjamin Netanyahu](https://factionatlas.github.io/person/p_daed8eba4d/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @netanyahu on X.
+- [Benjamin Netanyahu](https://factionatlas.github.io/person/p_daed8eba4d/) — Exclusive home: Foreign: Middle East . Public profile: @netanyahu on X.
 - [Benjamin Rush](https://factionatlas.github.io/person/p_74a5c04ef3/) — Died 1813-04-19 (source).
 - [Benjamin Schettler](https://factionatlas.github.io/person/p_a45524de19/) — president, The Center for Truth in Love
 - [Benjamin Shrader](https://factionatlas.github.io/person/p_9140e83f47/) — Exclusive home: Austin, Texas Young Republicans (YRNF) . Public profile: @BenShrader_ on X.
@@ -3571,7 +3576,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Bob Jones Sr.](https://factionatlas.github.io/person/p_f4731088da/) — Died 1968-01-16 (source). Defunct faction: Fundamentalist movement (c. 1910–c. 1950) .
 - [Bob McEwen](https://factionatlas.github.io/person/p_3d701da772/) — Exclusive home: Conservative Baptist Network (CBN) .
 - [Bob McNamara](https://factionatlas.github.io/person/p_17e936bba6/) — Died 2009-07-06 (source).
-- [Bob Moran](https://factionatlas.github.io/person/p_6458ccbf90/) — Exclusive home: UK & European right . Public profile: @bobscartoons on X.
+- [Bob Moran](https://factionatlas.github.io/person/p_6458ccbf90/) — Exclusive home: UK & Anglosphere right . Public profile: @bobscartoons on X.
 - [Bob Murphy](https://factionatlas.github.io/person/p_ff5215c2fd/) — Massachusetts
 - [Bob Onder](https://factionatlas.github.io/person/p_cac35b786c/) — US Representative, MO-03, sitting source
 - [Bob Woodward](https://factionatlas.github.io/person/p_030022ea08/) — Exclusive home: Center / moderates .
@@ -3781,7 +3786,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [CAP Action](https://factionatlas.github.io/person/p_2a7000bce6/) — Exclusive home: Center for American Progress Action Fund (CAP Action) . Public profile: @CAPAction on X.
 - [Capitol Hill Access.com](https://factionatlas.github.io/person/p_3358a4c743/) — Exclusive home: Non-political . Public profile: @traymond071187 on X.
 - [Capitol Uncovered](https://factionatlas.github.io/person/p_d93e31ebd1/) — Exclusive home: Trump-loyal core . Public profile: @CapitolUnc on X.
-- [Captain AJAB](https://factionatlas.github.io/person/p_ae69c7116d/) — Exclusive home: UK & European right . Public profile: @CaptAJAB on X.
+- [Captain AJAB](https://factionatlas.github.io/person/p_ae69c7116d/) — Exclusive home: UK & Anglosphere right . Public profile: @CaptAJAB on X.
 - [captive dreamer](https://factionatlas.github.io/person/p_c87c56f797/) — Milan
 - [Cara Tobe](https://factionatlas.github.io/person/p_7d462fc832/) — Exclusive home: Groundwork (DSA) .
 - [Carl B MENGER](https://factionatlas.github.io/person/p_9d07637750/) — Vienna
@@ -3902,7 +3907,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Chaya Raichik](https://factionatlas.github.io/person/p_f1cc17fc4d/) — Rent Free in Liberal Heads
 - [Chaz](https://factionatlas.github.io/person/p_6339a15eff/) — Exclusive home: Non-political . Public profile: @chazonx on X.
 - [Chaz Nuttycombe](https://factionatlas.github.io/person/p_26a6a1e68e/) — Exclusive home: Mainstream Democrats . Public profile: @ChazNuttycombe on X.
-- [Cheerful Brutus](https://factionatlas.github.io/person/p_771096c805/) — Exclusive home: UK & European right . Public profile: @AlfredMacBrutus on X.
+- [Cheerful Brutus](https://factionatlas.github.io/person/p_771096c805/) — Exclusive home: UK & Anglosphere right . Public profile: @AlfredMacBrutus on X.
 - [Chelene Nightingale](https://factionatlas.github.io/person/p_08dad2a7e7/) — Exclusive home: MAGA-dissident independents . Public profile: @ChelNightingale on X.
 - [Chelsea Olivia Follett](https://factionatlas.github.io/person/p_81de127d57/) — fellow, @HumanProgress
 - [Cheryl Halpern](https://factionatlas.github.io/person/p_e2ecaa29cb/) — Exclusive home: Jewish Policy Center (JPC) .
@@ -4163,7 +4168,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Cory Fields](https://factionatlas.github.io/person/p_d45690e264/) — Exclusive home: Non-political .
 - [Cory Mills](https://factionatlas.github.io/person/p_09f4e11921/) — US House, FL-07, sitting source
 - [Coumba Kebe](https://factionatlas.github.io/person/p_9f17cf3223/) — 2026 candidate for Treasurer of State (did not win; unofficial results), IN source
-- [Count Dankula](https://factionatlas.github.io/person/p_38f0bad5e1/) — Exclusive home: UK & European right . Public profile: @CountDankulaTV on X.
+- [Count Dankula](https://factionatlas.github.io/person/p_38f0bad5e1/) — Exclusive home: UK & Anglosphere right . Public profile: @CountDankulaTV on X.
 - [Count Dooku](https://factionatlas.github.io/person/p_7ce1901445/) — Exclusive home: Ignored .
 - [Covfefe Anon](https://factionatlas.github.io/person/p_277d6bff54/) — Exclusive home: Hard Right intellectuals (BAP / Yarvin / vitalists) . Public profile: @CovfefeAnon on X.
 - [Cowboy](https://factionatlas.github.io/person/p_ed56d00c30/) — Lone Saar State
@@ -4311,7 +4316,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Danny LePage](https://factionatlas.github.io/person/p_5bba2965b7/) — Madison Township Board, Member, Carroll County, IN, sitting source
 - [Danny Lopez](https://factionatlas.github.io/person/p_92bacfe5c7/) — Indiana State Representative, IN-HD39, former source
 - [Danny Shmueli](https://factionatlas.github.io/person/p_5e7fb3f70f/) — Exclusive home: Non-political . Public profile: @dannyshmueli on X.
-- [Danny Tommo](https://factionatlas.github.io/person/p_310c7f2dfb/) — Exclusive home: UK & European right .
+- [Danny Tommo](https://factionatlas.github.io/person/p_310c7f2dfb/) — Exclusive home: UK & Anglosphere right .
 - [Dantics](https://factionatlas.github.io/person/p_a7cb9db77b/) — Exclusive home: Non-political . Public profile: @DanticsOfficial on X.
 - [Danyela Souza Egorov](https://factionatlas.github.io/person/p_1057579c66/) — fellow, @ManhattanInst
 - [Dara Vos](https://factionatlas.github.io/person/p_fbc9a433a4/) — Exclusive home: Continental European right . Public profile: @daravos_ on X.
@@ -4578,7 +4583,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Donald Leisure](https://factionatlas.github.io/person/p_f527efb89c/) — Rock Creek Township, Trustee, Carroll County, IN, sitting source
 - [Donald Rainwater](https://factionatlas.github.io/person/p_a559da9fe6/) — Indianapolis, IN
 - [Donald Trump Jr.](https://factionatlas.github.io/person/p_9c3221a4b1/) — co-founder, @worldlibertyfi
-- [Donald Tusk](https://factionatlas.github.io/person/p_4c519d54b4/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Donald Tusk](https://factionatlas.github.io/person/p_4c519d54b4/) — Exclusive home: Foreign: Continental Europe .
 - [Donald Wildmon](https://factionatlas.github.io/person/p_b98cba04f9/) — Died 2023-12-28 (source). Exclusive home: American Family Association (AFA) / AFA Action .
 - [Donie O'Sullivan](https://factionatlas.github.io/person/p_a6db3633ce/) — New York City
 - [Donna Arthur](https://factionatlas.github.io/person/p_dd9a7cc258/) — On the watchlist (not yet placed in a faction): Watchlist .
@@ -4623,7 +4628,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Dr. Patrick Schueffel](https://factionatlas.github.io/person/p_503068a75a/) — Exclusive home: Non-political . Public profile: @schueffel on X.
 - [Dr. Rev. Elvis Batman](https://factionatlas.github.io/person/p_1dfc73f008/) — maga, patriot
 - [Dr. Righteous Idealed Dung](https://factionatlas.github.io/person/p_85f44c6399/) — 1336 Bellevue Way SE
-- [Dr. Sydney Watson](https://factionatlas.github.io/person/p_9fd92bcf37/) — Exclusive home: UK & European right . Public profile: @SydneyLWatson on X.
+- [Dr. Sydney Watson](https://factionatlas.github.io/person/p_9fd92bcf37/) — Exclusive home: UK & Anglosphere right . Public profile: @SydneyLWatson on X.
 - [Dr. TommyFukYou III Esq.](https://factionatlas.github.io/person/p_e83e64d436/) — Who cares
 - [Dr.Darrell Scott](https://factionatlas.github.io/person/p_2be8c75165/) — Exclusive home: Trump-loyal core . Public profile: @PastorDScott on X.
 - [Dress Pants Robot Man](https://factionatlas.github.io/person/p_cf6f8d892f/) — Exclusive home: Non-political . Public profile: @DressRobot on X.
@@ -4666,7 +4671,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Ed](https://factionatlas.github.io/person/p_9eab6e17cd/) — independent, trad
 - [Ed Anderson](https://factionatlas.github.io/person/p_65ea24bd69/) — Exclusive home: MAHA (Make America Healthy Again) . Public profile: @EdAnderson3509 on X.
 - [Ed Charbonneau](https://factionatlas.github.io/person/p_3e8f44300d/) — Indiana State Senator, IN-SD5, sitting source
-- [Ed Dutton](https://factionatlas.github.io/person/p_4b020447d1/) — Exclusive home: UK & European right .
+- [Ed Dutton](https://factionatlas.github.io/person/p_4b020447d1/) — Exclusive home: UK & Anglosphere right .
 - [Ed Feulner](https://factionatlas.github.io/person/p_fc14c255e3/) — Washington, D.C
 - [Ed Gallrein](https://factionatlas.github.io/person/p_922c5651a5/) — US Representative-elect, KY-04, candidate source
 - [Ed Hernandez 🌎CEO/Keystone NetBay Global](https://factionatlas.github.io/person/p_48fe3fc7d4/) — Exclusive home: Non-political . Public profile: @edtech4ultimate on X.
@@ -4710,7 +4715,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Elder Zimriah](https://factionatlas.github.io/person/p_ed4c81bda0/) — Exclusive home: Non-political theology / ministry . Public profile: @ElderZimriah on X.
 - [Eleanor Babaev](https://factionatlas.github.io/person/p_e1da4e795a/) — Exclusive home: Groundwork (DSA) .
 - [eleanor fitzgerald](https://factionatlas.github.io/person/p_e055f6173d/) — Exclusive home: Non-political . Public profile: @eleanorfitz111 on X.
-- [Eleanor Rofe](https://factionatlas.github.io/person/p_8c81f91304/) — Exclusive home: UK & European right . Public profile: @eleanorrofe on X.
+- [Eleanor Rofe](https://factionatlas.github.io/person/p_8c81f91304/) — Exclusive home: UK & Anglosphere right . Public profile: @eleanorrofe on X.
 - [Eleanor Terrett](https://factionatlas.github.io/person/p_95622e7aff/) — Exclusive home: Non-political .
 - [ElectBilzerian (anon)](https://factionatlas.github.io/person/p_d36b7e3c5d/) — Exclusive home: Groypers (Fuentes) . Public profile: @ElectBilzerian on X.
 - [Election Time](https://factionatlas.github.io/person/p_4ff42ad617/) — Washington, DC
@@ -4883,7 +4888,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [fane](https://factionatlas.github.io/person/p_ce90ade225/) — Exclusive home: Non-political . Public profile: @faneocallaghan on X.
 - [Far He Will](https://factionatlas.github.io/person/p_cda6879ce4/) — Exclusive home: Ignored .
 - [Far Left Watch](https://factionatlas.github.io/person/p_c38b20ebb1/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @FarLeftWatch on X.
-- [Faro Lucas](https://factionatlas.github.io/person/p_c01b35c62e/) — Exclusive home: UK & European right . Public profile: @FaroLucas2 on X.
+- [Faro Lucas](https://factionatlas.github.io/person/p_c01b35c62e/) — Exclusive home: UK & Anglosphere right . Public profile: @FaroLucas2 on X.
 - [Fat Dave](https://factionatlas.github.io/person/p_5a60870a53/) — On the watchlist (not yet placed in a faction): Watchlist .
 - [Fatima BTC](https://factionatlas.github.io/person/p_bd07699ce5/) — Exclusive home: Non-political . Public profile: @BtcSoya6596 on X.
 - [fatima saleh](https://factionatlas.github.io/person/p_a014cac22d/) — Exclusive home: Non-political . Public profile: @Phatymarh44 on X.
@@ -5013,7 +5018,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Future Moldovan Citizen](https://factionatlas.github.io/person/p_93597058fa/) — Exclusive home: Non-political . Public profile: @MainstreamViews on X.
 - [Future Past](https://factionatlas.github.io/person/p_0f2ac6d9c3/) — Exclusive home: Ignored .
 - [Future Scholarship](https://factionatlas.github.io/person/p_84714eaf73/) — Exclusive home: Ignored .
-- [FWB](https://factionatlas.github.io/person/p_b38979caa8/) — Exclusive home: UK & European right . Public profile: @FirstWorldBanky on X.
+- [FWB](https://factionatlas.github.io/person/p_b38979caa8/) — Exclusive home: UK & Anglosphere right . Public profile: @FirstWorldBanky on X.
 - [G](https://factionatlas.github.io/person/p_ac34497b07/) — Exclusive home: Non-political . Public profile: @g3v0rg on X.
 - [G. Flamma](https://factionatlas.github.io/person/p_799f3eba87/) — Exclusive home: Classic / Reagan–Bush conservatives . Public profile: @EleanorAquitai5 on X.
 - [G. K. Chesterton](https://factionatlas.github.io/person/p_1bf2edccdf/) — Exclusive home: Non-political . Public profile: @GKCdaily on X.
@@ -5114,7 +5119,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Ghost Of N](https://factionatlas.github.io/person/p_07a25bdf2b/) — Exclusive home: Ignored . Public profile: @GhostOfN_84 on X.
 - [giblacker🇺🇸🐈🐕🐓🇸🇪🇮🇱](https://factionatlas.github.io/person/p_ff5361f6d7/) — Exclusive home: Pro-Israel right (RJC / ZOA / JPC / Commentary) . Public profile: @Ososweetswede on X.
 - [Gideon](https://factionatlas.github.io/person/p_fd2463cce3/) — Exclusive home: Non-political . Public profile: @gideonxbtt on X.
-- [Gideon Sa'ar](https://factionatlas.github.io/person/p_5a4829e94d/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @gidonsaar on X.
+- [Gideon Sa'ar](https://factionatlas.github.io/person/p_5a4829e94d/) — Exclusive home: Foreign: Middle East . Public profile: @gidonsaar on X.
 - [Gideon's Horn](https://factionatlas.github.io/person/p_4caadfe93e/) — populist
 - [Gifford Pinchot](https://factionatlas.github.io/person/p_8fc7ec3267/) — Governor of Pennsylvania, former (historical) source
 - [Giga Based Dad](https://factionatlas.github.io/person/p_b38a1b7743/) — Texas
@@ -5142,7 +5147,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Global Risk](https://factionatlas.github.io/person/p_964d005653/) — Exclusive home: Ignored .
 - [Global Strategist](https://factionatlas.github.io/person/p_1b0bd2a53a/) — Exclusive home: Ignored .
 - [Glory of the Republic](https://factionatlas.github.io/person/p_3d4114083c/) — nationalist
-- [Gman13](https://factionatlas.github.io/person/p_908871b969/) — Exclusive home: UK & European right . Public profile: @GommCarl on X.
+- [Gman13](https://factionatlas.github.io/person/p_908871b969/) — Exclusive home: UK & Anglosphere right . Public profile: @GommCarl on X.
 - [Godfrey Bloom](https://factionatlas.github.io/person/p_06d7899613/) — Yorkshire, England
 - [Golden Dome](https://factionatlas.github.io/person/p_4fe1628cf7/) — Exclusive home: Ignored .
 - [Golden Exit](https://factionatlas.github.io/person/p_49ca2d9b3b/) — Exclusive home: Ignored .
@@ -5228,7 +5233,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [guns in openscad](https://factionatlas.github.io/person/p_dfe29367f7/) — Earth
 - [Guns N' Bitcoin](https://factionatlas.github.io/person/p_65aaac5150/) — Exclusive home: Non-political . Public profile: @GunsnBitcoin on X.
 - [Gunther Eagleman](https://factionatlas.github.io/person/p_12380ebcf4/) — Exclusive home: Trump-loyal core . Public profile: @GuntherEagleman on X.
-- [Guramit Singh](https://factionatlas.github.io/person/p_29fd1d7737/) — Exclusive home: UK & European right . Public profile: @Guramitsingh01 on X.
+- [Guramit Singh](https://factionatlas.github.io/person/p_29fd1d7737/) — Exclusive home: UK & Anglosphere right . Public profile: @Guramitsingh01 on X.
 - [Gus](https://factionatlas.github.io/person/p_2358d65fba/) — Exclusive home: Non-political . Public profile: @Gus_802 on X.
 - [Gus M. Bilirakis](https://factionatlas.github.io/person/p_6d9c798985/) — US House, FL-12, sitting source
 - [Gustavo Gawryszewski](https://factionatlas.github.io/person/p_5dd0e7b1e6/) — Exclusive home: Non-political . Public profile: @gawry on X.
@@ -5297,7 +5302,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Heather E Heying](https://factionatlas.github.io/person/p_21fd81f083/) — Salish Sea
 - [Heavily Armed Gnome](https://factionatlas.github.io/person/p_eb71b1dc88/) — Exclusive home: Christian Nationalists . Public profile: @ArmedGnome on X.
 - [Hector TheyThem](https://factionatlas.github.io/person/p_4905fb8491/) — Exclusive home: Progressive left . Public profile: @AroAceHector on X.
-- [Heel vs Babyface](https://factionatlas.github.io/person/p_f7fc814470/) — Exclusive home: Mainstream Right . Public profile: @heelvsbabyface on X.
+- [Heel vs Babyface](https://factionatlas.github.io/person/p_f7fc814470/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) . Public profile: @heelvsbabyface on X.
 - [Heidi Levine](https://factionatlas.github.io/person/p_bd2718d6c4/) — Exclusive home: Non-political .
 - [Heidi Overton](https://factionatlas.github.io/person/p_2a6ad28edb/) — Exclusive home: Trump-loyal core .
 - [Heidi Shierholz](https://factionatlas.github.io/person/p_db6f60ed78/) — Exclusive home: Economic Policy Institute (EPI) .
@@ -5455,7 +5460,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Indivisible](https://factionatlas.github.io/person/p_8705c00ac9/) — Exclusive home: Indivisible . Public profile: @IndivisibleTeam on X.
 - [Inez Stepman](https://factionatlas.github.io/person/p_7045b71e2d/) — fellow, @NRO
 - [Ingrid Skop](https://factionatlas.github.io/person/p_70e46c6ef0/) — director of medical affairs, SBA Pro-Life America source
-- [Inheritance](https://factionatlas.github.io/person/p_87361fbc91/) — Exclusive home: UK & European right . Public profile: @Inheritancegdm on X.
+- [Inheritance](https://factionatlas.github.io/person/p_87361fbc91/) — Exclusive home: UK & Anglosphere right . Public profile: @Inheritancegdm on X.
 - [inspirationworld.ai🇨🇦](https://factionatlas.github.io/person/p_dc4b3cc9ae/) — Exclusive home: Non-political . Public profile: @aiinspoworld on X.
 - [InspiringPhilosophy - Michael Jones](https://factionatlas.github.io/person/p_67f8b3eda5/) — Exclusive home: Christian Conservatives . Public profile: @InspiringPhilos on X.
 - [Integrity Counts](https://factionatlas.github.io/person/p_da2ca0d86f/) — Exclusive home: Ignored .
@@ -5585,7 +5590,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [James Cook](https://factionatlas.github.io/person/p_d89c27287c/) — Exclusive home: Non-political .
 - [James Corbett](https://factionatlas.github.io/person/p_e05eaafbeb/) — Exclusive home: Libertarians .
 - [James Dale Davidson](https://factionatlas.github.io/person/p_4ce70701bf/) — founder, National Taxpayers Union source
-- [James Delingpole](https://factionatlas.github.io/person/p_38a69261cd/) — Exclusive home: UK & European right . Public profile: @JMCDelingpole on X.
+- [James Delingpole](https://factionatlas.github.io/person/p_38a69261cd/) — Exclusive home: UK & Anglosphere right . Public profile: @JMCDelingpole on X.
 - [James Dobson](https://factionatlas.github.io/person/p_0c12d9114c/) — Died 2025-08-21 (source). Defunct faction: Religious right / Moral Majority era (1979–2000s) .
 - [James Downs](https://factionatlas.github.io/person/p_0199be819d/) — Exclusive home: Progressive left . Public profile: @jamesldowns on X.
 - [James E. Clyburn](https://factionatlas.github.io/person/p_153d209885/) — US House, SC-06, sitting source
@@ -5689,7 +5694,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Jason Turkish](https://factionatlas.github.io/person/p_52a0d5aca2/) — On the watchlist (not yet placed in a faction): Watchlist .
 - [Jason Whitlock](https://factionatlas.github.io/person/p_c68d1d4f6b/) — Nashville
 - [Javier Chavez](https://factionatlas.github.io/person/p_ad1b2214bf/) — Exclusive home: Conservative Baptist Network (CBN) .
-- [Javier Milei](https://factionatlas.github.io/person/p_3f64c998f9/) — Exclusive home: Libertarians .
+- [Javier Milei](https://factionatlas.github.io/person/p_3f64c998f9/) — Exclusive home: Foreign: Latin America .
 - [Jaxon (Jax) of FroJax](https://factionatlas.github.io/person/p_628bad5d13/) — Exclusive home: Dissident Right .
 - [Jay Antelo](https://factionatlas.github.io/person/p_34ffc62e44/) — theonomist
 - [Jay Bhattacharya](https://factionatlas.github.io/person/p_9bc6f7860d/) — Director, National Institutes of Health, US, sitting source
@@ -5883,7 +5888,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Jimmy Corsetti](https://factionatlas.github.io/person/p_1f2ebb922d/) — Arizona ️
 - [Jimmy Dore](https://factionatlas.github.io/person/p_8662b8015f/) — Defunct faction: Health-freedom / vaccine-skeptic left (RFK Jr. lineage, c. 2007–2024) . Public profile: @jimmy_dore on X.
 - [Jimmy Gomez](https://factionatlas.github.io/person/p_b05b2b4432/) — US House, CA-34, sitting source
-- [Jimmy Lai](https://factionatlas.github.io/person/p_8fea5fde99/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Jimmy Lai](https://factionatlas.github.io/person/p_8fea5fde99/) — Exclusive home: Foreign: Asia-Pacific .
 - [Jimmy Parker](https://factionatlas.github.io/person/p_31da0ffa68/) — Exclusive home: Christian Nationalists . Public profile: @JimmyParker87 on X.
 - [Jimmy Patronis](https://factionatlas.github.io/person/p_058fc836b3/) — US House, FL-01, sitting source
 - [Jimmy Song (송재준)](https://factionatlas.github.io/person/p_f1acc986f5/) — Exclusive home: Libertarians . Public profile: @jimmysong on X.
@@ -5997,7 +6002,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [John Gray](https://factionatlas.github.io/person/p_d41e49d2c0/) — Exclusive home: Hard Right intellectuals (BAP / Yarvin / vitalists) .
 - [John H. Rutherford](https://factionatlas.github.io/person/p_a7016344b3/) — US House, FL-05, sitting source
 - [John Hardie](https://factionatlas.github.io/person/p_53218ad76f/) — director, @FDD
-- [John Healey](https://factionatlas.github.io/person/p_442dab2be7/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [John Healey](https://factionatlas.github.io/person/p_442dab2be7/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) .
 - [John Hoeven](https://factionatlas.github.io/person/p_6c16620ed8/) — US Senate, ND, sitting source
 - [John Hostettler](https://factionatlas.github.io/person/p_8680811137/) — vice president of federal affairs, TPPF source
 - [John J Gaul Jr](https://factionatlas.github.io/person/p_e8bc512002/) — Exclusive home: Non-political . Public profile: @JohnJGaulJr on X.
@@ -6133,7 +6138,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Jonathon Van Maren](https://factionatlas.github.io/person/p_db0eeb5802/) — Dual: Canadian/American
 - [Jondavid “JD” Longo](https://factionatlas.github.io/person/p_7d77bea630/) — chairman, @A1Policy
 - [Joni Ernst](https://factionatlas.github.io/person/p_c7e1b2da8b/) — US Senate, IA, sitting source
-- [Joost Strydom](https://factionatlas.github.io/person/p_43be2e7f96/) — Exclusive home: UK & European right . Public profile: @StrydomJoost on X.
+- [Joost Strydom](https://factionatlas.github.io/person/p_43be2e7f96/) — Exclusive home: UK & Anglosphere right . Public profile: @StrydomJoost on X.
 - [Jor-El Godsey](https://factionatlas.github.io/person/p_4c59e449f7/) — president, Heartbeat International source
 - [Jordan](https://factionatlas.github.io/person/p_d52b312fe7/) — america first, integralist
 - [Jordan Bardella](https://factionatlas.github.io/person/p_3983a215e3/) — Exclusive home: Continental European right .
@@ -6247,7 +6252,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Julie Roys](https://factionatlas.github.io/person/p_d5856a8637/) — Chicago, IL
 - [Julie Su](https://factionatlas.github.io/person/p_a1e31f03f6/) — Exclusive home: Mainstream Democrats .
 - [Julie Tkach](https://factionatlas.github.io/person/p_c44bd86cf7/) — Died 2026-11-18 (source).
-- [Juliette Schwartz](https://factionatlas.github.io/person/p_0ed3c18c1c/) — Exclusive home: UK & European right . Public profile: @Juliett59778255 on X.
+- [Juliette Schwartz](https://factionatlas.github.io/person/p_0ed3c18c1c/) — Exclusive home: UK & Anglosphere right . Public profile: @Juliett59778255 on X.
 - [Julius Caesar](https://factionatlas.github.io/person/p_c912114ee6/) — Died 0044-03-15 (source).
 - [Julius Evola](https://factionatlas.github.io/person/p_5f3c5d021d/) — Died 1974-06-11 (source).
 - [Julius Kim](https://factionatlas.github.io/person/p_4b93652c20/) — former president of The Gospel Coalition source
@@ -6276,7 +6281,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Justin Raimondo](https://factionatlas.github.io/person/p_9efeda89e5/) — Died 2019-06-27 (source). Exclusive home: Paleolibertarians .
 - [Justin Stapley](https://factionatlas.github.io/person/p_26829ec5ee/) — director, @UTReaganCaucus
 - [Justin Sun](https://factionatlas.github.io/person/p_6cfc9e7eb4/) — Exclusive home: Non-political .
-- [Justin Trudeau](https://factionatlas.github.io/person/p_5510d9c6ef/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Justin Trudeau](https://factionatlas.github.io/person/p_5510d9c6ef/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) .
 - [Justin Wittmer-Mikesell](https://factionatlas.github.io/person/p_9a1da8d5e6/) — Exclusive home: Establishment / party Republicans . Public profile: @TheGOPRedneck on X.
 - [Justin Yek](https://factionatlas.github.io/person/p_9d8d384090/) — Exclusive home: Non-political .
 - [Kacee Allen](https://factionatlas.github.io/person/p_f65f735e15/) — independent
@@ -6469,7 +6474,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Kim Reynolds](https://factionatlas.github.io/person/p_1da40c4f9d/) — Governor, IA, sitting source
 - [Kim Townsend](https://factionatlas.github.io/person/p_b6a47cd483/) — Indiana State Representative, IN-HD36, sitting source
 - [Kim Ward](https://factionatlas.github.io/person/p_ca96a76546/) — President Pro Tempore, PA Senate (SD-39), PA, sitting source
-- [Kim Yo Jong](https://factionatlas.github.io/person/p_fce77f3d6b/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Kim Yo Jong](https://factionatlas.github.io/person/p_fce77f3d6b/) — Exclusive home: Foreign: Asia-Pacific .
 - [Kimball Call](https://factionatlas.github.io/person/p_f6dd93fd3f/) — editor-in-chief, @thecougchron
 - [Kimberly Guilfoyle](https://factionatlas.github.io/person/p_ffbd677ea4/) — US Ambassador to Greece, FL, sitting source
 - [Kimberly Prather](https://factionatlas.github.io/person/p_89f39d4fed/) — Rossville Consolidated School Board, At large (Carroll-Clinton), Carroll County, IN, sitting source
@@ -6478,7 +6483,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [King of the Marsh](https://factionatlas.github.io/person/p_acb16ee9f4/) — Exclusive home: Groypers (Fuentes) . Public profile: @KingVelesI on X.
 - [Kingston Booke](https://factionatlas.github.io/person/p_d34d9d747d/) — The Great State of Florida
 - [Kip Mock](https://factionatlas.github.io/person/p_a06749cd39/) — Exclusive home: Non-political . Public profile: @KipMock on X.
-- [Kirby O’Donnell](https://factionatlas.github.io/person/p_7f5acdae56/) — Exclusive home: UK & European right . Public profile: @KirbyODonnell22 on X.
+- [Kirby O’Donnell](https://factionatlas.github.io/person/p_7f5acdae56/) — Exclusive home: UK & Anglosphere right . Public profile: @KirbyODonnell22 on X.
 - [Kirk Cameron](https://factionatlas.github.io/person/p_05e6eafe10/) — Exclusive home: Christian Conservatives . Public profile: @KirkCameron on X.
 - [Kirk Elliott](https://factionatlas.github.io/person/p_e48ecbeb2f/) — On the watchlist (not yet placed in a faction): Watchlist .
 - [Kirk Sanford Germond](https://factionatlas.github.io/person/p_6d70dc8876/) — Tri-Township Township Board, Tri-Township, Carroll County, IN, sitting source
@@ -6824,7 +6829,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Maker's Muse](https://factionatlas.github.io/person/p_333b7e37d9/) — Sydney, Australia
 - [Malang Khostay](https://factionatlas.github.io/person/p_50b5ef39ac/) — Afghanistan
 - [Malcolm Kenyatta](https://factionatlas.github.io/person/p_11fb919b23/) — Exclusive home: Democratic National Committee (DNC) .
-- [Malcolm Roberts](https://factionatlas.github.io/person/p_02b2826061/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Malcolm Roberts](https://factionatlas.github.io/person/p_02b2826061/) — Exclusive home: Anglosphere national-populist right (Canada, Australia) .
 - [Malia Gesuale](https://factionatlas.github.io/person/p_29884a2c21/) — Exclusive home: Native American Rights Fund (NARF) .
 - [Mallory McMorrow](https://factionatlas.github.io/person/p_861b7a9ede/) — Exclusive home: Mainstream Democrats .
 - [Manna](https://factionatlas.github.io/person/p_a15b4b8bcc/) — Exclusive home: Non-political . Public profile: @mannabitcoin on X.
@@ -6849,14 +6854,14 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Marcus Peter](https://factionatlas.github.io/person/p_2b441fd6ef/) — Exclusive home: Non-political theology / ministry .
 - [Margaret Poydock](https://factionatlas.github.io/person/p_d3001f5a53/) — Exclusive home: Economic Policy Institute (EPI) .
 - [Margaret Sanger](https://factionatlas.github.io/person/p_2b63ffdc23/) — Died 1966-09-06 (source).
-- [Margaret Scotland](https://factionatlas.github.io/person/p_562137a688/) — Exclusive home: UK & European right . Public profile: @MargaretScotla5 on X.
+- [Margaret Scotland](https://factionatlas.github.io/person/p_562137a688/) — Exclusive home: UK & Anglosphere right . Public profile: @MargaretScotla5 on X.
 - [Margaret Thatcher](https://factionatlas.github.io/person/p_9f221fea1c/) — Died 2013-04-08 (source). Exclusive home: Conservative Party .
 - [Margo Logan](https://factionatlas.github.io/person/p_c476d235f0/) — Candidate, Oregon House District 44 (per bio), OR, candidate source
 - [Margotina J](https://factionatlas.github.io/person/p_c42239c768/) — maga
 - [Maria Angela Grow](https://factionatlas.github.io/person/p_6fd6558252/) — Exclusive home: Non-political theology / ministry . Public profile: @MariaAngelaGrow on X.
 - [Maria Baer](https://factionatlas.github.io/person/p_37f12528c5/) — co-host of Breakpoint This Week, ORG: Colson Center for Christian Worldview (BreakPoint) source
 - [Maria Callas](https://factionatlas.github.io/person/p_4200c74809/) — Died 1977-09-16 (source).
-- [Maria Corina](https://factionatlas.github.io/person/p_72559e160b/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Maria Corina](https://factionatlas.github.io/person/p_72559e160b/) — Exclusive home: Foreign: Latin America .
 - [Maria Espinoza](https://factionatlas.github.io/person/p_f3adadef19/) — Exclusive home: MAGA movement . Public profile: @MariaforAmerica on X.
 - [Maria Middleton](https://factionatlas.github.io/person/p_c00b2902cb/) — Died 2020 (source).
 - [Mariam Wahba](https://factionatlas.github.io/person/p_50d976241c/) — fellow, @PalantirTech
@@ -6881,7 +6886,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Mark B. Messmer](https://factionatlas.github.io/person/p_a5a66bbf1b/) — US House, IN-08, sitting source
 - [Mark Bauerlein](https://factionatlas.github.io/person/p_4718f7dba6/) — senior editor, First Things source
 - [Mark Brahmin](https://factionatlas.github.io/person/p_0b8d2d0159/) — Exclusive home: Hard Right intellectuals (BAP / Yarvin / vitalists) .
-- [Mark Carney](https://factionatlas.github.io/person/p_d481c4066b/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Mark Carney](https://factionatlas.github.io/person/p_d481c4066b/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) .
 - [Mark Chenoweth](https://factionatlas.github.io/person/p_52126d3fb4/) — Exclusive home: New Civil Liberties Alliance (NCLA) .
 - [Mark Cuban](https://factionatlas.github.io/person/p_ac5b325b68/) — Exclusive home: Silicon Valley tech establishment . Public profile: @mcuban on X.
 - [Mark Cuban Cost Plus Drug Company](https://factionatlas.github.io/person/p_84b1e2362e/) — Exclusive home: Non-political . Public profile: @costplusdrugs on X.
@@ -6969,7 +6974,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Mary E. Miller](https://factionatlas.github.io/person/p_8e5144c63f/) — US House, IL-15, sitting source
 - [Mary Eberstadt](https://factionatlas.github.io/person/p_2d687381be/) — Exclusive home: Natural-law conservatives .
 - [Mary Elizabeth Lease](https://factionatlas.github.io/person/p_6631529850/) — Died 1933-10-29 (source). Historical faction: People's Party / Populists (1892–1909) .
-- [Mary Harrington](https://factionatlas.github.io/person/p_a6eca46267/) — Exclusive home: Hard Right intellectuals (BAP / Yarvin / vitalists) . Public profile: @moveincircles on X.
+- [Mary Harrington](https://factionatlas.github.io/person/p_a6eca46267/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) . Public profile: @moveincircles on X.
 - [Mary Holland](https://factionatlas.github.io/person/p_5f3dc9f07f/) — Exclusive home: Children's Health Defense (CHD) .
 - [Mary Julia Koch](https://factionatlas.github.io/person/p_35fc6ef4f0/) — Exclusive home: Mainstream Right . Public profile: @MJ_Koch on X.
 - [Mary Katharine Ham](https://factionatlas.github.io/person/p_327bc33a5d/) — Washington, D.C
@@ -7433,7 +7438,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Nate Silver](https://factionatlas.github.io/person/p_68c4c557d7/) — Exclusive home: Center / moderates .
 - [Nate Stout](https://factionatlas.github.io/person/p_32b101d63b/) — 2026 candidate for State Representative, HD38 (did not win; unofficial results), IN source
 - [Nate The Lawyer](https://factionatlas.github.io/person/p_0d33349cda/) — New York, NY
-- [Nate, or, Mr H Reviews](https://factionatlas.github.io/person/p_2e3e597dfc/) — Exclusive home: UK & European right . Public profile: @MrHreviews on X.
+- [Nate, or, Mr H Reviews](https://factionatlas.github.io/person/p_2e3e597dfc/) — Exclusive home: UK & Anglosphere right . Public profile: @MrHreviews on X.
 - [Nathan Adams](https://factionatlas.github.io/person/p_ab3fbfe559/) — Stockholm, Sweden
 - [Nathan Brand](https://factionatlas.github.io/person/p_c420ecdee2/) — Exclusive home: Establishment / party Republicans . Public profile: @nathanbrand on X.
 - [Nathan Cofnas](https://factionatlas.github.io/person/p_cfcb8e9eed/) — Ghent, Belgium
@@ -7459,7 +7464,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Nature Medicine](https://factionatlas.github.io/person/p_174297fd36/) — Exclusive home: Ignored .
 - [Naval Academy](https://factionatlas.github.io/person/p_6b66cfc6e3/) — Exclusive home: Ignored .
 - [Navi of Boomhandia](https://factionatlas.github.io/person/p_82c617ca97/) — Exclusive home: Non-political . Public profile: @NaviGoBoom on X.
-- [Nayib Bukele](https://factionatlas.github.io/person/p_aaf7bec822/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @nayibbukele on X.
+- [Nayib Bukele](https://factionatlas.github.io/person/p_aaf7bec822/) — Exclusive home: Foreign: Latin America . Public profile: @nayibbukele on X.
 - [ndgo - SHA256 Maximalist](https://factionatlas.github.io/person/p_5994af5b85/) — Exclusive home: Non-political . Public profile: @ndgo1370 on X.
 - [NEA](https://factionatlas.github.io/person/p_97e3510592/) — Exclusive home: National Education Association (NEA) . Public profile: @NEAToday on X.
 - [Neal Bisno](https://factionatlas.github.io/person/p_07077d08d7/) — Exclusive home: Service Employees International Union (SEIU) .
@@ -7535,7 +7540,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Nico Parker](https://factionatlas.github.io/person/p_c38b30a8c3/) — Exclusive home: Non-political .
 - [Nicolas Cage](https://factionatlas.github.io/person/p_ef035f8765/) — Exclusive home: Non-political .
 - [Nicolas Dorier](https://factionatlas.github.io/person/p_e78b438cdf/) — Exclusive home: Libertarians . Public profile: @NicolasDorier on X.
-- [Nicolas Maduro](https://factionatlas.github.io/person/p_48e9f70196/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Nicolas Maduro](https://factionatlas.github.io/person/p_48e9f70196/) — Exclusive home: Foreign: Latin America .
 - [Nicole Huyer](https://factionatlas.github.io/person/p_e9ad6ae9e4/) — Washington, DC
 - [Nicole Kurokawa Neily](https://factionatlas.github.io/person/p_2e7237b9dc/) — Exclusive home: Parents Defending Education (Defending Education) .
 - [Nicole Malliotakis](https://factionatlas.github.io/person/p_2ca09bb725/) — US House, NY-11, sitting source
@@ -7568,7 +7573,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Norm coleman](https://factionatlas.github.io/person/p_cd2ff37b37/) — U.S. Senator, Minnesota (former), MN, former source
 - [Norm Eisen](https://factionatlas.github.io/person/p_943f7e9ee1/) — Exclusive home: Brookings Institution . Public profile: @normeisen on X.
 - [Norman Anderson](https://factionatlas.github.io/person/p_2c8d35280d/) — Madison Township Board, Member, Carroll County, IN, sitting source
-- [Norman Leeds](https://factionatlas.github.io/person/p_0ed246ead2/) — Exclusive home: UK & European right . Public profile: @NormanLeedsFRSA on X.
+- [Norman Leeds](https://factionatlas.github.io/person/p_0ed246ead2/) — Exclusive home: UK & Anglosphere right . Public profile: @NormanLeedsFRSA on X.
 - [Norman Oklahoma](https://factionatlas.github.io/person/p_d2434fd0f9/) — Exclusive home: Ignored .
 - [Norman Podhoretz](https://factionatlas.github.io/person/p_2285aee93e/) — Died 2025-12-16 (source). Defunct faction: Coalition for a Democratic Majority (1972–c. 1980s) .
 - [Norman Rockwell](https://factionatlas.github.io/person/p_2920677b15/) — Died 1978-11-08 (source).
@@ -7703,7 +7708,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Patriot Gen](https://factionatlas.github.io/person/p_c32cf40543/) — Exclusive home: Ignored .
 - [Patriot J](https://factionatlas.github.io/person/p_5677d95b71/) — Los Angeles, CA
 - [Patriot Living](https://factionatlas.github.io/person/p_ed63814d9d/) — Exclusive home: Ignored .
-- [Patriot Platform](https://factionatlas.github.io/person/p_5f2c4eabb7/) — Exclusive home: UK & European right .
+- [Patriot Platform](https://factionatlas.github.io/person/p_5f2c4eabb7/) — Exclusive home: UK & Anglosphere right .
 - [Patty McMahon](https://factionatlas.github.io/person/p_2ccd9eb869/) — US House candidate, CO-06, candidate source
 - [Paul](https://factionatlas.github.io/person/p_02af27d0a8/) — Exclusive home: Dissident Right . Public profile: @WomanDefiner on X.
 - [Paul A. Felix](https://factionatlas.github.io/person/p_96ec2a57d3/) — Court of Appeals retention, 5th District, IN, sitting source
@@ -7741,13 +7746,13 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Paul's Hardware](https://factionatlas.github.io/person/p_f32891e082/) — Exclusive home: Non-political . Public profile: @paulhardware on X.
 - [Paula Copenhaver](https://factionatlas.github.io/person/p_dc267f2747/) — Exclusive home: Trump-loyal core .
 - [Paula Davis](https://factionatlas.github.io/person/p_5db05df917/) — Indiana State Representative, IN-HD30, sitting source
-- [Pauline Hanson](https://factionatlas.github.io/person/p_3a62359c3c/) — Exclusive home: National-populist right .
+- [Pauline Hanson](https://factionatlas.github.io/person/p_3a62359c3c/) — Exclusive home: Anglosphere national-populist right (Canada, Australia) .
 - [Pax](https://factionatlas.github.io/person/p_e239a172af/) — United States of America
 - [Payload](https://factionatlas.github.io/person/p_d657c3eb30/) — Outer Space
 - [Payton McNabb](https://factionatlas.github.io/person/p_d918707a3e/) — North Carolina, USA
 - [Peachy Keenan](https://factionatlas.github.io/person/p_484d449c21/) — trad
 - [Pedro](https://factionatlas.github.io/person/p_e7bdc75e1a/) — Exclusive home: Non-political . Public profile: @PedroLNerd on X.
-- [Pedro Sánchez](https://factionatlas.github.io/person/p_37786831c9/) — On the watchlist (not yet placed in a faction): Watchlist . Public profile: @sanchezcastejon on X.
+- [Pedro Sánchez](https://factionatlas.github.io/person/p_37786831c9/) — Exclusive home: Foreign: Continental Europe . Public profile: @sanchezcastejon on X.
 - [Peggy Braden](https://factionatlas.github.io/person/p_7f8907ec0e/) — Town of Yeoman Clerk-Treasurer, Carroll County, IN, sitting source
 - [Peggy Flanagan](https://factionatlas.github.io/person/p_ed9e7d87d4/) — US Senate
 - [Peggy Mayfield](https://factionatlas.github.io/person/p_67f4a05e5d/) — Indiana State Representative, IN-HD60, sitting source
@@ -8741,7 +8746,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Siraj Hashmi](https://factionatlas.github.io/person/p_0d89127fb8/) — Exclusive home: Mainstream Right . Public profile: @SirajAHashmi on X.
 - [sk builds](https://factionatlas.github.io/person/p_e1ce96bc73/) — Exclusive home: Non-political . Public profile: @skpnky on X.
 - [Skeletor](https://factionatlas.github.io/person/p_359ea51e61/) — Exclusive home: Dissident Right . Public profile: @TheMuppetPastor on X.
-- [SL](https://factionatlas.github.io/person/p_101e8b9534/) — Exclusive home: UK & European right . Public profile: @steve_laws_ on X.
+- [SL](https://factionatlas.github.io/person/p_101e8b9534/) — Exclusive home: UK & Anglosphere right . Public profile: @steve_laws_ on X.
 - [Sloan Rachmuth](https://factionatlas.github.io/person/p_6ec456ad55/) — zionist
 - [Slow Going](https://factionatlas.github.io/person/p_ba84b15ce8/) — Just past the mossy knoll
 - [Smarter Efficiency](https://factionatlas.github.io/person/p_cee5793490/) — Exclusive home: Ignored .
@@ -9145,7 +9150,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [The Reload](https://factionatlas.github.io/person/p_f55ced8f71/) — Exclusive home: Gun-rights movement . Public profile: @TheReloadSite on X.
 - [The Researcher](https://factionatlas.github.io/person/p_a91c2c3c6e/) — United States
 - [The Right To Bear Memes](https://factionatlas.github.io/person/p_26585dfd71/) — Exclusive home: Mainstream Right . Public profile: @grandoldmemes on X.
-- [The Right Winger](https://factionatlas.github.io/person/p_cf39155bf6/) — Exclusive home: UK & European right . Public profile: @TheRightWinger9 on X.
+- [The Right Winger](https://factionatlas.github.io/person/p_cf39155bf6/) — Exclusive home: UK & Anglosphere right . Public profile: @TheRightWinger9 on X.
 - [The Roman Empire](https://factionatlas.github.io/person/p_268346075c/) — Exclusive home: Ignored .
 - [The Same Picture of Donald Trump Every Day](https://factionatlas.github.io/person/p_c6b56ec015/) — maga
 - [The Sarcastic Ginger](https://factionatlas.github.io/person/p_ffb6fccc97/) — Exclusive home: Non-political . Public profile: @Andy13797817 on X.
@@ -9213,7 +9218,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Thomas P. Tiffany](https://factionatlas.github.io/person/p_0bc21f652f/) — US House, WI-07, sitting source
 - [Thomas Rousseau](https://factionatlas.github.io/person/p_d52a6ce5ff/) — Exclusive home: Patriot Front .
 - [Thomas S. Kidd](https://factionatlas.github.io/person/p_3d8bef709a/) — chair, @MBTS
-- [Thomas Sewell](https://factionatlas.github.io/person/p_d42bae7e5b/) — Exclusive home: National-populist right .
+- [Thomas Sewell](https://factionatlas.github.io/person/p_d42bae7e5b/) — Exclusive home: Anglosphere national-populist right (Canada, Australia) .
 - [Thomas Sowell](https://factionatlas.github.io/person/p_fbd80fbc5c/) — Exclusive home: Free-speech Enlightenment liberals .
 - [Thomas Tkach](https://factionatlas.github.io/person/p_f6dd420fb3/) — Died 2026-11-18 (source).
 - [Thomas Turner](https://factionatlas.github.io/person/p_d91797a0ab/) — Exclusive home: Young Republican National Federation (YRNF) .
@@ -9320,13 +9325,13 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Tom Woods](https://factionatlas.github.io/person/p_d52035a13c/) — Harmony, FL
 - [Tomer Strolight](https://factionatlas.github.io/person/p_21814c520d/) — Exclusive home: Non-political . Public profile: @TomerStrolight on X.
 - [Tomi Lahren](https://factionatlas.github.io/person/p_53cde6fd73/) — Exclusive home: Mainstream Right . Public profile: @TomiLahren on X.
-- [Tommy Robinson](https://factionatlas.github.io/person/p_e97a27df81/) — Exclusive home: UK & European right . Public profile: @TRobinsonNewEra on X.
+- [Tommy Robinson](https://factionatlas.github.io/person/p_e97a27df81/) — Exclusive home: UK & Anglosphere right . Public profile: @TRobinsonNewEra on X.
 - [Tommy Schultz](https://factionatlas.github.io/person/p_1543e88522/) — Exclusive home: American Federation for Children (AFC) . Public profile: @Tommy_USA on X.
 - [Tommy Sotomayor](https://factionatlas.github.io/person/p_d0b9038b56/) — Atlanta, GA
 - [Tommy Tuberville](https://factionatlas.github.io/person/p_fa17651297/) — US Senate; Governor-elect of Alabama, won 2026-11-03, AL, sitting source
 - [Tommy Vietor](https://factionatlas.github.io/person/p_30e80304fb/) — Exclusive home: Crooked Media .
 - [Tomo](https://factionatlas.github.io/person/p_36e6836b0e/) — Exclusive home: Non-political . Public profile: @tomo_stream on X.
-- [Tony Blair](https://factionatlas.github.io/person/p_5a0814c779/) — Exclusive home: Center / moderates .
+- [Tony Blair](https://factionatlas.github.io/person/p_5a0814c779/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) .
 - [Tony Dungy](https://factionatlas.github.io/person/p_8c145aa1e7/) — Exclusive home: Christian Conservatives .
 - [Tony Evans](https://factionatlas.github.io/person/p_7a85953c02/) — Dallas, TX
 - [Tony Evers](https://factionatlas.github.io/person/p_d56c67729f/) — Exclusive home: Democratic Governors Association (DGA) .
@@ -9694,7 +9699,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Zack D. Films](https://factionatlas.github.io/person/p_3037a6d388/) — Exclusive home: Non-political . Public profile: @zackdfilms1 on X.
 - [Zack Knowles](https://factionatlas.github.io/person/p_4a71e97387/) — Exclusive home: Center for American Progress (CAP) .
 - [Zack Mullock](https://factionatlas.github.io/person/p_c93c983b98/) — Exclusive home: Mainstream Democrats .
-- [Zack Polanski](https://factionatlas.github.io/person/p_3ed526d747/) — On the watchlist (not yet placed in a faction): Watchlist .
+- [Zack Polanski](https://factionatlas.github.io/person/p_3ed526d747/) — Exclusive home: Foreign: Anglosphere (UK, Canada, Australia, Ireland, New Zealand) .
 - [Zane Mokhiber](https://factionatlas.github.io/person/p_55a19763d7/) — Exclusive home: Economic Policy Institute (EPI) .
 - [Zap Rowsdower](https://factionatlas.github.io/person/p_ed4fab3b5b/) — Exclusive home: Post-libertarians . Public profile: @allhailbrak on X.
 - [Zayy The Truck Driver](https://factionatlas.github.io/person/p_c1866a3894/) — Oviedo, FL
@@ -9711,7 +9716,7 @@ License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.tx
 - [Zohran Kwame Mamdani](https://factionatlas.github.io/person/p_fe39a0bf4b/) — Mayor of New York City, NY, sitting source
 - [Zoltan Koskovics](https://factionatlas.github.io/person/p_5c368e6429/) — Exclusive home: Continental European right . Public profile: @KoskovicsZ on X.
 - [Zoomer](https://factionatlas.github.io/person/p_2fac44c786/) — patriot
-- [Zoomer Historian](https://factionatlas.github.io/person/p_90629cc81d/) — Exclusive home: UK & European right .
+- [Zoomer Historian](https://factionatlas.github.io/person/p_90629cc81d/) — Exclusive home: UK & Anglosphere right .
 - [ZUBY:](https://factionatlas.github.io/person/p_eb76a1250f/) — host, @ZubyPodcast
 - [Z’s Turning](https://factionatlas.github.io/person/p_da098080d1/) — United States
 - [Z大诗](https://factionatlas.github.io/person/p_fe6d8c2329/) — Exclusive home: Non-political . Public profile: @Zh_Crypto517 on X.

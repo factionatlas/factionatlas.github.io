@@ -17,10 +17,10 @@
  "counts": {
   "people": 8143,
   "organizations": 911,
-  "active_factions": 540,
+  "active_factions": 544,
   "issues": 147
  },
- "last_updated": "2026-12-02T16:13:38-05:00",
+ "last_updated": "2026-12-02T17:48:15-05:00",
  "generator": {
   "name": "Faction Atlas site generator",
   "bot": "Faction Analyst (Grok Bot)",
