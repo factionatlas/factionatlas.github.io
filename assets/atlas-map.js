@@ -8,6 +8,7 @@
 // are packed the same way. Lines run with
 // right-angle turns through the gaps between boxes (routed in the browser, see "line routing"), colours are the
 // chart's branch colours.
+import { yearLayout } from "./atlas-year-layout.js";   // runtime year layout (Mac, 2026-12-02): any open/closed combination
 const ROOT = document.getElementById("atlas-map");
 const SITE = new URL(ROOT.dataset.root || "../", location.href);
 const VENDOR = new URL("./vendor/", import.meta.url);
@@ -192,32 +193,12 @@ function visibleSet() {
 // Families stay grouped: wings sit inside the parent box, and a parent box
 // starts at its own founding year and spans downward, with each box's top at
 // its start year. A light taupe wash marks the years before 1950. Left, center
-// and right are packed the same way. Expanding or collapsing a branch hides
-// descendants but does not move the boxes, so the open map stays in step with the chart.
+// and right are packed the same way. Expanding or collapsing a branch re-packs the visible boxes in the browser
+// (assets/atlas-year-layout.js), so any combination of open and closed boxes works.
 function layout(V) {
-  const L = G.layout;
-  const P = new Map(), BOX = new Map();
-  if (!L) return { P, BOX, X0: {}, caps: {}, CAP: 0, bandsUsed: [], rowY: [], histRowY: [],
-    hasHist: false, histBottom: 0, histWidth: 800, liveTop: 0, bottom: 800, width: 800, ticks: [] };
-  for (const n of G.nodes) {
-    if (!V.has(n.id) || n.x == null) continue;
-    const w = n.w, h = n.h;
-    P.set(n.id, { x: n.cx != null ? n.cx : n.x + w / 2, y: n.cy != null ? n.cy : n.y + h / 2 });
-    BOX.set(n.id, { x0: n.x, yt: n.y, w, h });
-  }
-  return {
-    P, BOX, X0: L.X0 || {}, caps: L.caps || {}, CAP: (L.caps && L.caps.right) || 0,
-    bandsUsed: L.bandsUsed || [], rowY: [], histRowY: [],
-    hasHist: (L.bandsUsed || []).indexOf("hist") >= 0,
-    histBottom: L.cutoff_y,
-    histWidth: L.width,
-    liveTop: 0,
-    cutoffY: L.cutoff_y,
-    bottom: L.height, width: L.width, ticks: L.ticks || [],
-    undated_y0: L.undated_y0, cutoff: L.cutoff, leftAxis: L.left_axis || 64,
-    regions: L.regions || [],
-    lifelines: L.lifelines || []
-  };
+  // Runtime year layout: re-packed in the browser on every expand/collapse, so any combination of open and closed
+  // boxes works. Positions come only from assets/atlas-year-layout.js (the ?static=1 view was removed).
+  return yearLayout(G, V, expanded, kidsT);
 }
 
 // ---------- line routing: right-angle lines through the gaps between boxes ----------
@@ -228,6 +209,7 @@ function layout(V) {
 // Routes are kept per layout, so selecting things does not move lines; every expand or collapse routes again.
 const CLR = 10, LANE = 5, LANEMAX = 10, BEND = 30, PORTPEN = 60, HW = 1.3;   // HW: a slightly greedy search, near-shortest and much faster
 let ROUTER = null;
+const ROUTER_LRU = new Map(), ROUTE_CACHE = new Map(), ROUTE_CACHE_STATS = { reused: 0, total: 0 };
 function boxRects(V, Lt) {
   const R = new Map();
   for (const id of V) {
@@ -396,15 +378,33 @@ function touch(p, r) {   // where a line meets its box: the port moved back onto
 }
 function routeAll(V, Lt, lineageEdges, relEdges) {
   const key = [...V].sort().join(",") + "|" + BANDS.map(b => Math.round((Lt.caps && Lt.caps[b]) || 0)).join(",") + "|" + Math.round(Lt.bottom);
-  if (!ROUTER || ROUTER.key !== key) {
+  // Router memory (Mac, 2026-12-02): the last few routed layouts are kept, keyed by the open set and every box position, so
+  // going back to a state already shown (close a box you just opened, reset, a second open of the same set) costs no search.
+  let gh = 0; for (const [id, b] of Lt.BOX) { const t = `${id}${Math.round(b.x0)},${Math.round(b.yt)},${Math.round(b.w)},${Math.round(b.h)}`; for (let i = 0; i < t.length; i++) gh = (gh * 31 + t.charCodeAt(i)) | 0; }
+  const gkey = key + "|" + gh + "|" + lineageEdges.length + "|" + relEdges.length;
+  const hit = ROUTER_LRU.get(gkey);
+  if (hit) { ROUTER_LRU.delete(gkey); ROUTER_LRU.set(gkey, hit); ROUTER = hit; }
+  if (!ROUTER || ROUTER.key !== gkey) {
     const T0 = performance.now(), r = makeRouter(V, Lt), routes = new Map(), T1 = performance.now();
     const order = lineageEdges.slice().sort((a, b) => (a.cls.includes("ln-primary") ? 0 : 1) - (b.cls.includes("ln-primary") ? 0 : 1));
     const list = [];
-    for (const e of order) { const rt = r.route(e.source, e.target, "ln", e.source); if (rt) { routes.set(e.id, rt); list.push(rt); } }
+    // Route cache (Mac, 2026-12-02): a line found for an earlier layout is reused when both end boxes are exactly where
+    // they were and the line still crosses no other box; only the other lines are searched. Lanes are redone each time.
+    const sig = id => { const q = r.R.get(id); return q ? `${q.x1},${q.y1},${q.x2},${q.y2}` : ""; };
+    let reused = 0;
+    for (const e of order) {
+      const c = ROUTE_CACHE.get(e.id); let rt = null;
+      if (c && c.ss === sig(e.source) && c.ts === sig(e.target) && !r.crossing(c.raw, new Set(c.allow0), e.source, e.target, 1).length) {
+        rt = { pts: c.raw, raw: c.raw, s: e.source, t: e.target, bundle: e.source, allow: new Set(c.allow0) }; reused++;
+      } else rt = r.route(e.source, e.target, "ln", e.source);
+      if (rt) { routes.set(e.id, rt); list.push(rt); if (!c || c.raw !== rt.raw) ROUTE_CACHE.set(e.id, { raw: rt.raw, ss: sig(e.source), ts: sig(e.target), allow0: [...rt.allow] }); }
+    }
+    ROUTE_CACHE_STATS.reused = reused; ROUTE_CACHE_STATS.total = order.length;
     r.lanes(list);
     const bad = list.filter(rt => r.crossing(rt.pts, rt.allow, rt.s, rt.t, 1).length).length;
-    ROUTER = { key, r, routes, rel: new Map(), stats: { nx: r.NX, ny: r.NY, grid_ms: Math.round(T1 - T0), route_ms: Math.round(performance.now() - T1), crossing: bad } };
+    ROUTER = { key: gkey, r, routes, rel: new Map(), stats: { nx: r.NX, ny: r.NY, grid_ms: Math.round(T1 - T0), route_ms: Math.round(performance.now() - T1), crossing: bad } };
   }
+  ROUTER_LRU.set(gkey, ROUTER); while (ROUTER_LRU.size > 6) ROUTER_LRU.delete(ROUTER_LRU.keys().next().value);
   for (const e of relEdges) if (!ROUTER.rel.has(e.id)) {
     const rt = ROUTER.r.route(e.source, e.target, "rel", e.id);
     ROUTER.rel.set(e.id, rt);
@@ -449,6 +449,7 @@ function elements(V, Lt) {
     const n = byId.get(id), box = Lt.BOX.get(id);
     const cls = ["fac", `layer-${n.layer}`, `band-${n.band}`]; if (n.hist) cls.push("hist"); if (n.defunct) cls.push("defunct"); if (n.prov) cls.push("prov");
     if (n.row === 0) cls.push("root");
+    if (Lt.lateSet && Lt.lateSet.has(id)) cls.push("late");   // year layout: drawn a little below its start year (style: Ben)
     const grayed = n.hist || n.defunct || n.grayed;
     const d = { id, col: n.col, ink: grayed ? pal.histInk : (lum(n.col) < 0.5 ? "#fff" : "#1E2A2F"),
       fill: grayed ? pal.histBox : n.col, edge: shade(n.col, 0.8) };
@@ -458,6 +459,7 @@ function elements(V, Lt) {
     }
     if (box) {
       d.label = wrap(n.label, 60, 1); d.fs = FONT;
+      if (!expanded.has(id) && (kidsT.get(id) || []).length) d.label += `\n+ ${treeSize(id)}`;   // a closed box is a card
       els.push({ group: "nodes", data: d, classes: cls.concat("box").join(" ") });
       els.push({ group: "nodes", data: { id: "frame-" + id, parent: id, w: box.w, h: box.h }, position: { x: box.x0 + box.w / 2, y: box.yt + box.h / 2 }, classes: "frame" });
     } else {
@@ -502,7 +504,7 @@ function elements(V, Lt) {
     const cls = ["ln-life", lf.guessed ? "ln-life-guessed" : "ln-life-known"];
     JE.push({ id: "life|" + id, source: a, target: b, col: lf.guessed ? "#9a9a9a" : "#2b2b2b", cls });
     for (const [k, cr] of (lf.crossings || []).entries()) {
-      els.push({ group: "nodes", data: { id: "life-x-" + id + "-" + k, w: 8, h: 2 },
+      els.push({ group: "nodes", data: { id: "life-x-" + id + "-" + k, w: 8, h: 2, faction: id, kind: cr.kind, region: cr.region || "", y: cr.y },
         position: { x: lf.x, y: cr.y }, classes: "life-cross" });
     }
   }
@@ -1078,7 +1080,8 @@ async function start() {
     userPanningEnabled: false });
   window.atlasMap = { cy, graph: G, version: 2, layout: "tree", selectNode, selectEdge, trace: runTrace, render,
     expand: id => { expanded.add(id); render({ keep: id }); }, collapse: id => { expanded.delete(id); render({ keep: id }); },
-    visible: () => [...visibleSet()], edgeKey, routeStats: () => ROUTER && ROUTER.stats, routeOf: id => ROUTER && (ROUTER.routes.get(id) || ROUTER.rel.get(id)) || null,
+    visible: () => [...visibleSet()], layoutResult: () => lastLayout,   // regions, lifelines (with crossings), late, cards, BOX, P
+    expandedIds: () => [...expanded], edgeKey, routeStats: () => ROUTER && Object.assign({ reused: ROUTE_CACHE_STATS.reused, total: ROUTE_CACHE_STATS.total }, ROUTER.stats), routeOf: id => ROUTER && (ROUTER.routes.get(id) || ROUTER.rel.get(id)) || null,
     // every faction's box label, closed and open, at the size it is drawn: [id, label, font px, widest line px, box text width]
     labelCheck: () => G.nodes.flatMap(n => [false, true].filter(p => !p || (kidsT.get(n.id) || []).length).map(p => {
       const L = fitLabel(n, p ? `+ ${treeSize(n.id)}` : ""), t = L.text, fs = L.fs;
