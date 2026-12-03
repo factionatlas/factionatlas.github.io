@@ -12,8 +12,76 @@
 // Undated boxes take their tree parent's year (or, for a box with wings, its earliest wing); with neither they go
 // in a "Start date not recorded" row at the bottom.
 export const YL = { TOP: 52, AXIS: 64, YEAR_H: 40, DECADE_H: 96, CUTOFF: 1950, BOX_W: 140, BOX_H: 44, CARD_W: 140, CARD_H: 56,
-  HEAD: 28, PAD: 16, GAP_X: 16, GAP_Y: 12, ROOT_GAP: 24, BAND_GAP: 40, LINE_W: 10, LINE_X: 8, STEP: 14, MAX_STEPS: 6, UNDATED_GAP: 60, REGION_PAD: 8, REGION_BAND: 10, LATE_ROOM: 6 };
+  HEAD: 28, PAD: 16, GAP_X: 16, GAP_Y: 12, ROOT_GAP: 24, BAND_GAP: 40, LINE_W: 10, LINE_X: 8, STEP: 14, MAX_STEPS: 6, UNDATED_GAP: 60, REGION_PAD: 8, REGION_BAND: 10, LATE_ROOM: 6, STRIP: 6, ROUTE_M: 8, ROUTE_BEND: 40, ROUTE_REACH: 700, ROUTE_MAX: 400000 };
 const LANES = ["left", "center", "right"];
+const ROUTE_MEMO = new Map();   // grouping connector routes found earlier (member|grouping -> end boxes + polyline)
+
+// ---- default opening view (Zach 2026-12-03: no coalition or grouping starts collapsed) ----
+// Open = every coalition / ideological grouping (layer coalition or alignment) that has children, plus every tree ancestor of
+// one. graph.json carries the list as layout.default_expanded (made by mac/atlas_layout.py compact_expanded); without it the
+// same rule is computed here. Repeated-unit boxes (state affiliates, caucuses) stay closed unless they are, or hold, a grouping.
+export function defaultExpanded(G, kidsT) {
+  if (G.layout && Array.isArray(G.layout.default_expanded) && G.layout.default_expanded.length) return new Set(G.layout.default_expanded);
+  const by = new Map(G.nodes.map(n => [n.id, n]));
+  const out = new Set(), g = new Set((G.groupings || []).map(x => x.id));
+  for (const n of G.nodes) if (n.layer === "coalition" || n.layer === "alignment") g.add(n.id);
+  for (const id of g) {
+    if ((kidsT.get(id) || []).length) out.add(id);
+    for (let q = by.get(id) && by.get(id).tp, seen = 0; q && seen < 50; q = by.get(q) && by.get(q).tp, seen++) out.add(q);
+  }
+  return out;
+}
+
+// ---- orthogonal union of rectangles -> polygons ----
+// rects: [{x, y, w, h}]. Returns [{outer: [[x,y],...], holes: [[[x,y],...], ...]}]: axis-aligned vertex lists, closed implicitly,
+// outer rings clockwise on screen (y down), holes counter-clockwise, collinear vertices removed.
+export function orthUnion(rects) {
+  const R = rects.filter(r => r.w > 0 && r.h > 0).map(r => [r.x, r.y, r.x + r.w, r.y + r.h]);
+  if (!R.length) return [];
+  const xs = [...new Set(R.flatMap(r => [r[0], r[2]]))].sort((a, b) => a - b), ys = [...new Set(R.flatMap(r => [r[1], r[3]]))].sort((a, b) => a - b);
+  const xi = new Map(xs.map((v, i) => [v, i])), yi = new Map(ys.map((v, i) => [v, i])), NX = xs.length - 1, NY = ys.length - 1;
+  const fill = new Uint8Array(NX * NY);
+  for (const r of R) { const a = xi.get(r[0]), b = xi.get(r[2]), c = yi.get(r[1]), d = yi.get(r[3]); for (let j = c; j < d; j++) fill.fill(1, j * NX + a, j * NX + b); }
+  const on = (i, j) => i >= 0 && j >= 0 && i < NX && j < NY && fill[j * NX + i] === 1;
+  // directed boundary edges, interior on the right of travel (top: east, right: south, bottom: west, left: north)
+  const out = new Map(), V = (i, j) => j * (NX + 1) + i, add = (a, b) => { if (!out.has(a)) out.set(a, []); out.get(a).push(b); };
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { if (!on(i, j)) continue;
+    if (!on(i, j - 1)) add(V(i, j), V(i + 1, j)); if (!on(i + 1, j)) add(V(i + 1, j), V(i + 1, j + 1));
+    if (!on(i, j + 1)) add(V(i + 1, j + 1), V(i, j + 1)); if (!on(i - 1, j)) add(V(i, j + 1), V(i, j)); }
+  const xy = v => [xs[v % (NX + 1)], ys[Math.floor(v / (NX + 1))]], rings = [];
+  const turn = (a, b, c) => { const [ax, ay] = xy(a), [bx, by_] = xy(b), [cx, cy] = xy(c); return (bx - ax) * (cy - by_) - (by_ - ay) * (cx - bx); };   // >0: right turn on screen
+  for (const [start] of out) {
+    while (out.get(start) && out.get(start).length) {
+      const ring = [start]; let prev = start, cur = out.get(start).pop();
+      while (cur !== start) {
+        ring.push(cur); const nx = out.get(cur);
+        let k = 0; if (nx.length > 1) { let best = -Infinity; nx.forEach((c, q) => { const t = turn(prev, cur, c); if (t > best) { best = t; k = q; } }); }
+        const nxt = nx.splice(k, 1)[0]; prev = cur; cur = nxt;
+      }
+      rings.push(ring.map(xy));
+    }
+  }
+  const simp = ring => { const o = []; const n = ring.length;
+    for (let i = 0; i < n; i++) { const a = ring[(i + n - 1) % n], b = ring[i], c = ring[(i + 1) % n];
+      if ((a[0] === b[0] && b[0] === c[0]) || (a[1] === b[1] && b[1] === c[1])) continue; o.push(b); } return o; };
+  const area = ring => { let t = 0; for (let i = 0; i < ring.length; i++) { const a = ring[i], b = ring[(i + 1) % ring.length]; t += a[0] * b[1] - b[0] * a[1]; } return t / 2; };
+  const inside = (pt, ring) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j];
+    if ((a[1] > pt[1]) !== (b[1] > pt[1]) && pt[0] < (b[0] - a[0]) * (pt[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+  const polys = [], holes = [];
+  for (const r of rings.map(simp)) { if (r.length < 4) continue; (area(r) > 0 ? polys.push({ outer: r, holes: [] }) : holes.push(r)); }
+  for (const h of holes) { let tl = h[0]; for (const p of h) if (p[0] < tl[0] || (p[0] === tl[0] && p[1] < tl[1])) tl = p;
+    const pt = [tl[0] - 0.01, tl[1] - 0.01]; const host = polys.filter(p => inside(pt, p.outer)).sort((a, b) => Math.abs(area(a.outer)) - Math.abs(area(b.outer)))[0];
+    if (host) host.holes.push(h); }
+  return polys;
+}
+
+// Outline fields of a region from its orthogonal union: `outline` = one list of [x,y] vertices (world coordinates, orthogonal, in order,
+// closed implicitly, no holes) when the region is one piece, else a list of such lists; `outlines` is always the list of lists;
+// `outline_holes` lists holes that were filled in (informational); `polygons` keeps the full {outer, holes} form.
+export function outlineFields(polys) {
+  const outlines = polys.map(p => p.outer);
+  return { outline: outlines.length === 1 ? outlines[0] : outlines, outlines, outline_holes: polys.flatMap(p => p.holes), polygons: polys };
+}
 
 export function yearLayout(G, V, expanded, kidsT) {
   const T0 = performance.now();
@@ -162,55 +230,141 @@ export function yearLayout(G, V, expanded, kidsT) {
   // to the core at the member's top. Regions may overlap (Venn-style). Each member's lifeline (and the grouping's own)
   // gets an enter / exit tick where it crosses its region's edge.
   const regions = [];
-  const RP = YL.REGION_PAD, BAND = YL.REGION_BAND;
+  const RP = YL.REGION_PAD, BAND = YL.REGION_BAND, SH = YL.STRIP, RM = YL.ROUTE_M;
+  const lifeOf = new Map(lifelines.map(l => [l.id, l]));
+  const chainC = new Map();
+  const chain = id => { if (chainC.has(id)) return chainC.get(id); const o = new Set([id]);
+    for (let q = by.get(id) && by.get(id).nest; q && !o.has(q); q = by.get(q) && by.get(q).nest) o.add(q); chainC.set(id, o); return o; };
+  const BOXES = [...BOX.entries()];
+  // an orthogonal route (horizontal and vertical segments only) from the member's pad to the core's pad that stays clear of every
+  // box that is not the member, the core or one of their containers; found on the grid of box edges (+ RM) near the two pads
+  function routeOrth(m, gid, RM) {
+    const bm = BOX.get(m), bg = BOX.get(gid), ca = chain(m), cb = chain(gid);
+    const padOf = b => ({ x1: b.x0 - RP, y1: b.yt - RP, x2: b.x0 + b.w + RP, y2: b.yt + b.h + RP });
+    const pm = padOf(bm), pg = padOf(bg);
+    const ports = (p, b) => { const my = b.yt + Math.min(b.h, YL.BOX_H) / 2, mx = (p.x1 + p.x2) / 2;
+      return [{ x: p.x2, y: my, d: 0 }, { x: p.x1, y: my, d: 1 }, { x: mx, y: p.y2, d: 2 }, { x: mx, y: p.y1, d: 3 }]; };
+    const SP = ports(pm, bm), TP = ports(pg, bg);
+    const obst = []; for (const [j, q] of BOXES) { if (ca.has(j) || cb.has(j)) continue; const cj = chain(j); if (cj.has(m) || cj.has(gid)) continue;
+      obst.push([q.x0 - RM, q.yt - RM, q.x0 + q.w + RM, q.yt + q.h + RM]); }
+    for (const reach of [YL.ROUTE_REACH, 4 * YL.ROUTE_REACH]) {
+      const cx1 = Math.min(pm.x1, pg.x1) - reach, cx2 = Math.max(pm.x2, pg.x2) + reach, cy1 = Math.min(pm.y1, pg.y1) - reach, cy2 = Math.max(pm.y2, pg.y2) + reach;
+      const ob = obst.filter(r => r[0] < cx2 && r[2] > cx1 && r[1] < cy2 && r[3] > cy1);
+      const xv = new Set([cx1, cx2, ...SP.map(p => p.x), ...TP.map(p => p.x)]), yv = new Set([cy1, cy2, ...SP.map(p => p.y), ...TP.map(p => p.y)]);
+      for (const r of ob) { xv.add(r[0]); xv.add(r[2]); yv.add(r[1]); yv.add(r[3]); }
+      const xs = [...xv].filter(v => v >= cx1 && v <= cx2).sort((a, b) => a - b), ys = [...yv].filter(v => v >= cy1 && v <= cy2).sort((a, b) => a - b);
+      const nx = xs.length, ny = ys.length, xi = new Map(xs.map((v, i) => [v, i])), yi = new Map(ys.map((v, i) => [v, i]));
+      const lb = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] < v) lo = mid + 1; else hi = mid; } return lo; };
+      const hb = new Uint8Array(nx * ny), vb = new Uint8Array(nx * ny), blockedPt = new Uint8Array(nx * ny);
+      for (const r of ob) { const ia = r[0] < xs[0] ? -1 : lb(xs, r[0]), ib = lb(xs, r[2]), ja = r[1] < ys[0] ? -1 : lb(ys, r[1]), jb = lb(ys, r[3]);   // -1: starts before the corridor
+        for (let j = ja + 1; j < jb && j < ny; j++) { for (let i = Math.max(ia, 0); i < ib && i < nx; i++) hb[j * nx + i] = 1; for (let i = ia + 1; i < ib && i < nx; i++) blockedPt[j * nx + i] = 1; }
+        for (let i = ia + 1; i < ib && i < nx; i++) for (let j = Math.max(ja, 0); j < jb && j < ny; j++) vb[j * nx + i] = 1; }
+      const DX = [1, -1, 0, 0], DY = [0, 0, 1, -1], N = nx * ny * 4, g = new Float64Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1), done = new Uint8Array(N);
+      const goal = new Map(); for (const p of TP) { const i = xi.get(p.x), j = yi.get(p.y); if (!blockedPt[j * nx + i]) goal.set(j * nx + i, p); }
+      const hcost = (i, j) => { let m = Infinity; for (const p of TP) m = Math.min(m, Math.abs(xs[i] - p.x) + Math.abs(ys[j] - p.y)); return m; };   // A*: distance to the nearest goal port
+      let hf = [], hs = [];
+      const push = (f, st) => { let i = hf.length; hf.push(f); hs.push(st); while (i > 0) { const q = (i - 1) >> 1; if (hf[q] <= f) break; hf[i] = hf[q]; hs[i] = hs[q]; i = q; } hf[i] = f; hs[i] = st; };
+      const pop = () => { const st = hs[0], lf = hf.pop(), ls = hs.pop(), n = hf.length; if (n) { let i = 0; for (;;) { let c = 2 * i + 1; if (c >= n) break; if (c + 1 < n && hf[c + 1] < hf[c]) c++; if (hf[c] >= lf) break; hf[i] = hf[c]; hs[i] = hs[c]; i = c; } hf[i] = lf; hs[i] = ls; } return st; };
+      for (const p of SP) { const i = xi.get(p.x), j = yi.get(p.y); if (blockedPt[j * nx + i]) continue; const st = (j * nx + i) * 4 + p.d; if (g[st] > 0) { g[st] = 0; push(hcost(i, j), st); } }
+      let found = -1, steps = 0;
+      while (hf.length && steps++ < YL.ROUTE_MAX) {
+        const st = pop(); if (done[st]) continue; done[st] = 1;
+        const k = st >> 2, d = st & 3, i = k % nx, j = (k - i) / nx;
+        if (goal.has(k)) { found = st; break; }
+        for (let nd = 0; nd < 4; nd++) {
+          if (nd === (d ^ 1)) continue;
+          const ni = i + DX[nd], nj = j + DY[nd]; if (ni < 0 || nj < 0 || ni >= nx || nj >= ny) continue;
+          const blocked = nd === 0 ? hb[j * nx + i] : nd === 1 ? hb[j * nx + ni] : nd === 2 ? vb[j * nx + i] : vb[nj * nx + i];
+          if (blocked || blockedPt[nj * nx + ni]) continue;
+          const len = Math.abs(xs[ni] - xs[i]) + Math.abs(ys[nj] - ys[j]), ng = g[st] + len + (nd === d ? 0 : YL.ROUTE_BEND), ns = (nj * nx + ni) * 4 + nd;
+          if (ng < g[ns]) { g[ns] = ng; prev[ns] = st; push(ng + hcost(ni, nj), ns); }
+        }
+      }
+      if (found < 0) continue;
+      const pts = []; for (let st = found; st >= 0; st = prev[st]) { const k = st >> 2; pts.push({ x: xs[k % nx], y: ys[Math.floor(k / nx)] }); }
+      pts.reverse(); const o = [pts[0]];
+      for (let q = 1; q < pts.length - 1; q++) { const a = o[o.length - 1], b = pts[q], c = pts[q + 1]; if ((a.x === b.x && b.x === c.x) || (a.y === b.y && b.y === c.y)) continue; o.push(b); }
+      if (pts.length > 1) o.push(pts[pts.length - 1]);
+      return o;
+    }
+    return null;
+  }
+  const routeClear = (pts, m, gid) => { const ca = chain(m), cb = chain(gid);
+    for (const [j, q] of BOXES) { if (ca.has(j) || cb.has(j)) continue; const cj = chain(j); if (cj.has(m) || cj.has(gid)) continue;
+      for (let k = 0; k + 1 < pts.length; k++) { const a = pts[k], b = pts[k + 1];
+        if (Math.max(a.x, b.x) > q.x0 + 1 && Math.min(a.x, b.x) < q.x0 + q.w - 1 && Math.max(a.y, b.y) > q.yt + 1 && Math.min(a.y, b.y) < q.yt + q.h - 1) return false; } }
+    return true; };
+  const segRects = (pts, member) => { const out = []; for (let q = 0; q + 1 < pts.length; q++) { const a = pts[q], b = pts[q + 1];
+    out.push({ x: Math.min(a.x, b.x) - BAND / 2, y: Math.min(a.y, b.y) - BAND / 2, w: Math.abs(a.x - b.x) + BAND, h: Math.abs(a.y - b.y) + BAND, kind: "connector", member }); } return out; };
+  const touch = (a, b) => a.x <= b.x + b.w && b.x <= a.x + a.w && a.y <= b.y + b.h && b.y <= a.y + a.h;
   for (const g of (G.groupings || [])) {
     const core = BOX.get(g.id), rects = [];
+    const gn = by.get(g.id) || {}, gEnd = gn.end_year != null ? Y(Math.min(gn.end_year, now)) : null;   // a real end date closes the membership span
     if (core) rects.push({ x: core.x0 - RP, y: core.yt - RP, w: core.w + 2 * RP, h: core.h + 2 * RP, kind: "core" });
     const inCore = b => core && b.x0 >= core.x0 - 0.5 && b.yt >= core.yt - 0.5 && b.x0 + b.w <= core.x0 + core.w + 0.5 && b.yt + b.h <= core.yt + core.h + 0.5;
-    const mem = [], blocked = [];
+    const mem = [], blocked = [], unrouted = [], routes = [], memberRects = new Map(), spans = [], strips = [];
+    // the grouping's own lifeline stays inside its region, and so does every member's for the whole membership span
+    const strip = (id, via) => { const lf = lifeOf.get(id); if (!lf) return; const y1 = id === g.id || gEnd == null ? lf.y1 : Math.min(lf.y1, gEnd);
+      if (y1 <= lf.y0) return;
+      const r = { x: lf.x - SH, y: lf.y0 - 1, w: 2 * SH, h: y1 - lf.y0 + 1 + (y1 === lf.y1 ? 2 : 0), kind: "lifeline", member: id }; strips.push(r); (memberRects.get(id) || (memberRects.set(id, []), memberRects.get(id))).push(r);
+      spans.push({ faction: id, region: g.id, via: via || "self", y0: BOX.get(id).yt, y1 }); };
+    strip(g.id);
     for (const [m, via] of (g.members || [])) {
-      const b = BOX.get(m); if (!b || inCore(b)) continue;
+      const b = BOX.get(m); if (!b) continue;
+      if (m !== g.id) strip(m, via);
+      if (inCore(b)) continue;
       mem.push(m);
-      rects.push({ x: b.x0 - RP, y: b.yt - RP, w: b.w + 2 * RP, h: b.h + 2 * RP, kind: "member", member: m, via });
-      if (core && !(b.x0 <= core.x0 + core.w && b.x0 + b.w >= core.x0)) {
-        // connector band from the member to the core, at a height where it crosses no unrelated box (found by sliding
-        // down the member's height); none is drawn when every height is blocked (the pads and the ticks still show it)
-        const right = b.x0 > core.x0 + core.w;
-        const bx1 = right ? core.x0 + core.w + RP : b.x0 + b.w + RP, bx2 = right ? b.x0 - RP : core.x0 - RP;
-        const chain = id => { const o = new Set([id]); for (let q = by.get(id) && by.get(id).nest; q && !o.has(q); q = by.get(q) && by.get(q).nest) o.add(q); return o; };
-        const ca = chain(m), cb = chain(g.id);
-        const clear = y => { for (const [j, q] of BOX.entries()) { if (ca.has(j) || cb.has(j)) continue;
-          if (q.x0 < bx2 && q.x0 + q.w > bx1 && q.yt < y + BAND && q.yt + q.h > y) { const cj = chain(j); if (cj.has(m) || cj.has(g.id)) continue; return false; } } return true; };
-        const mid = b.yt + Math.min(b.h, YL.BOX_H) / 2 - BAND / 2;
-        let yy = null;
-        for (let k = 0; k < 40 && yy == null; k++) { for (const c of [mid + k * 6, mid - k * 6]) { if (c >= b.yt - 2 && c + BAND <= b.yt + b.h + 2 && clear(c)) { yy = c; break; } } }
-        if (yy != null && bx2 > bx1) rects.push({ x: bx1, y: yy, w: bx2 - bx1, h: BAND, kind: "connector", member: m });
-        else if (bx2 > bx1) blocked.push(m);
+      const pad = { x: b.x0 - RP, y: b.yt - RP, w: b.w + 2 * RP, h: b.h + 2 * RP, kind: "member", member: m, via };
+      rects.push(pad); (memberRects.get(m) || (memberRects.set(m, []), memberRects.get(m))).push(pad);
+    }
+    // connect every member pad that is not already touching the core's piece: a straight band at a free height (side by side),
+    // else an orthogonal route around the boxes in the way
+    if (core) {
+      const all = () => rects.concat(strips), comp = new Set([rects[0]]); let grew = true;
+      while (grew) { grew = false; for (const r of all()) if (!comp.has(r) && [...comp].some(c => touch(r, c))) { comp.add(r); grew = true; } }
+      for (const m of mem) {
+        const b = BOX.get(m), pads = memberRects.get(m) || [];
+        if (pads.some(r => comp.has(r))) continue;
+        let added = null, pts = null, how = "band";
+        if (!(b.x0 <= core.x0 + core.w && b.x0 + b.w >= core.x0)) {
+          const right = b.x0 > core.x0 + core.w;
+          const bx1 = right ? core.x0 + core.w + RP : b.x0 + b.w + RP, bx2 = right ? b.x0 - RP : core.x0 - RP;
+          const ca = chain(m), cb = chain(g.id);
+          const clear = y => { for (const [j, q] of BOXES) { if (ca.has(j) || cb.has(j)) continue;
+            if (q.x0 < bx2 && q.x0 + q.w > bx1 && q.yt < y + BAND && q.yt + q.h > y) { const cj = chain(j); if (cj.has(m) || cj.has(g.id)) continue; return false; } } return true; };
+          const mid = b.yt + Math.min(b.h, YL.BOX_H) / 2 - BAND / 2; let yy = null;
+          for (let k = 0; k < 40 && yy == null; k++) for (const c of [mid + k * 6, mid - k * 6]) { if (c >= b.yt - 2 && c + BAND <= b.yt + b.h + 2 && clear(c)) { yy = c; break; } }
+          if (yy != null && bx2 > bx1) { pts = right ? [{ x: bx2, y: yy + BAND / 2 }, { x: bx1, y: yy + BAND / 2 }] : [{ x: bx1, y: yy + BAND / 2 }, { x: bx2, y: yy + BAND / 2 }]; added = [{ x: bx1, y: yy, w: bx2 - bx1, h: BAND, kind: "connector", member: m }]; }
+        }
+        if (!added) {
+          how = "routed"; blocked.push(m);
+          const ck = m + "|" + g.id, sg = id => { const q = BOX.get(id); return q.x0 + "," + q.yt + "," + q.w + "," + q.h; }, hit = ROUTE_MEMO.get(ck);
+          // a route found for an earlier layout is reused while both boxes are where they were and it still crosses no unrelated box
+          if (hit && hit.a === sg(m) && hit.b === sg(g.id) && routeClear(hit.pts, m, g.id)) pts = hit.pts;
+          else { pts = null; for (const mg of [RM, 4, 1.5]) { pts = routeOrth(m, g.id, mg); if (pts) break; } if (pts) ROUTE_MEMO.set(ck, { a: sg(m), b: sg(g.id), pts }); }
+          if (pts) added = segRects(pts, m); else unrouted.push(m);
+        }
+        if (added) { for (const r of added) { rects.push(r); } for (const r of added) comp.add(r);
+          let grew2 = true; while (grew2) { grew2 = false; for (const r of all()) if (!comp.has(r) && [...comp].some(c => touch(r, c))) { comp.add(r); grew2 = true; } }
+          routes.push({ member: m, kind: how, pts }); }
       }
     }
-    if (!rects.length) continue;
-    const xs = rects.flatMap(r => [r.x, r.x + r.w]), ys = rects.flatMap(r => [r.y, r.y + r.h]);
+    if (!rects.length && !strips.length) continue;
+    const every = rects.concat(strips);
+    const xs = every.flatMap(r => [r.x, r.x + r.w]), ys = every.flatMap(r => [r.y, r.y + r.h]);
     const x1 = Math.min(...xs), y1 = Math.min(...ys);
-    regions.push({ id: g.id, label: (by.get(g.id) || {}).label || g.id, col: g.col, start_year: year(g.id),
-      x: x1, y: y1, w: Math.max(...xs) - x1, h: Math.max(...ys) - y1, rects, members_drawn: mem, connectors_blocked: blocked });
+    regions.push({ id: g.id, label: gn.label || g.id, col: g.col, start_year: year(g.id),
+      x: x1, y: y1, w: Math.max(...xs) - x1, h: Math.max(...ys) - y1, rects, lifeline_strips: strips, ...outlineFields(orthUnion(every)), members_drawn: mem,
+      connectors_blocked: blocked.map(m => { const rt = routes.find(q => q.member === m); return { member: m, kind: rt ? "routed" : "unrouted", polyline: rt ? rt.pts.map(q => [q.x, q.y]) : null }; }),
+      connectors_blocked_ids: blocked, connectors_unrouted: unrouted, connector_routes: routes, spans });
   }
-  const regOf = new Map();   // faction -> regions it belongs to
-  for (const g of (G.groupings || [])) for (const [m] of (g.members || [])) { if (!regOf.has(m)) regOf.set(m, []); regOf.get(m).push(g.id); }
-  for (const r of regions) { if (!regOf.has(r.id)) regOf.set(r.id, []); regOf.get(r.id).push(r.id); }
-  const rById = new Map(regions.map(r => [r.id, r]));
-  for (const lf of lifelines) {
-    for (const rid of (regOf.get(lf.id) || [])) {
-      const r = rById.get(rid); if (!r) continue;
-      // inside-intervals of the line's x in the region's rect union, clipped to the line
-      const iv = r.rects.filter(q => lf.x > q.x && lf.x < q.x + q.w).map(q => [Math.max(q.y, lf.y0), Math.min(q.y + q.h, lf.y1)]).filter(a => a[1] > a[0]).sort((a, b) => a[0] - b[0]);
-      const merged = []; for (const a of iv) { const l = merged[merged.length - 1]; if (l && a[0] <= l[1] + 0.5) l[1] = Math.max(l[1], a[1]); else merged.push([...a]); }
-      for (const [a, b] of merged) {
-        if (a > lf.y0 + 0.5) lf.crossings.push({ kind: "enter", region: rid, y: a });
-        if (b < lf.y1 - 0.5) lf.crossings.push({ kind: "exit", region: rid, y: b });
-      }
-    }
-    lf.crossings.sort((a, b) => a.y - b.y);
-  }
+  // membership ticks: a lifeline enters its region where a membership span starts below the line's top and leaves where it ends
+  // above the line's end (a real end date of the grouping); no other enter / exit ticks exist any more
+  for (const r of regions) for (const sp of r.spans) { const lf = lifeOf.get(sp.faction); if (!lf) continue;
+    (lf.spans || (lf.spans = [])).push({ region: sp.region, via: sp.via, y0: sp.y0, y1: sp.y1 });
+    if (sp.y0 > lf.y0 + 0.5) lf.crossings.push({ kind: "enter", region: sp.region, y: sp.y0 });
+    if (sp.y1 < lf.y1 - 0.5) lf.crossings.push({ kind: "exit", region: sp.region, y: sp.y1 }); }
+  for (const lf of lifelines) { lf.crossings.sort((a, b) => a.y - b.y); if (!lf.spans) lf.spans = []; }
   const ticks = [];
   for (let yr = ds; yr <= now; yr += yr < YL.CUTOFF ? 10 : 5) ticks.push({ year: yr, y: Y(yr), kind: yr < YL.CUTOFF ? "decade" : "year", label: yr < YL.CUTOFF ? yr + "s" : String(yr) });
   const width = x, bottom = maxY + 40, cutoffY = Y(YL.CUTOFF);

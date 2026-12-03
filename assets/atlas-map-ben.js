@@ -531,7 +531,7 @@ function benStyle(cy) {
     // Nov 25 look: an open group is a light tint of its colour with a solid coloured edge and its bold name in the
     // header strip; when zoomed far out the name grows and sits just above the box
     .selector("node.box").style({
-      "background-opacity": ele => Math.min(0.24, 0.13 + 0.03 * depthOf(ele)), "border-width": () => Math.max(2.2, 1.6 / Zf()),
+      "background-opacity": ele => Math.min(0.24, 0.13 + 0.03 * depthOf(ele)), "border-width": () => Math.min(6, Math.max(2.2, 1.6 / Zf())),   // capped: boxes sit 16 px apart
       "border-color": "data(col)", "border-style": "solid",
       "text-margin-y": ele => { const f = boxFont(ele); return f <= 22 ? 14 + f * 0.6 : 4; },
       "font-size": boxFont, "font-weight": 700, "text-opacity": boxLabelOn, color: ele => (dark ? inkOf(ele.data("col")) : (ele.data("edge") || inkOf(ele.data("col")))),
@@ -555,7 +555,7 @@ function benStyle(cy) {
       color: ele => ele.data("ink"), label: ele => leafFit(ele).text, "font-size": ele => leafFit(ele).fs,
       "text-valign": "center", "text-halign": "center", "text-wrap": "wrap",
       "text-max-width": ele => Math.max(40, leafW(ele)), "text-rotation": ele => (tallNarrow(ele) ? -1.5708 : 0), "text-margin-y": 0, "line-height": 1.1,
-      "text-outline-width": 0, "border-width": () => Math.max(0.7, 0.6 / Zf()), "border-color": dark ? "#0d0f12" : "#333", "border-opacity": 1,
+      "text-outline-width": 0, "border-width": () => Math.min(4, Math.max(0.7, 0.6 / Zf())), "border-color": dark ? "#0d0f12" : "#333", "border-opacity": 1,
       "border-style": "solid", "outline-width": 0, "font-weight": ele => (ele.hasClass("root") ? 700 : 400),
       "min-zoomed-font-size": 7,
     })
@@ -564,9 +564,9 @@ function benStyle(cy) {
     .selector("node.box.ben-leaf.defunct").style({
       "background-color": ele => wash(ele.data("fill") || ele.data("col") || "#B9B3A8"), "background-opacity": 1,
       "background-image-opacity": 0.55, color: ele => inkFor(wash(ele.data("fill") || ele.data("col") || "#B9B3A8")), "font-style": "italic",
-      "border-style": "dotted", "border-width": () => Math.min(7, Math.max(2.2, 2.4 / Zf())), "border-color": token("--map-defunct-border", token("--retired-fg", "#3B3A35")),
+      "border-style": "dotted", "border-width": () => Math.min(5, Math.max(2.2, 2.4 / Zf())), "border-color": token("--map-defunct-border", token("--retired-fg", "#3B3A35")),
     })
-    .selector("node.box.ben-leaf.prov").style({ "border-style": "dashed", "border-width": () => Math.max(1.6, 1.2 / Zf()) })
+    .selector("node.box.ben-leaf.prov").style({ "border-style": "dashed", "border-width": () => Math.min(5, Math.max(1.6, 1.2 / Zf())) })
     // a wing drawn a little below its start year to fit beside its siblings: a faint dotted stem up to the real year
     .selector("edge.ben-late").style({ "curve-style": "straight", width: () => Math.max(1.2, 1 / Zf()), "line-style": "dotted", "line-color": "data(col)",
       opacity: 0.75, "target-arrow-shape": "none", "z-index": 47, "z-compound-depth": "top", events: "no", visibility: () => (overview() ? "hidden" : "visible") })
@@ -592,10 +592,23 @@ function benStyle(cy) {
     // lifeline ticks: entering a grouping = a solid bar in its colour, leaving it = an open bar, leaving its own parent box = a small grey tick
     .selector("node.life-cross.ben-x-enter").style({ width: () => Math.max(12, 9 / Zf()), height: () => Math.max(3, 2.5 / Zf()), "background-color": "data(col)", "background-opacity": 0.95 })
     .selector("node.life-cross.ben-x-exit").style({ width: () => Math.max(12, 9 / Zf()), height: () => Math.max(3, 2.5 / Zf()), "background-opacity": 0, "border-width": () => Math.max(1, 1 / Zf()), "border-color": "data(col)", "border-opacity": 0.95 })
-    .selector("node.ben-arc-n").style({ width: 1, height: 1, "background-opacity": 0, "border-width": 0, label: "", events: "no" })
-    .selector("edge.ben-arc").style({ "curve-style": "unbundled-bezier", "control-point-distances": "data(bend)", "control-point-weights": 0.5, width: () => Math.max(1, Math.min(2, 0.9 / Zf())),
-      "line-style": "dashed", "line-dash-pattern": [6, 5], "line-color": "data(col)", opacity: dark ? 0.8 : 0.75, "target-arrow-shape": "none", events: "no", "z-index": 30, "z-compound-depth": "top",
+    // blocked grouping bands (no clear height): two short straight dashed stubs, one out of the grouping's shading and one
+    // out of the member's, each ending in a dot. Horizontal or vertical only.
+    .selector("node.ben-stub-n").style({ width: 1, height: 1, "background-opacity": 0, "border-width": 0, label: "", events: "no" })
+    .selector("node.ben-stub-end").style({ shape: "ellipse", width: () => Math.max(6, 5 / Zf()), height: () => Math.max(6, 5 / Zf()), "background-color": "data(col)",
+      "background-opacity": dark ? 0.85 : 0.8, "border-width": 0, label: "", events: "no", "z-index": 30, "z-compound-depth": "top",
       visibility: () => (Zf() < 0.4 ? "hidden" : "visible") })
+    .selector("edge.ben-stub").style({ "curve-style": "straight", width: () => Math.max(1.2, Math.min(2.4, 1.1 / Zf())), "line-style": "dashed", "line-dash-pattern": [6, 4],
+      "line-color": "data(col)", opacity: dark ? 0.85 : 0.8, "target-arrow-shape": "none", events: "no", "z-index": 30, "z-compound-depth": "top",
+      visibility: () => (Zf() < 0.4 ? "hidden" : "visible") })
+    // a relation line the router could not place falls back to a right-angle line, never Mac's curve
+    .selector("edge.rel.unrouted").style({ "curve-style": "taxi", "taxi-direction": "vertical", "taxi-turn": "50%", "taxi-turn-min-distance": 12 })
+    // region shading: square corners; a region that carries an outline polygon is drawn from it (rect nodes hidden)
+    .selector("node.coal-region").style({ shape: "rectangle" })
+    .selector("node.coal-region.ben-rect-off").style({ display: "none" })
+    .selector("node.ben-poly").style({ shape: "polygon", "shape-polygon-points": "data(pp)", width: "data(w)", height: "data(h)", "background-color": "data(col)",
+      "background-opacity": dark ? 0.12 : 0.09, "border-width": 0,
+      label: "", events: "no", "z-compound-depth": "bottom", "z-index": 2 })
     .selector("node.life-cross.ben-x-near").style({ display: "none" })
     .selector("node.life-cross.ben-x-box").style({ width: 8, height: 2, "background-color": dark ? "#aab" : "#555", "background-opacity": 0.6 })
     .selector("edge.ln-wing, edge.ln-second, edge.ln-ancestor, edge.ln-coeq, edge.ln-inverted, edge.ln-primary").style({ visibility: ele => (lineDisplay(ele) === "none" ? "hidden" : "visible") })
@@ -735,28 +748,68 @@ function afterLayout(api) {
     extra.push({ group: "nodes", data: { id: k + "|b", w: 1, h: 1 }, position: { x, y: b.y + Math.min(b.h, 44) / 2 }, classes: "ben-late-b" });
     extra.push({ group: "edges", data: { id: k, source: k + "|a", target: k + "|b", col, benOf: id }, classes: "ben-late" });
   }
-  // grouping bands that could not be drawn without crossing an unrelated box (regions[].connectors_blocked):
-  // a thin dashed arc from the grouping's own shading to the member's, in the region colour
-  const regCol = new Map(), mid = (r, o) => {
-    const cx = r.x + r.w / 2, cyy = r.y + r.h / 2, ox = o.x + o.w / 2, oy = o.y + o.h / 2, dx = ox - cx, dy = oy - cyy;
-    return Math.abs(dx) * (r.h + 1) > Math.abs(dy) * (r.w + 1) ? { x: dx > 0 ? r.x + r.w : r.x, y: cyy } : { x: cx, y: dy > 0 ? r.y + r.h : r.y };
-  };
+  // blocked bands (regions[].connectors_blocked): straight dashed stubs, one out of the grouping's own shading and one
+  // out of the member's, pointing at each other along the longer gap (horizontal or vertical, never diagonal)
+  const regCol = new Map();
   let arcs = 0;
+  const gap = (a, b) => ({ gx: Math.max(b.x - (a.x + a.w), a.x - (b.x + b.w), 0), gy: Math.max(b.y - (a.y + a.h), a.y - (b.y + b.h), 0) });
+  const stub = (k, r, horiz, sign, len, col) => {
+    const x0 = horiz ? (sign > 0 ? r.x + r.w : r.x) : Math.min(Math.max(r.x + r.w / 2, r.x + 6), r.x + r.w - 6);
+    const y0 = horiz ? Math.min(Math.max(r.y + r.h / 2, r.y + 6), r.y + r.h - 6) : (sign > 0 ? r.y + r.h : r.y);
+    const x1 = horiz ? x0 + sign * len : x0, y1 = horiz ? y0 : y0 + sign * len;
+    extra.push({ group: "nodes", data: { id: k + "|a", w: 1, h: 1 }, position: { x: x0, y: y0 }, classes: "ben-stub-n" });
+    extra.push({ group: "nodes", data: { id: k + "|b", w: 1, h: 1, col }, position: { x: x1, y: y1 }, classes: "ben-stub-end" });
+    extra.push({ group: "edges", data: { id: k, source: k + "|a", target: k + "|b", col }, classes: "ben-stub" });
+  };
   for (const rg of L.regions || []) {
     regCol.set(rg.id, rg.col);
-    for (const m of rg.connectors_blocked || []) {
+    for (const cb of rg.connectors_blocked || []) {
+      const m = typeof cb === "string" ? cb : cb && cb.member;
+      const pl = cb && Array.isArray(cb.polyline) ? cb.polyline.map(q => (Array.isArray(q) ? { x: q[0], y: q[1] } : q)).filter(q => q && isFinite(q.x) && isFinite(q.y)) : null;
+      const k = "ben-stub|" + rg.id + "|" + m;
+      if (pl && pl.length >= 2) {
+        // Mac's route for this band (orthogonal): drawn as a dashed polyline of straight runs, dots at both ends
+        const ids = pl.map((q, n) => k + "|p" + n);
+        pl.forEach((q, n) => extra.push({ group: "nodes", data: { id: ids[n], w: 1, h: 1, col: rg.col }, position: { x: q.x, y: q.y },
+          classes: n === 0 || n === pl.length - 1 ? "ben-stub-end" : "ben-stub-n" }));
+        for (let n = 1; n < pl.length; n++) extra.push({ group: "edges", data: { id: k + "|e" + n, source: ids[n - 1], target: ids[n], col: rg.col }, classes: "ben-stub" });
+        arcs++; continue;
+      }
+      // older data (member id only): two short straight stubs pointing at each other
       const mr = (rg.rects || []).find(r => r.kind === "member" && r.member === m);
       const cores = (rg.rects || []).filter(r => r.kind === "core");
       if (!mr || !cores.length) continue;
       const mc = { x: mr.x + mr.w / 2, y: mr.y + mr.h / 2 };
       const core = cores.reduce((a, b) => Math.hypot(a.x + a.w / 2 - mc.x, a.y + a.h / 2 - mc.y) <= Math.hypot(b.x + b.w / 2 - mc.x, b.y + b.h / 2 - mc.y) ? a : b);
-      const a = mid(core, mr), b = mid(mr, core), k = "ben-arc|" + rg.id + "|" + m, len = Math.hypot(b.x - a.x, b.y - a.y);
-      extra.push({ group: "nodes", data: { id: k + "|a", w: 1, h: 1 }, position: a, classes: "ben-arc-n" });
-      extra.push({ group: "nodes", data: { id: k + "|b", w: 1, h: 1 }, position: b, classes: "ben-arc-n" });
-      extra.push({ group: "edges", data: { id: k, source: k + "|a", target: k + "|b", col: rg.col, bend: Math.max(40, Math.min(420, len * 0.3)) * (a.x <= b.x ? -1 : 1) }, classes: "ben-arc" });
+      const { gx, gy } = gap(core, mr), horiz = gx >= gy, g = horiz ? gx : gy;
+      const sign = horiz ? (mc.x >= core.x + core.w / 2 ? 1 : -1) : (mc.y >= core.y + core.h / 2 ? 1 : -1);
+      const len = Math.max(14, Math.min(80, g * 0.3));
+      stub(k + "|c", core, horiz, sign, len, rg.col);
+      stub(k + "|m", mr, horiz, -sign, len, rg.col);
       arcs++;
     }
   }
+  // non-rectangular coalitions: when a region carries an outline (orthogonal vertices; one ring, or a list of rings),
+  // draw it as one polygon and hide that region's rectangle nodes. No outline: the rectangles stay.
+  const polyOff = new Set(), polys = [];
+  for (const rg of L.regions || []) {
+    let rings = (Array.isArray(rg.outlines) && rg.outlines.length ? rg.outlines : null) || rg.outline || rg.polygon || rg.polygons;   // outline_holes are already filled in: ignore
+    if (!Array.isArray(rings) || !rings.length) continue;
+    const pt = v => (Array.isArray(v) ? { x: v[0], y: v[1] } : v);
+    if (!Array.isArray(rings[0]) || (rings[0].length && !Array.isArray(rings[0][0]) && typeof rings[0][0] !== "object")) rings = [rings];   // one ring given flat
+    let made = 0;
+    rings.forEach((ring, ri) => {
+      const v = (Array.isArray(ring) ? ring : []).map(pt).filter(q => q && isFinite(q.x) && isFinite(q.y));
+      if (v.length < 3) return;
+      const x1 = Math.min(...v.map(q => q.x)), x2 = Math.max(...v.map(q => q.x)), y1 = Math.min(...v.map(q => q.y)), y2 = Math.max(...v.map(q => q.y));
+      const w = Math.max(1, x2 - x1), h = Math.max(1, y2 - y1);
+      polys.push({ group: "nodes", data: { id: `ben-poly|${rg.id}|${ri}`, w, h, col: rg.col, pp: v.map(q => `${(2 * (q.x - x1) / w - 1).toFixed(5)} ${(2 * (q.y - y1) / h - 1).toFixed(5)}`).join(" ") },
+        position: { x: x1 + w / 2, y: y1 + h / 2 }, classes: "ben-poly" });
+      made++;
+    });
+    if (made) polyOff.add(rg.id);
+  }
+  api.benOutlines = polys.length;
   // lifeline crossings: Mac's life-cross nodes carry kind (enter | exit | leave_box), region and y
   cy.batch(() => {
     cy.nodes(".life-cross").forEach(x => {
@@ -767,14 +820,15 @@ function afterLayout(api) {
       x.removeClass("ben-x-enter ben-x-exit ben-x-box ben-x-near").addClass("ben-x-" + cls);
       const col = regCol.get(x.data("region")); if (col) x.data("col", col);
     });
-    cy.remove(cy.elements('[id ^= "ben-late|"], [id ^= "ben-arc|"]'));
+    cy.remove(cy.elements('[id ^= "ben-late|"], [id ^= "ben-stub|"], [id ^= "ben-poly|"]'));
+    cy.nodes(".coal-region").forEach(r => { const m = /^coal-rg-(.+)-\d+$/.exec(r.id()); r.toggleClass("ben-rect-off", !!(m && polyOff.has(m[1]))); });
     if (drop.length) cy.remove(cy.collection(drop));
-    cy.add(add.concat(extra));
+    cy.add(add.concat(extra, polys));
     cy.nodes(".fac").forEach(n => n.toggleClass("ben-late-box", benLateIds.has(n.id())));
   });
   benLifeShow = show;
   api.benAttachCount = cy.edges(".ben-attach").length;
-  api.benAttachInline = inline; api.benAttachBlocked = blocked; api.benLate = [...benLateIds]; api.benArcs = arcs;
+  api.benAttachInline = inline; api.benAttachBlocked = blocked; api.benLate = [...benLateIds]; api.benArcs = arcs; api.benStubs = arcs;
 }
 function wireRuntime(api) {
   const cy = api.cy;
@@ -816,7 +870,9 @@ function wireCollapse(api) {
     const kids = kidsOf.get(id) || [];
     if (!kids.length) return;
     const open = kids.some(k => vis.has(k));
-    if (open && !mine.has(id) && !closeIds.has(id)) return;
+    // every coalition now starts open (Zach t833u): a tap on an open box's header (its name band) closes it;
+    // a tap elsewhere inside a big open box only selects, so panning around a group does not fold it by accident
+    if (open && !mine.has(id) && !closeIds.has(id)) { const b = boxOf(ev.target); if (!(ev.position && ev.position.y <= b.y + 30)) return; }
     clearTimeout(t);
     t = setTimeout(() => {
       const nowOpen = (kidsOf.get(id) || []).some(k => new Set(api.visible()).has(k));

@@ -8,7 +8,7 @@
 // are packed the same way. Lines run with
 // right-angle turns through the gaps between boxes (routed in the browser, see "line routing"), colours are the
 // chart's branch colours.
-import { yearLayout } from "./atlas-year-layout.js";   // runtime year layout (Mac, 2026-12-02): any open/closed combination
+import { yearLayout, defaultExpanded as zDefaultExpanded } from "./atlas-year-layout.js";   // runtime year layout (Mac, 2026-12-02): any open/closed combination
 const ROOT = document.getElementById("atlas-map");
 const SITE = new URL(ROOT.dataset.root || "../", location.href);
 const VENDOR = new URL("./vendor/", import.meta.url);
@@ -512,7 +512,7 @@ function elements(V, Lt) {
   for (const e of LE.concat(RE)) {
     const rt = get(e.id), d = { id: e.id, source: e.source, target: e.target, col: e.col };
     const sd = rt && segData(rt.pts, { x: R.get(e.source).cx, y: R.get(e.source).cy }, { x: R.get(e.target).cx, y: R.get(e.target).cy }, false);
-    if (sd) { Object.assign(d, sd); d.p0 = rt.pts[0]; d.se = touch(rt.pts[0], R.get(e.source)); d.te = touch(rt.pts[rt.pts.length - 1], R.get(e.target)); e.cls.push("routed"); }
+    if (sd) { Object.assign(d, sd); d.rp = rt.pts; d.rbs = R.get(e.source); d.rbt = R.get(e.target); d.p0 = rt.pts[0]; d.se = touch(rt.pts[0], R.get(e.source)); d.te = touch(rt.pts[rt.pts.length - 1], R.get(e.target)); e.cls.push("routed"); }
     else e.cls.push("unrouted");
     els.push({ group: "edges", data: d, classes: e.cls.join(" ") });
   }
@@ -574,7 +574,7 @@ function styles() {
     { selector: "edge.ln-life-guessed", style: { opacity: 0.5, width: px(1.2, 0.9) } },
     { selector: "edge.ln-inverted", style: { "line-color": "#b71c1c", width: px(3.2, 1.6), opacity: 0.95,
       "z-index": 44, "z-compound-depth": "top" } },
-    { selector: "edge.rel", style: { "curve-style": "unbundled-bezier", "control-point-distances": [-80], "control-point-weights": [0.5],
+    { selector: "edge.rel", style: { "curve-style": "taxi", "taxi-direction": "vertical", "taxi-turn": "50%", "taxi-turn-min-distance": 12,
       "line-color": "data(col)", width: px(3, 1.4), opacity: 0.8, "z-index": 41, "z-compound-depth": "top" } },
     { selector: "edge.rel-alliance", style: { width: px(5, 2.2) } },
     { selector: "edge.rel-neutral", style: { "line-style": "dotted" } },
@@ -601,9 +601,13 @@ function render({ fit = false, keep = null } = {}) {
   let anchor = null;
   if (keep && cy.getElementById(keep).nonempty()) anchor = { id: keep, r: { ...cy.getElementById(keep).renderedPosition() } };
   cy.batch(() => { cy.elements().remove(); cy.add(elements(V, Lt)); });
-  // cytoscape measures segment distances from one end or the other depending on the pair; check each line once
-  const flip = cy.edges(".routed").filter(e => { const sp = e.segmentPoints(), w = e.data("p0"); return sp && sp.length && Math.hypot(sp[0].x - w.x, sp[0].y - w.y) > 1; });
-  cy.batch(() => flip.forEach(e => e.data("sd", e.data("sd").split(" ").map(v => -v).join(" "))));
+  // waypoints and end points were written against the router's box centres; cytoscape applies them to each node's own position,
+  // so they are rewritten here against the cytoscape positions (exact for compound boxes too). The old "flip" pass is gone: it guessed
+  // the sign of the distances from positions that were not final yet and turned 2 correct lines wrong; with the right basis the sign is fixed.
+  cy.batch(() => cy.edges(".routed").forEach(e => {
+    const d = e.data(), S = e.source().position(), T = e.target().position(), sd = segData(d.rp, S, T, false); if (!sd) return;
+    e.data({ sw: sd.sw, sd: sd.sd, se: touch(d.rp[0], { ...d.rbs, cx: S.x, cy: S.y }), te: touch(d.rp[d.rp.length - 1], { ...d.rbt, cx: T.x, cy: T.y }) });
+  }));
   applyHighlight();
   if (fit) doFit(cy.nodes(".fac"));
   else if (anchor && cy.getElementById(anchor.id).nonempty()) { const r = cy.getElementById(anchor.id).renderedPosition(); cy.panBy({ x: anchor.r.x - r.x, y: anchor.r.y - r.y }); }
@@ -1064,7 +1068,7 @@ async function start() {
     if (!lkids.has(e.t)) lkids.set(e.t, new Set()); lkids.get(e.t).add(e.s);
   }
   // opening view: the roots, with every branch open down to the coalitions (each coalition visible, its own branch closed)
-  for (const n of G.nodes) if (n.layer === "coalition") for (let x = n.tp; x; x = byId.get(x).tp) defaultExpanded.add(x);
+  for (const id of zDefaultExpanded(G, kidsT)) defaultExpanded.add(id);   // every coalition / grouping open (graph.json layout.default_expanded)
   expanded = new Set(defaultExpanded);
   $("#trace-names").innerHTML = G.nodes.map(n => `<option value="${esc(n.label)}"></option>`).join("");
   fetch(new URL("assets/names.json", SITE)).then(r => r.ok ? r.json() : null).catch(() => null)

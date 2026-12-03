@@ -245,7 +245,7 @@
    "url": "issues/vance/",
    "anchor": "vance_stance",
    "positions": 4,
-   "recorded": 25,
+   "recorded": 32,
    "summary": "",
    "being_filled": false,
    "group": null,
@@ -2009,7 +2009,7 @@
    "url": "issues/assault-weapons-ban/",
    "anchor": "assault_weapons_ban",
    "positions": 3,
-   "recorded": 4,
+   "recorded": 5,
    "summary": "Whether governments may ban semi-automatic rifles such as the AR-15 and similar 'assault weapons' (the other gun axes cover red-flag laws, suppressors and national carry).",
    "being_filled": false,
    "group": "Guns",
@@ -2057,6 +2057,20 @@
    "group": "Elections",
    "covers_axes": [
     "pref2028"
+   ]
+  },
+  {
+   "slug": "remittance-tax",
+   "title": "Taxes or limits on remittances sent abroad",
+   "url": "issues/remittance-tax/",
+   "anchor": "remittance_tax",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Whether the government should tax, restrict or block money transfers that immigrants (legal or illegal) send to other countries, including debanking people in the country illegally and their employers.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "remittance_tax"
    ]
   }
  ]
