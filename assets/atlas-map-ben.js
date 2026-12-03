@@ -1080,10 +1080,10 @@ function wireBranchControls(api) {
 
   // ---- details sheet: a clear button at the top, always on screen ----
   const panel = document.getElementById("map-panel");
+  let panelObs = null;
   const paintPanel = () => {
     if (!panel || panel.hidden) return;
     const old = panel.querySelector(".ben-branch-act");
-    if (old) old.remove();
     const src = panel.querySelector("[data-act=toggle][data-id], [data-act=alldesc][data-id], [data-act=tracefrom][data-id]");
     if (!src || !src.dataset.id) return;
     const id = src.dataset.id;
@@ -1091,19 +1091,25 @@ function wireBranchControls(api) {
     if (!kids.length) return;
     const open = isOpen(id);
     const n = treeSize(id);
+    const text = open ? `Collapse  − ${n}` : `Expand  + ${n}`;
+    const ob = old && old.querySelector("button");
+    if (ob && ob.dataset.id === id && ob.textContent === text) return;     // already painted: touching the sheet again would re-trigger the observer
+    if (old) old.remove();
     const row = mk("p", "ben-branch-act");
     const btn = mk("button", "ben-branch-btn");
     btn.type = "button";
     btn.dataset.act = "toggle";
     btn.dataset.id = id;
-    btn.textContent = open ? `Collapse  − ${n}` : `Expand  + ${n}`;
+    btn.textContent = text;
     btn.setAttribute("aria-label", (open ? "Collapse " : "Expand ") + labelOf(id) + `, ${n} factions in its branch`);
     row.appendChild(btn);
     const h2 = panel.querySelector("#map-panel-h") || panel.querySelector("h2");
     if (h2) h2.after(row); else panel.insertBefore(row, panel.firstChild.nextSibling);
+    if (panelObs) panelObs.takeRecords();                                   // our own insert is not a reason to paint again (it froze the page on a coalition card)
   };
   if (panel) {
-    new MutationObserver(paintPanel).observe(panel, { childList: true });
+    panelObs = new MutationObserver(paintPanel);
+    panelObs.observe(panel, { childList: true, subtree: true });
     paintPanel();
   }
 
