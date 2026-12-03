@@ -349,7 +349,7 @@ function restructurePage() {
       '<ol class="map-howto-list">' +
       '<li><b>Down is later.</b> A box sits at the year its faction began: decades in the shaded top band (before 1950), single years after that.</li>' +
       '<li><b>Left, Center and Right</b> are separate columns. A big tinted rectangle is a coalition; boxes inside it belong to it, and boxes inside a box are its wings.</li>' +
-      '<li><b>Hover or tap a box</b> and its line of descent lights up while the rest fades. Tap for details; double-tap to open or close its branch (“+ 12” hides 12 more).</li>' +
+      '<li><b>Hover or tap a box</b> and its line of descent lights up while the rest fades. Tap for details. On a phone, use the − N button on an open box, or Collapse / Expand at the top of the details sheet, to close or open its branch (“+ 12” hides 12 more).</li>' +
       '<li><b>Thin vertical lines</b> show how long a faction lasted. A red line marks a data problem.</li>' +
       '</ol>' +
       '<p class="howto-go">Pick a group above to zoom in. <button type="button" class="howto-ok">Got it</button></p>';
@@ -1051,6 +1051,139 @@ function wireStart(api) {
   setTimeout(() => cy.resize(), 50);
 }
 
+
+/* ---- collapse / expand on phones: a − N button on every open box that
+   is large enough on screen, and a Collapse / Expand button at the top
+   of the details sheet. Desktop header-tap and double-tap stay as they are. */
+function wireBranchControls(api) {
+  const cy = api.cy;
+  const stage = cy.container().closest(".map-stage") || cy.container().parentElement;
+  if (!stage) return;
+  const kidsOf = benKids;
+  const treeSize = (id, memo = new Map()) => {
+    if (memo.has(id)) return memo.get(id);
+    let n = 0;
+    for (const k of kidsOf.get(id) || []) n += 1 + treeSize(k, memo);
+    memo.set(id, n);
+    return n;
+  };
+  const labelOf = id => {
+    const d = benNodeById && benNodeById.get(id);
+    return (d && d.label) || id;
+  };
+  const isOpen = id => {
+    const kids = kidsOf.get(id) || [];
+    if (!kids.length) return false;
+    const vis = new Set(api.visible());
+    return kids.some(k => vis.has(k)) || (api.expandedIds() || []).includes(id);
+  };
+
+  // ---- details sheet: a clear button at the top, always on screen ----
+  const panel = document.getElementById("map-panel");
+  const paintPanel = () => {
+    if (!panel || panel.hidden) return;
+    const old = panel.querySelector(".ben-branch-act");
+    if (old) old.remove();
+    const src = panel.querySelector("[data-act=toggle][data-id], [data-act=alldesc][data-id], [data-act=tracefrom][data-id]");
+    if (!src || !src.dataset.id) return;
+    const id = src.dataset.id;
+    const kids = kidsOf.get(id) || [];
+    if (!kids.length) return;
+    const open = isOpen(id);
+    const n = treeSize(id);
+    const row = mk("p", "ben-branch-act");
+    const btn = mk("button", "ben-branch-btn");
+    btn.type = "button";
+    btn.dataset.act = "toggle";
+    btn.dataset.id = id;
+    btn.textContent = open ? `Collapse  − ${n}` : `Expand  + ${n}`;
+    btn.setAttribute("aria-label", (open ? "Collapse " : "Expand ") + labelOf(id) + `, ${n} factions in its branch`);
+    row.appendChild(btn);
+    const h2 = panel.querySelector("#map-panel-h") || panel.querySelector("h2");
+    if (h2) h2.after(row); else panel.insertBefore(row, panel.firstChild.nextSibling);
+  };
+  if (panel) {
+    new MutationObserver(paintPanel).observe(panel, { childList: true });
+    paintPanel();
+  }
+
+  // ---- on-map − N buttons, kept at least 44 px so a finger can hit them ----
+  let layer = stage.querySelector(".ben-collapse-layer");
+  if (!layer) {
+    layer = mk("div", "ben-collapse-layer");
+    layer.setAttribute("aria-hidden", "false");
+    stage.appendChild(layer);
+  }
+  const MIN = 44;
+  let raf = 0;
+  function place() {
+    raf = 0;
+    const z = cy.zoom(), pan = cy.pan();
+    const cw = cy.width(), ch = cy.height();
+    const canvas = cy.container();
+    const cr = canvas.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    const ox = cr.left - sr.left, oy = cr.top - sr.top;
+    const vis = new Set(api.visible());
+    const openIds = [];
+    for (const [id, kids] of kidsOf) {
+      if (!kids.length || !vis.has(id)) continue;
+      if (!(kids.some(k => vis.has(k)) || (api.expandedIds() || []).includes(id))) continue;
+      const el = cy.getElementById(id);
+      if (el.empty() || !el.visible()) continue;
+      const bb = el.boundingBox({ includeLabels: false, includeOverlays: false });
+      const x1 = pan.x + z * bb.x1, y1 = pan.y + z * bb.y1;
+      const x2 = pan.x + z * bb.x2, y2 = pan.y + z * bb.y2;
+      const vx1 = Math.max(0, x1), vy1 = Math.max(0, y1);
+      const vx2 = Math.min(cw, x2), vy2 = Math.min(ch, y2);
+      const vw = vx2 - vx1, vh = vy2 - vy1;
+      if (vw < MIN - 2 || vh < MIN - 2) continue;
+      const size = Math.max(MIN, Math.min(52, Math.round(22 + 16 * Math.min(z, 1.5))));
+      const pad = 3;
+      let left = vx2 - size - pad;
+      let top = vy1 + pad;
+      left = Math.max(vx1 + pad, Math.min(left, vx2 - size - pad, cw - size - pad));
+      top = Math.max(vy1 + pad, Math.min(top, vy2 - size - pad, ch - size - pad));
+      // stay clear of the +/− zoom cluster at the top-left of the canvas
+      if (left < 56 && top < 130) left = Math.min(vx2 - size - pad, Math.max(58, left));
+      openIds.push({ id, n: treeSize(id), left: ox + left, top: oy + top, size });
+    }
+    const used = new Set();
+    for (const item of openIds) {
+      used.add(item.id);
+      let btn = layer.querySelector(`[data-id="${CSS.escape(item.id)}"]`);
+      if (!btn) {
+        btn = mk("button", "ben-collapse-btn");
+        btn.type = "button";
+        btn.dataset.act = "toggle";
+        btn.dataset.id = item.id;
+        layer.appendChild(btn);
+      }
+      btn.textContent = "− " + item.n;
+      btn.setAttribute("aria-label", "Collapse " + labelOf(item.id) + `, ${item.n} factions in its branch`);
+      btn.style.left = Math.round(item.left) + "px";
+      btn.style.top = Math.round(item.top) + "px";
+      btn.style.width = item.size + "px";
+      btn.style.height = item.size + "px";
+      btn.hidden = false;
+    }
+    layer.querySelectorAll(".ben-collapse-btn").forEach(b => { if (!used.has(b.dataset.id)) b.remove(); });
+  }
+  layer.addEventListener("click", ev => {
+    const b = ev.target.closest(".ben-collapse-btn");
+    if (!b || !b.dataset.id) return;
+    // Mac's toggle already ran (the click bubbles to #atlas-map). Open the details sheet so Expand / Collapse is on screen.
+    setTimeout(() => { try { api.selectNode(b.dataset.id, { center: false, focusPanel: false }); } catch (e) {} place(); }, 80);
+  });
+  const soon = () => { if (!raf) raf = requestAnimationFrame(place); };
+  cy.on("zoom pan", soon);
+  // not on "render": place() writes DOM, and a render hook would run every frame of a layout and can freeze the page
+  const root = document.getElementById("atlas-map");
+  if (root) root.addEventListener("click", ev => { if (ev.target.closest("[data-act]")) setTimeout(soon, 50); }, true);
+  window.addEventListener("resize", soon);
+  setTimeout(place, 0);
+  setInterval(place, 800);
+}
+
 let benDone = false;
 function enhance(api) {
   if (benDone || !api || !api.cy || !api.graph) return;
@@ -1064,6 +1197,7 @@ function enhance(api) {
     try { tagLeaves(api.cy); } catch (e) { console.warn("map leaf layer failed", e); }
   try { wireRuntime(api); } catch (e) { console.warn("map runtime layer failed", e); }
   try { wireCollapse(api); } catch (e) { console.warn("map collapse layer failed", e); }
+  try { wireBranchControls(api); } catch (e) { console.warn("map branch controls failed", e); }
   try { wireHover(api); } catch (e) { console.warn("map hover failed", e); }
   try { wireStart(api); } catch (e) { console.warn("map start failed", e); }
 }

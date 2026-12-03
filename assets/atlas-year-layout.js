@@ -309,10 +309,13 @@ export function yearLayout(G, V, expanded, kidsT) {
       const r = { x: lf.x - SH, y: lf.y0 - 1, w: 2 * SH, h: y1 - lf.y0 + 1 + (y1 === lf.y1 ? 2 : 0), kind: "lifeline", member: id }; strips.push(r); (memberRects.get(id) || (memberRects.set(id, []), memberRects.get(id))).push(r);
       spans.push({ faction: id, region: g.id, via: via || "self", y0: BOX.get(id).yt, y1 }); };
     strip(g.id);
-    for (const [m, via] of (g.members || [])) {
+    const tgt = new Map();   // a transitive member ([id, "through", parent]) is joined to that parent's pad, not to the core
+    const covered = b => rects.some(r => b.x0 >= r.x - 0.5 && b.yt >= r.y - 0.5 && b.x0 + b.w <= r.x + r.w + 0.5 && b.yt + b.h <= r.y + r.h + 0.5);
+    for (const [m, via, thru] of (g.members || [])) {
       const b = BOX.get(m); if (!b) continue;
-      if (m !== g.id) strip(m, via);
+      if (m !== g.id) strip(m, via === "through" ? "parent" : via);
       if (inCore(b)) continue;
+      if (via === "through") { if (covered(b)) continue; if (thru && thru !== g.id && BOX.get(thru)) tgt.set(m, thru); }
       mem.push(m);
       const pad = { x: b.x0 - RP, y: b.yt - RP, w: b.w + 2 * RP, h: b.h + 2 * RP, kind: "member", member: m, via };
       rects.push(pad); (memberRects.get(m) || (memberRects.set(m, []), memberRects.get(m))).push(pad);
@@ -323,25 +326,26 @@ export function yearLayout(G, V, expanded, kidsT) {
       const all = () => rects.concat(strips), comp = new Set([rects[0]]); let grew = true;
       while (grew) { grew = false; for (const r of all()) if (!comp.has(r) && [...comp].some(c => touch(r, c))) { comp.add(r); grew = true; } }
       for (const m of mem) {
-        const b = BOX.get(m), pads = memberRects.get(m) || [];
+        const b = BOX.get(m), pads = memberRects.get(m) || [], tid = tgt.get(m) || g.id, tb = tgt.has(m) ? BOX.get(tid) : core;
         if (pads.some(r => comp.has(r))) continue;
         let added = null, pts = null, how = "band";
-        if (!(b.x0 <= core.x0 + core.w && b.x0 + b.w >= core.x0)) {
-          const right = b.x0 > core.x0 + core.w;
-          const bx1 = right ? core.x0 + core.w + RP : b.x0 + b.w + RP, bx2 = right ? b.x0 - RP : core.x0 - RP;
-          const ca = chain(m), cb = chain(g.id);
+        if (!(b.x0 <= tb.x0 + tb.w && b.x0 + b.w >= tb.x0)) {
+          const right = b.x0 > tb.x0 + tb.w;
+          const bx1 = right ? tb.x0 + tb.w + RP : b.x0 + b.w + RP, bx2 = right ? b.x0 - RP : tb.x0 - RP;
+          const ca = chain(m), cb = chain(tid);
           const clear = y => { for (const [j, q] of BOXES) { if (ca.has(j) || cb.has(j)) continue;
-            if (q.x0 < bx2 && q.x0 + q.w > bx1 && q.yt < y + BAND && q.yt + q.h > y) { const cj = chain(j); if (cj.has(m) || cj.has(g.id)) continue; return false; } } return true; };
+            if (q.x0 < bx2 && q.x0 + q.w > bx1 && q.yt < y + BAND && q.yt + q.h > y) { const cj = chain(j); if (cj.has(m) || cj.has(tid)) continue; return false; } } return true; };
           const mid = b.yt + Math.min(b.h, YL.BOX_H) / 2 - BAND / 2; let yy = null;
-          for (let k = 0; k < 40 && yy == null; k++) for (const c of [mid + k * 6, mid - k * 6]) { if (c >= b.yt - 2 && c + BAND <= b.yt + b.h + 2 && clear(c)) { yy = c; break; } }
-          if (yy != null && bx2 > bx1) { pts = right ? [{ x: bx2, y: yy + BAND / 2 }, { x: bx1, y: yy + BAND / 2 }] : [{ x: bx1, y: yy + BAND / 2 }, { x: bx2, y: yy + BAND / 2 }]; added = [{ x: bx1, y: yy, w: bx2 - bx1, h: BAND, kind: "connector", member: m }]; }
+          for (let k = 0; k < 40 && yy == null; k++) for (const c of [mid + k * 6, mid - k * 6]) { if (c >= b.yt - 2 && c + BAND <= b.yt + b.h + 2 && c >= tb.yt - RP + 1 && c + BAND <= tb.yt + tb.h + RP - 1 && clear(c))   // and inside the target pad's height, or the band would not touch it
+             { yy = c; break; } }
+          if (yy != null && bx2 > bx1) { pts = right ? [{ x: bx2, y: yy + BAND / 2 }, { x: bx1, y: yy + BAND / 2 }] : [{ x: bx1, y: yy + BAND / 2 }, { x: bx2, y: yy + BAND / 2 }]; added = [{ x: bx1 - 2, y: yy, w: bx2 - bx1 + 4, h: BAND, kind: "connector", member: m }]; }   // 2 px into each pad so the union merges them
         }
         if (!added) {
           how = "routed"; blocked.push(m);
-          const ck = m + "|" + g.id, sg = id => { const q = BOX.get(id); return q.x0 + "," + q.yt + "," + q.w + "," + q.h; }, hit = ROUTE_MEMO.get(ck);
+          const ck = m + "|" + tid, sg = id => { const q = BOX.get(id); return q.x0 + "," + q.yt + "," + q.w + "," + q.h; }, hit = ROUTE_MEMO.get(ck);
           // a route found for an earlier layout is reused while both boxes are where they were and it still crosses no unrelated box
-          if (hit && hit.a === sg(m) && hit.b === sg(g.id) && routeClear(hit.pts, m, g.id)) pts = hit.pts;
-          else { pts = null; for (const mg of [RM, 4, 1.5]) { pts = routeOrth(m, g.id, mg); if (pts) break; } if (pts) ROUTE_MEMO.set(ck, { a: sg(m), b: sg(g.id), pts }); }
+          if (hit && hit.a === sg(m) && hit.b === sg(tid) && routeClear(hit.pts, m, tid)) pts = hit.pts;
+          else { pts = null; for (const mg of [RM, 4, 1.5]) { pts = routeOrth(m, tid, mg); if (pts) break; } if (pts) ROUTE_MEMO.set(ck, { a: sg(m), b: sg(tid), pts }); }
           if (pts) added = segRects(pts, m); else unrouted.push(m);
         }
         if (added) { for (const r of added) { rects.push(r); } for (const r of added) comp.add(r);

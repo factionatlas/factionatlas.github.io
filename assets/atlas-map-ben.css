@@ -563,3 +563,73 @@
 }
 .ben-fullbar[hidden] { display: none; }
 .ben-fullbar button { font: 650 0.82rem/1.2 var(--f-ui); padding: 0.3rem 0.6rem; border: 1.5px solid var(--text); background: var(--surface2); color: var(--text); cursor: pointer; }
+
+
+/* collapse / expand: on-map − N buttons and a top-of-sheet action */
+.atlas-map .ben-collapse-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 7;
+}
+.atlas-map .ben-collapse-btn {
+  position: absolute;
+  pointer-events: auto;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  margin: 0;
+  border: 1.5px solid var(--text);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: 700 13px/1 var(--f-ui, system-ui, sans-serif);
+  box-shadow: 2px 2px 0 var(--surface2);
+  cursor: pointer;
+  touch-action: manipulation;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.atlas-map .ben-collapse-btn:hover,
+.atlas-map .ben-collapse-btn:focus-visible {
+  background: var(--text);
+  color: var(--surface);
+  outline: none;
+}
+.atlas-map .map-panel .ben-branch-act {
+  margin: 0.35rem 2.4rem 0.65rem 0;
+}
+.atlas-map .map-panel .ben-branch-btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  font: 700 1rem/1.2 var(--f-ui, system-ui, sans-serif);
+  border: 1.5px solid var(--text);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+}
+.atlas-map .map-panel .ben-branch-btn:hover,
+.atlas-map .map-panel .ben-branch-btn:focus-visible {
+  background: var(--text);
+  color: var(--surface);
+  outline: none;
+}
+@media (max-width: 760px) {
+  .atlas-map .map-panel .ben-branch-act {
+    margin-right: 0.2rem;
+  }
+}
