@@ -83,7 +83,7 @@ export function outlineFields(polys) {
   return { outline: outlines.length === 1 ? outlines[0] : outlines, outlines, outline_holes: polys.flatMap(p => p.holes), polygons: polys };
 }
 
-export function yearLayout(G, V, expanded, kidsT) {
+export function yearLayout(G, V, expanded, kidsT, _o = {}) {   // _o.noPref: tree-parent placement only (before/after measurements)
   const T0 = performance.now();
   const by = new Map(G.nodes.map(n => [n.id, n]));
   const now = (G.layout && G.layout.now) || new Date().getFullYear();
@@ -110,16 +110,19 @@ export function yearLayout(G, V, expanded, kidsT) {
 
   // unit(id): size and footprint (box + lifelines, relative to the unit's top-left) of a box with its open wings
   const U = new Map(), LATE = new Set();
-  function unit(id) {
-    if (U.has(id)) return U.get(id);
-    const yr = year(id), top = yr == null ? 0 : Y(yr);
+  // sh: how far below its start year this box's top is drawn (a wing that starts inside its parent's header is pushed under the header), so its own
+  // wings are placed against where the box really is and each one's top is still its start year
+  function unit(id, sh = 0) {
+    const ck = sh ? id + "|" + sh : id;
+    if (U.has(ck)) return U.get(ck);
+    const yr = year(id), top = yr == null ? 0 : Y(yr) + sh;
     const inner = expanded.has(id) ? nestKids(id).filter(k => { const ky = year(k);
       return ky == null || yr == null || ky >= yr; }) : [];          // early-start members stay outside (drawn by the lane)
     let w, h, kids = [], rects = [];
     if (isCard(id)) { w = YL.CARD_W; h = YL.CARD_H; }
     else if (!inner.length) { w = YL.BOX_W; h = YL.BOX_H; }
     else {
-      const items = inner.map(k => ({ id: k, u: unit(k), ky: year(k) }))
+      const items = inner.map(k => { const ky = year(k), ksh = ky == null ? 0 : Math.max(0, YL.HEAD - (Y(ky) - top)); return { id: k, u: unit(k, ksh), ky, ksh }; })
         .sort((a, b) => (a.ky ?? 1e9) - (b.ky ?? 1e9) || (by.get(a.id).ox || 0) - (by.get(b.id).ox || 0));
       const placed = []; let dy = YL.HEAD;
       // width cap (compact grid of about 1.8:1, as the Nov 25 map): a wing that does not fit beside its siblings at its
@@ -148,7 +151,7 @@ export function yearLayout(G, V, expanded, kidsT) {
           if (!lineFree(x, dl)) { dl = 0; x = firstFit(it.u.rects, YL.PAD, yy, placed, YL.GAP_X, true); }   // no free slot: move the box
         }
         for (const r of it.u.rects) placed.push({ x1: r.x1 + x + (r.own ? dl : 0), y1: r.y1 + yy, x2: r.x2 + x + (r.own ? dl : 0), y2: r.y2 + yy, box: !!r.box });
-        kids.push({ id: it.id, x, y: yy, dl });
+        kids.push({ id: it.id, x, y: yy, dl, sh: it.ksh });
         dy = Math.max(dy, yy + it.u.h + YL.GAP_Y);
       }
       w = Math.max(YL.BOX_W, ...placed.filter(r => r.box).map(r => r.x2 + YL.PAD), ...placed.map(r => r.x2 + 4));
@@ -166,7 +169,7 @@ export function yearLayout(G, V, expanded, kidsT) {
       rects.push({ x1: lx - YL.LINE_W / 2, y1: h, x2: lx + YL.LINE_W / 2, y2: ey - top, own: true });
     }
     const u = { id, w, h, rects, kids, line, top };
-    U.set(id, u); return u;
+    U.set(ck, u); return u;
   }
   // family = true: only box/box and line/line pairs collide (inside one family a line may cross a sibling box)
   function firstFit(rects, x0, yy, placed, gap, family = false) {
@@ -176,6 +179,29 @@ export function yearLayout(G, V, expanded, kidsT) {
       if (!rects.some(r => placed.some(p => hit({ x1: r.x1 + x, y1: r.y1 + yy, x2: r.x2 + x, y2: r.y2 + yy, box: r.box }, p)))) return x;
     }
     return Math.max(x0, ...placed.map(p => p.x2 + gap));
+  }
+
+  // wanted box-centre interval of a member: the x-range shared by the boxes of its groupings (same band); when they share none, the
+  // point nearest to all of them (smallest summed distance). `via === "through"` entries count too: the outer grouping is one of its groupings.
+  const gmem = new Map();
+  for (const g of (G.groupings || [])) for (const [m, via] of (g.members || [])) { if (m === g.id) continue; if (!gmem.has(m)) gmem.set(m, []); gmem.get(m).push(g.id); }
+  function wantedFor(m) {
+    const bm = by.get(m), iv = (gmem.get(m) || []).filter(g => by.get(g) && by.get(g).band === bm.band && BOX.has(g)).map(g => { const b = BOX.get(g); return [b.x0, b.x0 + b.w]; });
+    if (!iv.length) return null;
+    const lo = Math.max(...iv.map(q => q[0])), hi = Math.min(...iv.map(q => q[1]));
+    if (lo <= hi) return [lo, hi];
+    const cost = x => iv.reduce((s, q) => s + (x < q[0] ? q[0] - x : x > q[1] ? x - q[1] : 0), 0);
+    let best = null; for (const x of iv.flat()) if (best == null || cost(x) < cost(best)) best = x;
+    return [best, best];
+  }
+  // like firstFit, but the free column whose box centre is nearest the wanted interval (member of several groupings: where they overlap)
+  function fitNear(rects, x0, yy, placed, gap, want) {
+    const w = rects[0].x2 - rects[0].x1, cs = new Set([x0, Math.max(x0, want[0] - w / 2), Math.max(x0, want[1] - w / 2)]);
+    for (const p of placed) { cs.add(p.x2 + gap); cs.add(Math.max(x0, p.x1 - gap - w)); }
+    const dist = x => { const c = x + w / 2; return c < want[0] ? want[0] - c : c > want[1] ? c - want[1] : 0; };
+    const free = x => !rects.some(r => placed.some(p => ov({ x1: r.x1 + x, y1: r.y1 + yy, x2: r.x2 + x, y2: r.y2 + yy }, p, gap - 0.01)));
+    for (const x of [...cs].sort((a, b) => dist(a) - dist(b) || a - b)) if (free(x)) return x;
+    return firstFit(rects, x0, yy, placed, gap);
   }
 
   // lanes: every visible box not drawn inside a parent is a lane unit
@@ -188,12 +214,12 @@ export function yearLayout(G, V, expanded, kidsT) {
   }
   const P = new Map(), BOX = new Map(), lifelines = [], X0 = {}, caps = {}, bandsUsed = [];
   let x = YL.AXIS, maxY = yNow, undated = [];
-  function put(id, ax, ay, parentBox, dl = 0) {
-    const u = unit(id);
+  function put(id, ax, ay, parentBox, dl = 0, sh = 0) {
+    const u = unit(id, sh);
     BOX.set(id, { x0: ax, yt: ay, w: u.w, h: u.h }); P.set(id, { x: ax + u.w / 2, y: ay + u.h / 2 });
     const ey = year(id) == null ? null : endY(id);   // absolute end: a box drawn late keeps its real end year
     if (u.line && ey != null && ey > ay + u.h + 4) lifelines.push({ id, x: ax + u.line.x + dl, y0: ay + u.h, y1: ey, guessed: by.get(id).end_year == null && !!(by.get(id).hist || by.get(id).defunct), crossings: [], _p: parentBox });
-    for (const k of u.kids) put(k.id, ax + k.x, ay + k.y, BOX.get(id), k.dl || 0);
+    for (const k of u.kids) put(k.id, ax + k.x, ay + k.y, BOX.get(id), k.dl || 0, k.sh || 0);
   }
   for (const b of LANES) {
     const ids = roots.filter(id => (LANES.includes(by.get(id).band) ? by.get(id).band : "right") === b);
@@ -202,12 +228,25 @@ export function yearLayout(G, V, expanded, kidsT) {
     const dated = ids.filter(id => year(id) != null).sort((p, q) => year(p) - year(q) || (by.get(p).ox || 0) - (by.get(q).ox || 0));
     undated.push(...ids.filter(id => year(id) == null).map(id => [b, id]));
     const placed = []; let right = x + YL.BOX_W;
-    for (const id of dated) {
+    // Zach t1114s5711: a member of several groupings, or one that joins through a sub-group, is placed beside the boxes of its groupings
+    // (where they overlap). So the groupings' boxes go first: members wait until the root holding each of their groupings' boxes is placed.
+    const rootOf = g => { let q = g; for (let k = 0; k < 60 && q; k++) { if (roots.includes(q) || !by.get(q).nest) return q; q = by.get(q).nest; } return q; };
+    const wantG = id => _o.noPref ? [] : (gmem.get(id) || []).filter(g => by.get(g) && by.get(g).band === by.get(id).band && V.has(g));
+    const later = dated.filter(id => wantG(id).length), pending = new Set(later);
+    const order = dated.filter(id => !pending.has(id));
+    const placeRoot = id => {
       const u = unit(id), yy = Y(year(id));
-      const ax = firstFit(u.rects, x + YL.PAD, yy, placed, YL.ROOT_GAP);
+      const w = wantG(id).length ? wantedFor(id) : null;
+      const ax = w ? fitNear(u.rects, x + YL.PAD, yy, placed, YL.ROOT_GAP, w) : firstFit(u.rects, x + YL.PAD, yy, placed, YL.ROOT_GAP);
       for (const r of u.rects) placed.push({ x1: r.x1 + ax, y1: r.y1 + yy, x2: r.x2 + ax, y2: r.y2 + yy });
       put(id, ax, yy, null);
       right = Math.max(right, ax + u.w); maxY = Math.max(maxY, yy + u.h);
+    };
+    for (const id of order) placeRoot(id);
+    while (pending.size) {
+      let ready = later.filter(id => pending.has(id) && wantG(id).every(g => { const r = rootOf(g); return r === id || !pending.has(r); }));
+      if (!ready.length) ready = [later.find(id => pending.has(id))];   // a cycle: place the oldest
+      for (const id of ready) { placeRoot(id); pending.delete(id); }
     }
     caps[b] = right - x; x = right + YL.PAD + YL.BAND_GAP;
   }
@@ -236,10 +275,11 @@ export function yearLayout(G, V, expanded, kidsT) {
   const chain = id => { if (chainC.has(id)) return chainC.get(id); const o = new Set([id]);
     for (let q = by.get(id) && by.get(id).nest; q && !o.has(q); q = by.get(q) && by.get(q).nest) o.add(q); chainC.set(id, o); return o; };
   const BOXES = [...BOX.entries()];
+  const OVR = new Map();   // the stub that stands for a member's box inside a grouping it joined late (see the early-start rule below)
   // an orthogonal route (horizontal and vertical segments only) from the member's pad to the core's pad that stays clear of every
   // box that is not the member, the core or one of their containers; found on the grid of box edges (+ RM) near the two pads
   function routeOrth(m, gid, RM) {
-    const bm = BOX.get(m), bg = BOX.get(gid), ca = chain(m), cb = chain(gid);
+    const bm = OVR.get(m) || BOX.get(m), bg = BOX.get(gid), ca = chain(m), cb = chain(gid);
     const padOf = b => ({ x1: b.x0 - RP, y1: b.yt - RP, x2: b.x0 + b.w + RP, y2: b.yt + b.h + RP });
     const pm = padOf(bm), pg = padOf(bg);
     const ports = (p, b) => { const my = b.yt + Math.min(b.h, YL.BOX_H) / 2, mx = (p.x1 + p.x2) / 2;
@@ -298,26 +338,35 @@ export function yearLayout(G, V, expanded, kidsT) {
     out.push({ x: Math.min(a.x, b.x) - BAND / 2, y: Math.min(a.y, b.y) - BAND / 2, w: Math.abs(a.x - b.x) + BAND, h: Math.abs(a.y - b.y) + BAND, kind: "connector", member }); } return out; };
   const touch = (a, b) => a.x <= b.x + b.w && b.x <= a.x + a.w && a.y <= b.y + b.h && b.y <= a.y + a.h;
   for (const g of (G.groupings || [])) {
+    OVR.clear();
     const core = BOX.get(g.id), rects = [];
     const gn = by.get(g.id) || {}, gEnd = gn.end_year != null ? Y(Math.min(gn.end_year, now)) : null;   // a real end date closes the membership span
     if (core) rects.push({ x: core.x0 - RP, y: core.yt - RP, w: core.w + 2 * RP, h: core.h + 2 * RP, kind: "core" });
     const inCore = b => core && b.x0 >= core.x0 - 0.5 && b.yt >= core.yt - 0.5 && b.x0 + b.w <= core.x0 + core.w + 0.5 && b.yt + b.h <= core.yt + core.h + 0.5;
     const mem = [], blocked = [], unrouted = [], routes = [], memberRects = new Map(), spans = [], strips = [];
     // the grouping's own lifeline stays inside its region, and so does every member's for the whole membership span
-    const strip = (id, via) => { const lf = lifeOf.get(id); if (!lf) return; const y1 = id === g.id || gEnd == null ? lf.y1 : Math.min(lf.y1, gEnd);
-      if (y1 <= lf.y0) return;
-      const r = { x: lf.x - SH, y: lf.y0 - 1, w: 2 * SH, h: y1 - lf.y0 + 1 + (y1 === lf.y1 ? 2 : 0), kind: "lifeline", member: id }; strips.push(r); (memberRects.get(id) || (memberRects.set(id, []), memberRects.get(id))).push(r);
-      spans.push({ faction: id, region: g.id, via: via || "self", y0: BOX.get(id).yt, y1 }); };
+    // Zach t1114s5711: a member that began before its grouping counts as inside only from the grouping's start (its strip, tick and span begin at the core's top)
+    const strip = (id, via) => { const lf = lifeOf.get(id); if (!lf) return false; const y1 = id === g.id || gEnd == null ? lf.y1 : Math.min(lf.y1, gEnd);
+      const top = id !== g.id && core ? Math.max(lf.y0, core.yt) : lf.y0;
+      if (y1 <= top) return false;
+      const r = { x: lf.x - SH, y: top - 1, w: 2 * SH, h: y1 - top + 1 + (y1 === lf.y1 ? 2 : 0), kind: "lifeline", member: id }; strips.push(r); (memberRects.get(id) || (memberRects.set(id, []), memberRects.get(id))).push(r);
+      spans.push({ faction: id, region: g.id, via: via || "self", y0: Math.max(BOX.get(id).yt, top), y1 }); return true; };
     strip(g.id);
     const tgt = new Map();   // a transitive member ([id, "through", parent]) is joined to that parent's pad, not to the core
     const covered = b => rects.some(r => b.x0 >= r.x - 0.5 && b.yt >= r.y - 0.5 && b.x0 + b.w <= r.x + r.w + 0.5 && b.yt + b.h <= r.y + r.h + 0.5);
     for (const [m, via, thru] of (g.members || [])) {
       const b = BOX.get(m); if (!b) continue;
-      if (m !== g.id) strip(m, via === "through" ? "parent" : via);
+      let early = false;
+      if (m !== g.id && gEnd != null && b.yt >= gEnd) continue;   // began after the grouping ended (a late wing of a member, e.g. Heritage Action in the New Right): never inside it
+      if (m !== g.id) { early = !!core && b.yt < core.yt - 0.5; const lm = lifeOf.get(m); if (early && lm && lm.y1 <= core.yt) continue;   // ended before the grouping began: never inside
+        strip(m, via === "through" ? "parent" : via); }
       if (inCore(b)) continue;
       if (via === "through") { if (covered(b)) continue; if (thru && thru !== g.id && BOX.get(thru)) tgt.set(m, thru); }
       mem.push(m);
-      const pad = { x: b.x0 - RP, y: b.yt - RP, w: b.w + 2 * RP, h: b.h + 2 * RP, kind: "member", member: m, via };
+      // an early member's box stays outside (above); a stub at the core's top, on its line, stands in for it so the line is joined to the grouping
+      if (early) { const lf = lifeOf.get(m); OVR.set(m, { x0: lf.x - 4, w: 8, yt: core.yt, h: Math.max(8, Math.min(YL.BOX_H, lf.y1 - core.yt)) }); }
+      const sb = OVR.get(m) || b;
+      const pad = { x: sb.x0 - RP, y: sb.yt - RP, w: sb.w + 2 * RP, h: sb.h + 2 * RP, kind: "member", member: m, via };
       rects.push(pad); (memberRects.get(m) || (memberRects.set(m, []), memberRects.get(m))).push(pad);
     }
     // connect every member pad that is not already touching the core's piece: a straight band at a free height (side by side),
@@ -326,7 +375,7 @@ export function yearLayout(G, V, expanded, kidsT) {
       const all = () => rects.concat(strips), comp = new Set([rects[0]]); let grew = true;
       while (grew) { grew = false; for (const r of all()) if (!comp.has(r) && [...comp].some(c => touch(r, c))) { comp.add(r); grew = true; } }
       for (const m of mem) {
-        const b = BOX.get(m), pads = memberRects.get(m) || [], tid = tgt.get(m) || g.id, tb = tgt.has(m) ? BOX.get(tid) : core;
+        const b = OVR.get(m) || BOX.get(m), pads = memberRects.get(m) || [], tid = tgt.get(m) || g.id, tb = tgt.has(m) ? BOX.get(tid) : core;
         if (pads.some(r => comp.has(r))) continue;
         let added = null, pts = null, how = "band";
         if (!(b.x0 <= tb.x0 + tb.w && b.x0 + b.w >= tb.x0)) {
@@ -342,7 +391,7 @@ export function yearLayout(G, V, expanded, kidsT) {
         }
         if (!added) {
           how = "routed"; blocked.push(m);
-          const ck = m + "|" + tid, sg = id => { const q = BOX.get(id); return q.x0 + "," + q.yt + "," + q.w + "," + q.h; }, hit = ROUTE_MEMO.get(ck);
+          const ck = m + "|" + tid, sg = id => { const q = OVR.get(id) || BOX.get(id); return q.x0 + "," + q.yt + "," + q.w + "," + q.h; }, hit = ROUTE_MEMO.get(ck);
           // a route found for an earlier layout is reused while both boxes are where they were and it still crosses no unrelated box
           if (hit && hit.a === sg(m) && hit.b === sg(tid) && routeClear(hit.pts, m, tid)) pts = hit.pts;
           else { pts = null; for (const mg of [RM, 4, 1.5]) { pts = routeOrth(m, tid, mg); if (pts) break; } if (pts) ROUTE_MEMO.set(ck, { a: sg(m), b: sg(tid), pts }); }
@@ -357,8 +406,9 @@ export function yearLayout(G, V, expanded, kidsT) {
     const every = rects.concat(strips);
     const xs = every.flatMap(r => [r.x, r.x + r.w]), ys = every.flatMap(r => [r.y, r.y + r.h]);
     const x1 = Math.min(...xs), y1 = Math.min(...ys);
+    // region.rects = the whole shape (core, pads, connectors AND lifeline strips): a renderer that draws rects only still covers every member lifeline
     regions.push({ id: g.id, label: gn.label || g.id, col: g.col, start_year: year(g.id),
-      x: x1, y: y1, w: Math.max(...xs) - x1, h: Math.max(...ys) - y1, rects, lifeline_strips: strips, ...outlineFields(orthUnion(every)), members_drawn: mem,
+      x: x1, y: y1, w: Math.max(...xs) - x1, h: Math.max(...ys) - y1, rects: every, lifeline_strips: strips, ...outlineFields(orthUnion(every)), members_drawn: mem,
       connectors_blocked: blocked.map(m => { const rt = routes.find(q => q.member === m); return { member: m, kind: rt ? "routed" : "unrouted", polyline: rt ? rt.pts.map(q => [q.x, q.y]) : null }; }),
       connectors_blocked_ids: blocked, connectors_unrouted: unrouted, connector_routes: routes, spans });
   }

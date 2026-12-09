@@ -31,7 +31,7 @@ Machine-readable files already published at the site root and in /assets/. These
 - [links.json](https://factionatlas.github.io/links.json): Official and identity links already attached to people and organizations
 - [names.json](https://factionatlas.github.io/assets/names.json): Search index of names, kinds, URLs, and aliases
 
-A compact plain-text index of factions, organizations, people, and issues is at [llms-full.txt](https://factionatlas.github.io/llms-full.txt).
+A compact plain-text index of factions, organizations, people, and issues is at [llms-full.txt](https://factionatlas.github.io/llms-full.txt). It is split into numbered parts (llms-full-1.txt, llms-full-2.txt, ...), each under 5 MB; llms-full.txt lists them.
 
 ## Corrections
 
