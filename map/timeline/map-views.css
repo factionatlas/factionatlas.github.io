@@ -1,0 +1,88 @@
+/* Faction Atlas timeline and coalitions maps: page chrome around the drawing. Light theme only. */
+:root { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#F5F1E8; --surface:#FBF8F2; --surface2:#ECE5D6; --text:#1E2A2F; --muted:#4F5B5F; --link:#7A4510; --accent:#4E7470;
+    --border:#D3C9B5; --strong:#857C6B; --hist-bg:#E1EBE8; --hist-fg:#1E3A37; --bar-bg:#1E2A2F; --bar-fg:#F5F1E8; }
+}
+html, body { height: 100%; }
+body.mv-page > .site-head, body.mv-page > .site-foot { flex: none; }
+body.mv-page > .site-foot { padding: .5rem 0 .7rem; }
+.map-views { display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: center; margin: .45rem 0 0; padding: 0; list-style: none; font: 500 .88rem/1.4 var(--f-ui); }
+.map-views li.label { color: var(--muted); }
+.map-views [aria-current=page] { font-weight: 700; color: var(--text); text-decoration: none; }
+body.mv-page { margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+.mv-main.atlas-map { display: flex; flex-direction: column; align-items: stretch; width: auto; max-width: none; gap: .4rem; margin: 0; padding: .5rem .7rem .7rem; flex: 1; min-height: 0; }
+.mv-bar { display: flex; flex-wrap: wrap; gap: .5rem .9rem; align-items: center; font: 500 .9rem/1.3 var(--f-ui); }
+.mv-bar .seg { display: inline-flex; border: 1.5px solid var(--text); border-radius: 4px; overflow: hidden; }
+.mv-bar .seg button { font: 600 .85rem/1 var(--f-ui); padding: .45rem .7rem; min-height: 2.3rem; border: 0; border-right: 1.5px solid var(--strong); background: var(--surface); color: var(--text); cursor: pointer; }
+.mv-bar .seg button:last-child { border-right: 0; }
+.mv-bar .seg button[aria-pressed=true] { background: var(--text); color: var(--surface); }
+.mv-bar .map-search { position: relative; min-width: 16rem; }
+.mv-bar .map-search input { width: 100%; box-sizing: border-box; padding: .45rem .6rem; border: 1.5px solid var(--text); border-radius: 4px; background: var(--surface); font: inherit; }
+.mv-bar .map-q-results { position: absolute; z-index: 30; left: 0; right: 0; margin: .2rem 0 0; padding: 0; list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; max-height: 20rem; overflow: auto; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+.mv-bar .map-q-results li { padding: .5rem .6rem; cursor: pointer; }
+.mv-bar .map-q-results li[aria-selected=true], .mv-bar .map-q-results li:hover { background: var(--surface2); }
+.mv-bar details { position: relative; }
+.mv-bar details > summary { cursor: pointer; font-weight: 600; min-height: 2.3rem; display: flex; align-items: center; }
+.mv-bar details .drop { position: absolute; z-index: 25; top: 100%; left: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: .5rem .7rem; box-shadow: 0 4px 14px rgba(0,0,0,.15); min-width: 18rem; max-height: 60vh; overflow: auto; }
+.mv-bar details .drop label { display: flex; gap: .45rem; align-items: center; min-height: 1.9rem; cursor: pointer; }
+.mv-bar .sw { display: inline-block; width: 1.4rem; height: .9rem; border-radius: 3px; border: .7px solid #333; }
+.jump { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.jump button { font: 500 .8rem/1.1 var(--f-ui); padding: .3rem .5rem; min-height: 2rem; border: 1px solid var(--strong); border-radius: 4px; background: var(--surface); color: var(--text); cursor: pointer; }
+.jump button:hover { background: var(--surface2); }
+.mv-stage.map-stage { position: relative; flex: 1 1 0; min-height: 240px; width: 100%; }
+.mv-stage .map-canvas { position: absolute; inset: 0; height: auto; min-height: 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); touch-action: none; }
+.mv-status { font: 500 .85rem/1.35 var(--f-ui); color: var(--muted); min-height: 1.2rem; }
+.mv-status.warn { color: var(--link); }
+.map-panel[hidden] { display: none; }
+.map-panel .path { font-family: var(--f-mono); font-size: .85rem; overflow-wrap: anywhere; }
+.legend-mini { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font: 500 .8rem/1.3 var(--f-ui); color: var(--muted); }
+.legend-mini .ln { display: inline-block; width: 1.8rem; vertical-align: middle; border-top: 2px solid #3b3a35; }
+.legend-mini .ln.dash { border-top-style: dashed; }
+.legend-mini .bx { display: inline-block; width: 1.6rem; height: .9rem; vertical-align: middle; border: 1.6px dashed #222; border-radius: 3px; background: #d9d4c7; }
+/* timeline sticky era gutter, shown when the in-canvas gutter is panned off screen */
+.tl-gutter { position: absolute; left: 1px; top: 1px; bottom: 1px; width: 9.5rem; pointer-events: none; overflow: hidden; z-index: 4; border-radius: 8px 0 0 8px; }
+.tl-gutter[hidden] { display: none; }
+.tl-gutter button { position: absolute; left: 0; right: 0; pointer-events: auto; text-align: left; border: 0; border-right: 2px solid var(--strong); background: rgba(251,248,242,.98); color: var(--text); font: 600 .78rem/1.2 var(--f-ui); padding: .3rem .5rem; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
+.tl-gutter button:nth-child(even) { background: rgba(241,235,222,.98); }
+.tl-gutter button span { font-weight: 400; color: var(--muted); }
+.atlas-map .map-zoom { left: auto; right: .7rem; bottom: .7rem; top: auto; }
+.map-panel dl { grid-template-columns: auto minmax(0, 1fr); }
+.map-panel dd { min-width: 0; overflow-wrap: anywhere; }
+.map-panel h2 { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .mv-main.atlas-map { padding: .35rem .4rem .4rem; }
+  .mv-bar { gap: .35rem .5rem; font-size: .82rem; }
+  .mv-bar .seg button { padding: .35rem .5rem; font-size: .78rem; }
+  .mv-bar .map-search { min-width: 0; flex: 1 1 10rem; }
+  .legend-mini { display: none; }
+  .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .jump button { white-space: nowrap; }
+  .mv-stage.map-stage { min-height: 60vh; flex: 1 1 auto; }
+  .mv-status { font-size: .78rem; }
+  .tl-gutter { width: 6.5rem; }
+  .tl-gutter button { font-size: .66rem !important; padding: .2rem .3rem; }
+}
+@media (max-width: 760px) { .jump > .b-none { white-space: nowrap; } }
+/* site shell additions on these two pages */
+.mv-main > nav[aria-label="Breadcrumb"] .crumbs { margin: 0; font-size: .8rem; }
+.mv-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem .9rem; }
+.mv-title h1 { font-size: 1.25rem; line-height: 1.25; margin: 0; }
+.mv-title .map-views { margin: 0; }
+.mv-about { font: 400 .88rem/1.5 var(--f-ui); color: var(--muted); }
+.mv-about > summary { cursor: pointer; font-weight: 600; color: var(--text); }
+.mv-about p { margin: .3rem 0 0; max-width: 70rem; }
+@media (max-width: 760px) {
+  .mv-title h1 { font-size: 1.05rem; }
+  .mv-title .map-views { font-size: .8rem; }
+  .mv-about { font-size: .8rem; }
+  body.mv-page > .site-foot { display: none; }
+}
+
+/* the live map stylesheet gives .map-stage order:4 in its mobile grid; keep document order here */
+.mv-main > .mv-stage.map-stage { order: 0; }
+/* keep the controls from being squeezed to nothing on phones */
+.mv-main > nav, .mv-main > .mv-title, .mv-main > .mv-about, .mv-main > .mv-bar, .mv-main > .jump, .mv-main > .mv-status { flex-shrink: 0; }
+.map-views { flex-wrap: nowrap; }
+.map-views li { white-space: nowrap; }
+@media (max-width: 760px) { .map-views { overflow-x: auto; scrollbar-width: thin; padding-bottom: .15rem; } }
