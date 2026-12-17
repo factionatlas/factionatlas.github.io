@@ -85,4 +85,7 @@ body.mv-page { margin: 0; display: flex; flex-direction: column; min-height: 100
 .mv-main > nav, .mv-main > .mv-title, .mv-main > .mv-about, .mv-main > .mv-bar, .mv-main > .jump, .mv-main > .mv-status { flex-shrink: 0; }
 .map-views { flex-wrap: nowrap; }
 .map-views li { white-space: nowrap; }
-@media (max-width: 760px) { .map-views { overflow-x: auto; scrollbar-width: thin; padding-bottom: .15rem; } }
+/* BP-106: on phones the views row wraps instead of scrolling sideways or clipping */
+@media (max-width: 760px) { .map-views { flex-wrap: wrap; overflow: visible; gap: .15rem .7rem; padding-bottom: 0; }
+  .map-views li { white-space: normal; min-width: 0; } .map-views li.label { flex-basis: 100%; }
+  .mv-title > * { min-width: 0; max-width: 100%; } }

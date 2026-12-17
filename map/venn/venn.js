@@ -168,7 +168,7 @@
   function showBox(id) {
     const b = boxById[id];
     cy.$(".pick").removeClass("pick"); cy.getElementById(id).addClass("pick");
-    const kind = { wing: "wing of", membership: "member of (sourced)", through: "through" };
+    const kind = { wing: "member of", membership: "member of (sourced)", through: "through" };
     const basis = (b.basis || []).map(x => `<li><button type="button" class="map-link" data-set-go="${P.esc(x.set)}">${P.esc(setName(x.set))}</button> <span class="b-none">${P.esc(kind[x.kind] || x.kind)}</span>` +
       (x.sources && x.sources.length ? `<br><span class="b-none">${x.sources.map(s => typeof s === "string" ? P.esc(s) : P.esc(s.title || s.url || "")).join("; ")}</span>` : "") + `</li>`).join("");
     const rows = [["Layer", P.esc(b.layer)], ["Side", P.esc(b.band || "")]];
