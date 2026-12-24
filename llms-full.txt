@@ -8,6 +8,7 @@ The full index is split into numbered parts so that each file stays under 5 MB. 
 
 ## Parts
 
-- [llms-full-1.txt](https://factionatlas.github.io/llms-full-1.txt): 3,857,835 bytes
-- [llms-full-2.txt](https://factionatlas.github.io/llms-full-2.txt): 3,872,731 bytes
-- [llms-full-3.txt](https://factionatlas.github.io/llms-full-3.txt): 3,630,770 bytes
+- [llms-full-1.txt](https://factionatlas.github.io/llms-full-1.txt): 3,858,462 bytes
+- [llms-full-2.txt](https://factionatlas.github.io/llms-full-2.txt): 3,871,835 bytes
+- [llms-full-3.txt](https://factionatlas.github.io/llms-full-3.txt): 3,872,280 bytes
+- [llms-full-4.txt](https://factionatlas.github.io/llms-full-4.txt): 310,502 bytes

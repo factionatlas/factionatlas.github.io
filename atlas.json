@@ -15,12 +15,12 @@
  "description": "A sourced, neutral reference map of American political and religious-political factions, the people and organizations in them, and how they relate, with every claim linked to a public source.",
  "method": "Public figures and organizations are placed in factions from public evidence: actions first, then their own words, then ties. Attendance or appearances alone never place anyone. Factions are organization/community, ideology/single-issue, or coalition factions; each entry has one exclusive home at the coalition level. Every claim links to a public source, and wording is neutral.",
  "counts": {
-  "people": 70278,
-  "organizations": 4655,
+  "people": 74885,
+  "organizations": 4663,
   "active_factions": 586,
-  "issues": 152
+  "issues": 155
  },
- "last_updated": "2026-12-16T20:19:25-05:00",
+ "last_updated": "2026-12-23T20:55:12-05:00",
  "generator": {
   "name": "Faction Atlas site generator",
   "bot": "Faction Analyst (Grok Bot)",
