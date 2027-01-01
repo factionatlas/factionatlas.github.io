@@ -1,0 +1,447 @@
+/* Faction Atlas map chrome — Ben overlay (2026-11-25, pinch zoom and
+   defunct-faction styling). Toolbar, search, buttons, panel, legend and
+   table use the site theme tokens (light and dark via prefers-color-scheme).
+   Cytoscape zone fills and the band title are still hard-coded in
+   atlas-map.js; see the map style guide
+   §11 for the dark palette and the snippet Mac can apply. Defunct node
+   colours on the canvas are applied by atlas-map-ben.js from these tokens.
+*/
+
+/* ---- map tokens (for chrome now; for Mac's JS once it reads them) ----- */
+:root,
+.atlas-map {
+  --map-canvas: var(--surface);
+  --map-zone-left: #D0D6DC;
+  --map-zone-center: #D9E0D0;
+  --map-zone-out: #DDD8CE;
+  --map-zone-right: #FBF8F2;
+  --map-zone-hist: #D0C4AE;
+  --map-hist-rule: #857C6B;
+  --map-hist-box: #E6DFD2;
+  --map-hist-ink: #1E2A2F;
+  --map-edge-coequal: #1E2A2F;
+  --map-edge-ancestor: #3B3A35;
+  --map-hist-border: #333333;
+  --map-out-box: #E8E4DC;
+  --map-out-ink: #1E2A2F;
+  --map-defunct-fill: #B9B3A8;
+  --map-defunct-border: #3B3A35;
+  --hist-bg: #E6DDD0; /* warm stand-in for theme --hist-bg #E1EBE8 */
+  --hist-fg: #3B3226;
+}
+@media (prefers-color-scheme: dark) {
+  :root,
+  .atlas-map {
+    --map-canvas: var(--surface);
+    --map-zone-left: #2A3542;
+    --map-zone-center: #2A3A30;
+    --map-zone-out: #33342F;
+    --map-zone-right: #1A2226;
+    --map-zone-hist: #4A3F32;
+    --map-hist-rule: #6F7D81;
+    --map-hist-box: #564E42;
+    --map-hist-ink: #E9E4D8;
+    --map-edge-coequal: #D8D2C6;
+    --map-edge-ancestor: #A8A294;
+    --map-hist-border: #B3A790;
+    --map-out-box: #454B4E;
+    --map-out-ink: #E9E4D8;
+    --map-defunct-fill: #5A5852;
+    --map-defunct-border: #D4D0C6;
+    --hist-bg: #1F3331;
+    --hist-fg: #CFE3DF;
+  }
+}
+
+.atlas-map,
+.page-map .map-legend,
+.page-map .map-table-wrap {
+  color: var(--text);
+  font-family: var(--f-ui);
+  color-scheme: light dark;
+}
+
+/* ---- controls / toolbar ---------------------------------------------- */
+.atlas-map .map-controls {
+  font-size: 0.93rem; /* roster size */
+}
+.atlas-map .map-controls fieldset,
+.atlas-map .map-rels {
+  border: 1.5px solid var(--border);
+  border-radius: 0;
+  background: var(--surface);
+  padding: 0.7rem 0.75rem 0.7rem;
+  overflow: visible;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+/* Sit the heading inside the box (not on the border). display:grid on
+   .map-trace otherwise clips the legend across the top edge. */
+.atlas-map .map-controls legend,
+.atlas-map .map-trace legend,
+.atlas-map .map-rels legend {
+  float: left;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  position: static;
+  font: 650 0.78rem/1.35 var(--f-head);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+  padding: 0 0 0.35rem;
+  border-bottom: 1px solid var(--strong);
+  background: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.atlas-map .map-controls fieldset::after,
+.atlas-map .map-rels::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.atlas-map .map-controls label,
+.atlas-map .map-search label {
+  font-weight: 500;
+  color: var(--text);
+}
+.atlas-map .map-search label {
+  font: 650 0.78rem/1.2 var(--f-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.atlas-map .map-controls input[type="checkbox"] {
+  accent-color: var(--accent);
+  color-scheme: inherit;
+}
+
+/* inputs: same language as site search / roster */
+.atlas-map .map-search input,
+.atlas-map .map-trace input {
+  font: 400 0.95rem/1.4 var(--f-ui);
+  padding: 0.42rem 0.6rem;
+  border: 1px solid var(--strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  color-scheme: inherit;
+}
+.atlas-map .map-search input:hover,
+.atlas-map .map-trace input:hover {
+  border-color: var(--text);
+}
+.atlas-map .map-q-results {
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--surface2);
+  font-size: 0.93rem;
+  color: var(--text);
+}
+.atlas-map .map-q-results li {
+  padding: 0.5rem 0.7rem;
+}
+.atlas-map .map-q-results li[aria-selected="true"],
+.atlas-map .map-q-results li[data-go]:hover {
+  background: var(--surface2);
+}
+
+/* buttons: match .btn */
+.atlas-map .map-buttons button,
+.atlas-map .map-panel button,
+.atlas-map .map-focusbar button,
+.atlas-map .map-table button,
+.atlas-map .map-trace button,
+.atlas-map .map-bands button {
+  font: 600 0.88rem var(--f-ui);
+  padding: 0.45rem 0.8rem;
+  min-height: 2.4rem;
+  border: 1.5px solid var(--strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  color-scheme: inherit;
+}
+.atlas-map .map-buttons button:hover,
+.atlas-map .map-panel button:hover,
+.atlas-map .map-trace button:hover,
+.atlas-map .map-bands button:hover,
+.atlas-map .map-focusbar button:hover {
+  background: var(--surface2);
+}
+.atlas-map .map-buttons button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+/* jump chips: same as buttons, not pills */
+.atlas-map .map-bands {
+  gap: 0.4rem 0.45rem;
+  align-items: center;
+}
+.atlas-map .map-bands .b-none {
+  margin-right: 0.15rem;
+}
+.atlas-map .map-bands button {
+  border-radius: 4px;
+  padding: 0.35rem 0.75rem;
+}
+
+/* relation-line notes stay muted italic */
+.atlas-map .map-rels .b-none,
+.atlas-map .map-legend .b-none {
+  color: var(--muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* ---- canvas: site panel on --surface, infobox edge, no paper card ---- */
+.atlas-map .map-stage {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.atlas-map .map-canvas,
+.atlas-map #map-canvas {
+  background: var(--map-canvas) !important; /* beat inline CHART_BG until Mac's JS reads the token */
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--surface2);
+}
+.atlas-map .map-status {
+  font: 400 0.88rem/1.45 var(--f-ui);
+  color: var(--muted);
+}
+.atlas-map .map-tip {
+  font: 400 0.85rem/1.4 var(--f-ui);
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--surface2);
+  padding: 0.4rem 0.55rem;
+}
+.atlas-map .map-panel {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--text);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--surface2);
+  padding: 0.85rem 1rem;
+}
+.atlas-map .map-panel h2 {
+  font: 650 1rem/1.3 var(--f-head);
+  letter-spacing: 0;
+  text-transform: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+  margin: 0.1rem 2rem 0.5rem 0;
+  color: var(--text);
+}
+.atlas-map .map-panel h3 {
+  font: 650 0.78rem/1.2 var(--f-head);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0.9rem 0 0.3rem;
+  border: 0;
+  padding: 0;
+}
+.atlas-map .map-panel .map-close {
+  border-radius: 4px;
+}
+.atlas-map .map-panel button.map-link {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--link);
+  font: 600 0.95rem var(--f-ui);
+  text-decoration: underline;
+  padding: 0.2rem 0;
+  min-height: 2rem;
+}
+.atlas-map .map-panel button.map-link:hover {
+  background: none;
+  text-decoration-thickness: 2px;
+}
+
+/* ---- legend ---------------------------------------------------------- */
+.atlas-map .map-legend-list,
+.page-map .map-legend-list {
+  font-size: 0.93rem;
+  gap: 0.45rem 1.4rem;
+  color: var(--text);
+}
+.atlas-map .map-legend-list,
+.page-map .map-legend-list {
+  min-width: 0;
+  max-width: 100%;
+}
+.atlas-map .map-legend-list li,
+.page-map .map-legend-list li {
+  line-height: 1.45;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.atlas-map .map-box,
+.page-map .map-box {
+  border-radius: 2px;
+  border: 1px solid var(--text);
+}
+.atlas-map .map-box-defunct,
+.page-map .map-box-defunct {
+  background-color: var(--map-defunct-fill);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 2px,
+    color-mix(in srgb, var(--map-defunct-border) 35%, transparent) 2px,
+    color-mix(in srgb, var(--map-defunct-border) 35%, transparent) 4px
+  );
+  border: 2px dotted var(--map-defunct-border);
+  color: transparent;
+  font-style: italic;
+}
+.atlas-map .map-swatch,
+.page-map .map-swatch {
+  border-radius: 0;
+}
+
+/* ---- table ----------------------------------------------------------- */
+.atlas-map .map-table,
+.page-map .map-table {
+  font: 0.93rem/1.45 var(--f-ui);
+  color: var(--text);
+}
+.atlas-map .map-table th,
+.page-map .map-table th {
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--strong);
+}
+.atlas-map .map-table thead button,
+.page-map .map-table thead button {
+  font: 600 0.78rem var(--f-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0.2rem 0;
+  min-height: 2rem;
+}
+.atlas-map .map-table thead button:hover,
+.page-map .map-table thead button:hover {
+  background: none;
+  color: var(--text);
+}
+.atlas-map .map-table td,
+.page-map .map-table td {
+  border-bottom: 1px solid var(--border);
+}
+
+/* phones: corners, wrapping, and a stacked trace form */
+@media (max-width: 760px) {
+  .atlas-map .map-panel {
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 -4px 0 var(--surface2);
+  }
+  .atlas-map .map-bands button {
+    padding: 0.3rem 0.6rem;
+  }
+  .atlas-map .map-legend-list li,
+  .page-map .map-legend-list li {
+    flex: 1 1 100%;
+  }
+  /* Label above a full-width input; Trace and Clear on their own row. */
+  .atlas-map fieldset.map-trace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 0.5rem;
+    align-items: stretch;
+  }
+  .atlas-map .map-trace legend,
+  .atlas-map .map-trace label,
+  .atlas-map .map-trace input,
+  .atlas-map .map-trace datalist {
+    grid-column: 1 / -1;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .atlas-map .map-trace label {
+    margin: 0.15rem 0 0;
+  }
+  .atlas-map .map-trace input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .atlas-map .map-trace button[data-act="trace"] {
+    grid-column: 1;
+    margin-top: 0.2rem;
+  }
+  .atlas-map .map-trace button[data-act="untrace"] {
+    grid-column: 2;
+    margin-top: 0.2rem;
+  }
+}
+
+/* ---- zoom: pinch the map (not the page); +/- as a fallback ---------- */
+.atlas-map .map-canvas,
+.atlas-map #map-canvas {
+  touch-action: none;
+}
+.atlas-map .map-zoom {
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.7rem;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--text);
+  border-radius: 4px;
+  background: var(--surface);
+  box-shadow: 4px 4px 0 var(--surface2);
+  overflow: hidden;
+  color-scheme: inherit;
+}
+.atlas-map .map-zoom button {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1.5px solid var(--strong);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 1.35rem/1 var(--f-ui);
+  cursor: pointer;
+  touch-action: manipulation;
+  color-scheme: inherit;
+}
+.atlas-map .map-zoom button:last-child { border-bottom: 0; }
+.atlas-map .map-zoom button:hover { background: var(--surface2); }
+@media (max-width: 760px) {
+  /* Sit above the phone's bottom details sheet. */
+  .atlas-map .map-zoom {
+    bottom: auto;
+    top: 0.7rem;
+  }
+}

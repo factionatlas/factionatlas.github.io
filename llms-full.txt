@@ -1,0 +1,14 @@
+# Faction Atlas — full index
+
+> Compact index of published factions, organizations, people, and issues. A sourced, neutral reference map of American political and religious-political factions, the people and organizations in them, and how they relate, with every claim linked to a public source.
+
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [llms.txt](https://factionatlas.github.io/llms.txt) for the site map and data files.
+
+The full index is split into numbered parts so that each file stays under 5 MB. Each part has the same one-line-per-entry format, in sections (Factions, Organizations, People, Issues), sorted by name; a section that spans two parts continues in the next one.
+
+## Parts
+
+- [llms-full-1.txt](https://factionatlas.github.io/llms-full-1.txt): 3,856,118 bytes
+- [llms-full-2.txt](https://factionatlas.github.io/llms-full-2.txt): 3,859,706 bytes
+- [llms-full-3.txt](https://factionatlas.github.io/llms-full-3.txt): 3,858,213 bytes
+- [llms-full-4.txt](https://factionatlas.github.io/llms-full-4.txt): 949,857 bytes

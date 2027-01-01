@@ -1,0 +1,2245 @@
+{
+ "topics": [
+  {
+   "slug": "bitcoin",
+   "title": "Bitcoin factions",
+   "url": "issues/bitcoin/",
+   "anchor": "bitcoin",
+   "positions": 19,
+   "recorded": 57,
+   "summary": "Positions inside Bitcoin culture, independent of political faction: a Christian nationalist and a libertarian can share a Bitcoin faction.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "bitcoin"
+   ]
+  },
+  {
+   "slug": "israel",
+   "title": "Israel: the Israeli government, its policy and US support",
+   "url": "issues/israel/",
+   "anchor": "israel_stance",
+   "positions": 4,
+   "recorded": 117,
+   "summary": "Stance on the Israeli government and its policy, and on US support for Israel (aid, arms, alliance).",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "israel_stance"
+   ]
+  },
+  {
+   "slug": "theological-tradition",
+   "title": "Theological tradition / denomination",
+   "url": "issues/theological-tradition/",
+   "anchor": "theological_tradition",
+   "positions": 33,
+   "recorded": 1125,
+   "summary": "Church tradition stated by the account itself (bio, church affiliation) or shown by explicit theology in posts.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "theological_tradition"
+   ]
+  },
+  {
+   "slug": "dispensationalism",
+   "title": "Dispensationalism and covenant theology",
+   "url": "issues/dispensationalism/",
+   "anchor": "theological_system",
+   "positions": 10,
+   "recorded": 30,
+   "summary": "How a person reads the relation between Israel, the church and the biblical covenants.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "theological_system",
+    "eschatology"
+   ]
+  },
+  {
+   "slug": "btc-bip110",
+   "title": "Bitcoin: BIP-110 fork stance",
+   "url": "issues/btc-bip110/",
+   "anchor": "btc_bip110",
+   "positions": 2,
+   "recorded": 6,
+   "summary": "Stance on BIP-110, the 2026 soft-fork effort against data 'spam' led by Knots supporters.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "btc_bip110"
+   ]
+  },
+  {
+   "slug": "trump",
+   "title": "Stance toward Trump / the administration (Oct 2026)",
+   "url": "issues/trump/",
+   "anchor": "trump_stance",
+   "positions": 4,
+   "recorded": 189,
+   "summary": "How an account treats Trump and the second administration in Oct 2026 posts.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "trump_stance"
+   ]
+  },
+  {
+   "slug": "h1b-indian-immigration",
+   "title": "H-1B / Indian immigration stance",
+   "url": "issues/h1b-indian-immigration/",
+   "anchor": "h1b_indian_immigration",
+   "positions": 3,
+   "recorded": 48,
+   "summary": "Stance on H-1B visas and on Indian immigrants / Indian-American politicians.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "h1b_indian_immigration"
+   ]
+  },
+  {
+   "slug": "national-identity",
+   "title": "National identity: heritage vs creedal",
+   "url": "issues/national-identity/",
+   "anchor": "national_identity",
+   "positions": 2,
+   "recorded": 52,
+   "summary": "Who counts as a member of the nation (US or UK).",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "national_identity"
+   ]
+  },
+  {
+   "slug": "midterm-vote-posture",
+   "title": "Midterm vote posture (Nov 3, 2026)",
+   "url": "issues/midterm-vote-posture/",
+   "anchor": "midterm_vote_posture",
+   "positions": 4,
+   "recorded": 42,
+   "summary": "How an account says the right should vote in the 2026 midterms, given disputes over the Iran war, Vance and the Ramaswamy ad.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "midterm_vote_posture"
+   ]
+  },
+  {
+   "slug": "foreign-policy",
+   "title": "Foreign policy: interventionist hawk to restraint",
+   "url": "issues/foreign-policy/",
+   "anchor": "foreign_policy",
+   "positions": 3,
+   "recorded": 239,
+   "summary": "Where an account sits on US military intervention (Iran war, Ukraine, regime change), from hawk to restraint.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "foreign_policy"
+   ]
+  },
+  {
+   "slug": "save-heritage-indiana",
+   "title": "Save Heritage Indiana stance",
+   "url": "issues/save-heritage-indiana/",
+   "anchor": "shi_stance",
+   "positions": 3,
+   "recorded": 9,
+   "summary": "Indiana figures only.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "shi_stance"
+   ]
+  },
+  {
+   "slug": "ff-food-freedom",
+   "title": "Four Freedoms: food freedom",
+   "url": "issues/ff-food-freedom/",
+   "anchor": "ff_food_freedom",
+   "positions": 3,
+   "recorded": 47,
+   "summary": "Orthogonal issue axis.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "ff_food_freedom"
+   ]
+  },
+  {
+   "slug": "ff-financial-freedom",
+   "title": "Four Freedoms: financial freedom",
+   "url": "issues/ff-financial-freedom/",
+   "anchor": "ff_financial_freedom",
+   "positions": 3,
+   "recorded": 207,
+   "summary": "Orthogonal issue axis.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "ff_financial_freedom"
+   ]
+  },
+  {
+   "slug": "ff-medical-freedom",
+   "title": "Four Freedoms: medical freedom",
+   "url": "issues/ff-medical-freedom/",
+   "anchor": "ff_medical_freedom",
+   "positions": 3,
+   "recorded": 38,
+   "summary": "Orthogonal issue axis.",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "ff_medical_freedom"
+   ]
+  },
+  {
+   "slug": "ff-political-freedom",
+   "title": "Four Freedoms: political freedom",
+   "url": "issues/ff-political-freedom/",
+   "anchor": "ff_political_freedom",
+   "positions": 3,
+   "recorded": 18,
+   "summary": "",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "ff_political_freedom"
+   ]
+  },
+  {
+   "slug": "political-strategy",
+   "title": "Political strategy (vehicle / posture toward the GOP)",
+   "url": "issues/political-strategy/",
+   "anchor": "political_strategy",
+   "positions": 5,
+   "recorded": 25,
+   "summary": "",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "political_strategy"
+   ]
+  },
+  {
+   "slug": "education-freedom",
+   "title": "Education freedom (stance on schooling)",
+   "url": "issues/education-freedom/",
+   "anchor": "education_freedom",
+   "positions": 4,
+   "recorded": 148,
+   "summary": "",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "education_freedom"
+   ]
+  },
+  {
+   "slug": "vance",
+   "title": "Vance stance (VP JD Vance as the post-Trump heir)",
+   "url": "issues/vance/",
+   "anchor": "vance_stance",
+   "positions": 4,
+   "recorded": 49,
+   "summary": "",
+   "being_filled": false,
+   "group": null,
+   "covers_axes": [
+    "vance_stance"
+   ]
+  },
+  {
+   "slug": "abortion-law",
+   "title": "Abortion law",
+   "url": "issues/abortion-law/",
+   "anchor": "abortion_law",
+   "positions": 3,
+   "recorded": 173,
+   "summary": "Where abortion law should be set and how restrictive it should be (a national limit, state-by-state, or legal access).",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "abortion_law"
+   ]
+  },
+  {
+   "slug": "ivf-embryos",
+   "title": "IVF and embryos",
+   "url": "issues/ivf-embryos/",
+   "anchor": "ivf_embryos",
+   "positions": 3,
+   "recorded": 16,
+   "summary": "Whether IVF should be protected or expanded, or limited to protect embryos.",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "ivf_embryos"
+   ]
+  },
+  {
+   "slug": "abortion-pills",
+   "title": "Abortion pills",
+   "url": "issues/abortion-pills/",
+   "anchor": "abortion_pills",
+   "positions": 3,
+   "recorded": 33,
+   "summary": "Rules on mifepristone and mailed abortion pills.",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "abortion_pills"
+   ]
+  },
+  {
+   "slug": "pronatalism",
+   "title": "Pronatalism and birth rate",
+   "url": "issues/pronatalism/",
+   "anchor": "pronatalism",
+   "positions": 3,
+   "recorded": 6,
+   "summary": "Whether falling birth rates call for policy to encourage more children.",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "pronatalism"
+   ]
+  },
+  {
+   "slug": "marriage-obergefell",
+   "title": "Marriage and Obergefell",
+   "url": "issues/marriage-obergefell/",
+   "anchor": "marriage_obergefell",
+   "positions": 3,
+   "recorded": 65,
+   "summary": "Whether same-sex marriage (Obergefell v.",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "marriage_obergefell"
+   ]
+  },
+  {
+   "slug": "no-fault-divorce",
+   "title": "No-fault divorce",
+   "url": "issues/no-fault-divorce/",
+   "anchor": "no_fault_divorce",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "Whether no-fault divorce laws should be kept or repealed.",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "no_fault_divorce"
+   ]
+  },
+  {
+   "slug": "trans-medicine-minors",
+   "title": "Transgender medicine for minors",
+   "url": "issues/trans-medicine-minors/",
+   "anchor": "trans_medicine_minors",
+   "positions": 3,
+   "recorded": 56,
+   "summary": "Whether puberty blockers, hormones and surgery for minors should be allowed.",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "trans_medicine_minors"
+   ]
+  },
+  {
+   "slug": "women-combat-draft",
+   "title": "Women in combat and the draft",
+   "url": "issues/women-combat-draft/",
+   "anchor": "women_combat_draft",
+   "positions": 3,
+   "recorded": 3,
+   "summary": "Whether women should serve in combat roles or register for the draft.",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "women_combat_draft"
+   ]
+  },
+  {
+   "slug": "mass-deportation",
+   "title": "Mass deportation",
+   "url": "issues/mass-deportation/",
+   "anchor": "mass_deportation",
+   "positions": 3,
+   "recorded": 64,
+   "summary": "Large-scale removal of people living in the country illegally.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "mass_deportation"
+   ]
+  },
+  {
+   "slug": "remigration",
+   "title": "Remigration",
+   "url": "issues/remigration/",
+   "anchor": "remigration",
+   "positions": 3,
+   "recorded": 22,
+   "summary": "Proposals to send back immigrants beyond those here illegally, including legal residents or naturalized citizens.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "remigration"
+   ]
+  },
+  {
+   "slug": "birthright-citizenship",
+   "title": "Birthright citizenship",
+   "url": "issues/birthright-citizenship/",
+   "anchor": "birthright_citizenship",
+   "positions": 3,
+   "recorded": 109,
+   "summary": "Whether children born in the U.S.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "birthright_citizenship"
+   ]
+  },
+  {
+   "slug": "legal-immigration-levels",
+   "title": "Legal immigration levels",
+   "url": "issues/legal-immigration-levels/",
+   "anchor": "legal_immigration_levels",
+   "positions": 3,
+   "recorded": 29,
+   "summary": "How many legal immigrants the country should admit.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "legal_immigration_levels"
+   ]
+  },
+  {
+   "slug": "h1b-program",
+   "title": "H-1B visas in general",
+   "url": "issues/h1b-program/",
+   "anchor": "h1b_program",
+   "positions": 3,
+   "recorded": 43,
+   "summary": "",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "h1b_program"
+   ]
+  },
+  {
+   "slug": "asylum-refugees",
+   "title": "Asylum and refugees",
+   "url": "issues/asylum-refugees/",
+   "anchor": "asylum_refugees",
+   "positions": 3,
+   "recorded": 15,
+   "summary": "Asylum rules and refugee admissions.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "asylum_refugees"
+   ]
+  },
+  {
+   "slug": "ukraine-aid",
+   "title": "Ukraine aid",
+   "url": "issues/ukraine-aid/",
+   "anchor": "ukraine_aid",
+   "positions": 3,
+   "recorded": 220,
+   "summary": "U.S.",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "ukraine_aid"
+   ]
+  },
+  {
+   "slug": "iran-war",
+   "title": "Iran war",
+   "url": "issues/iran-war/",
+   "anchor": "iran_war",
+   "positions": 3,
+   "recorded": 290,
+   "summary": "The U.S.",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "iran_war"
+   ]
+  },
+  {
+   "slug": "china-policy",
+   "title": "China",
+   "url": "issues/china-policy/",
+   "anchor": "china_policy",
+   "positions": 3,
+   "recorded": 55,
+   "summary": "How hard a line to take on China (trade, technology, military).",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "china_policy"
+   ]
+  },
+  {
+   "slug": "taiwan",
+   "title": "Taiwan",
+   "url": "issues/taiwan/",
+   "anchor": "taiwan",
+   "positions": 3,
+   "recorded": 13,
+   "summary": "Whether the U.S.",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "taiwan"
+   ]
+  },
+  {
+   "slug": "nato",
+   "title": "NATO",
+   "url": "issues/nato/",
+   "anchor": "nato",
+   "positions": 3,
+   "recorded": 10,
+   "summary": "U.S.",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "nato"
+   ]
+  },
+  {
+   "slug": "foreign-aid",
+   "title": "Foreign aid",
+   "url": "issues/foreign-aid/",
+   "anchor": "foreign_aid",
+   "positions": 3,
+   "recorded": 220,
+   "summary": "U.S.",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "foreign_aid"
+   ]
+  },
+  {
+   "slug": "gaza-israel-aid",
+   "title": "Gaza war and aid to Israel",
+   "url": "issues/gaza-israel-aid/",
+   "anchor": "gaza_israel_aid",
+   "positions": 3,
+   "recorded": 490,
+   "summary": "",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "gaza_israel_aid"
+   ]
+  },
+  {
+   "slug": "judaism-religion",
+   "title": "Judaism as a religion",
+   "url": "issues/judaism-religion/",
+   "anchor": "judaism_religion",
+   "positions": 3,
+   "recorded": 10,
+   "summary": "Views of Judaism as a faith: its scriptures, rabbinic tradition, teachings and practice, including theological criticism of or hostility to the religion itself.",
+   "being_filled": false,
+   "group": "Israel, Judaism and Jewish people",
+   "covers_axes": [
+    "judaism_religion"
+   ]
+  },
+  {
+   "slug": "jewish-group-claims",
+   "title": "Claims about Jewish group influence and ethnic rivalry",
+   "url": "issues/jewish-group-claims/",
+   "anchor": "jewish_group_claims",
+   "positions": 3,
+   "recorded": 41,
+   "summary": "",
+   "being_filled": false,
+   "group": "Israel, Judaism and Jewish people",
+   "covers_axes": [
+    "jewish_group_claims"
+   ]
+  },
+  {
+   "slug": "violence-against-jews",
+   "title": "Calls for violence, expulsion or genocide against Jews",
+   "url": "issues/violence-against-jews/",
+   "anchor": "violence_against_jews",
+   "positions": 3,
+   "recorded": 0,
+   "summary": "Whether a person calls for or endorses violence, expulsion or genocide against Jews.",
+   "being_filled": true,
+   "group": "Israel, Judaism and Jewish people",
+   "covers_axes": [
+    "violence_against_jews"
+   ]
+  },
+  {
+   "slug": "war-powers",
+   "title": "War powers",
+   "url": "issues/war-powers/",
+   "anchor": "war_powers",
+   "positions": 3,
+   "recorded": 485,
+   "summary": "Whether Congress must authorize military action (war powers resolutions).",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "war_powers"
+   ]
+  },
+  {
+   "slug": "tariffs",
+   "title": "Tariffs",
+   "url": "issues/tariffs/",
+   "anchor": "tariffs",
+   "positions": 3,
+   "recorded": 88,
+   "summary": "Broad tariffs on imports.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "tariffs"
+   ]
+  },
+  {
+   "slug": "antitrust-big-tech",
+   "title": "Antitrust and Big Tech",
+   "url": "issues/antitrust-big-tech/",
+   "anchor": "antitrust_big_tech",
+   "positions": 3,
+   "recorded": 62,
+   "summary": "Using antitrust law against large tech firms.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "antitrust_big_tech"
+   ]
+  },
+  {
+   "slug": "unions",
+   "title": "Unions",
+   "url": "issues/unions/",
+   "anchor": "unions",
+   "positions": 3,
+   "recorded": 155,
+   "summary": "Labor unions and laws that support or limit them.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "unions"
+   ]
+  },
+  {
+   "slug": "minimum-wage",
+   "title": "Minimum wage",
+   "url": "issues/minimum-wage/",
+   "anchor": "minimum_wage",
+   "positions": 3,
+   "recorded": 15,
+   "summary": "Raising the minimum wage.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "minimum_wage"
+   ]
+  },
+  {
+   "slug": "fed-cbdc",
+   "title": "The Fed and CBDC",
+   "url": "issues/fed-cbdc/",
+   "anchor": "fed_cbdc",
+   "positions": 3,
+   "recorded": 221,
+   "summary": "The Federal Reserve (including ending it) and a central bank digital currency.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "fed_cbdc"
+   ]
+  },
+  {
+   "slug": "debt-deficits",
+   "title": "Debt and deficits",
+   "url": "issues/debt-deficits/",
+   "anchor": "debt_deficits",
+   "positions": 2,
+   "recorded": 32,
+   "summary": "How much the national debt and deficits matter.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "debt_deficits"
+   ]
+  },
+  {
+   "slug": "entitlements",
+   "title": "Entitlements",
+   "url": "issues/entitlements/",
+   "anchor": "entitlements",
+   "positions": 3,
+   "recorded": 10,
+   "summary": "Social Security and Medicare benefits and reform.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "entitlements"
+   ]
+  },
+  {
+   "slug": "housing-zoning",
+   "title": "Housing and zoning",
+   "url": "issues/housing-zoning/",
+   "anchor": "housing_zoning",
+   "positions": 3,
+   "recorded": 6,
+   "summary": "Zoning rules and housing supply.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "housing_zoning"
+   ]
+  },
+  {
+   "slug": "farm-policy",
+   "title": "Farm policy",
+   "url": "issues/farm-policy/",
+   "anchor": "farm_policy",
+   "positions": 3,
+   "recorded": 5,
+   "summary": "Farm subsidies, the farm bill and aid to farmers.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "farm_policy"
+   ]
+  },
+  {
+   "slug": "ai-regulation",
+   "title": "AI regulation",
+   "url": "issues/ai-regulation/",
+   "anchor": "ai_regulation",
+   "positions": 3,
+   "recorded": 16,
+   "summary": "Government rules for artificial intelligence, including state AI laws.",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "ai_regulation"
+   ]
+  },
+  {
+   "slug": "section-230",
+   "title": "Section 230",
+   "url": "issues/section-230/",
+   "anchor": "section_230",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "Liability protection for online platforms under Section 230.",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "section_230"
+   ]
+  },
+  {
+   "slug": "social-media-age-checks",
+   "title": "Social media age checks",
+   "url": "issues/social-media-age-checks/",
+   "anchor": "social_media_age_checks",
+   "positions": 3,
+   "recorded": 10,
+   "summary": "Age verification or age limits for social media.",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "social_media_age_checks"
+   ]
+  },
+  {
+   "slug": "online-censorship",
+   "title": "Online censorship",
+   "url": "issues/online-censorship/",
+   "anchor": "online_censorship",
+   "positions": 3,
+   "recorded": 31,
+   "summary": "Platform moderation, government pressure on platforms and online speech rules.",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "online_censorship"
+   ]
+  },
+  {
+   "slug": "porn-age-verification",
+   "title": "Porn age verification",
+   "url": "issues/porn-age-verification/",
+   "anchor": "porn_age_verification",
+   "positions": 3,
+   "recorded": 35,
+   "summary": "Age verification laws for pornography sites.",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "porn_age_verification"
+   ]
+  },
+  {
+   "slug": "crypto-altcoins",
+   "title": "Crypto beyond Bitcoin",
+   "url": "issues/crypto-altcoins/",
+   "anchor": "crypto_altcoins",
+   "positions": 3,
+   "recorded": 272,
+   "summary": "Cryptocurrencies other than Bitcoin, stablecoins and their regulation (the bitcoin axis tracks Bitcoin itself).",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "crypto_altcoins"
+   ]
+  },
+  {
+   "slug": "policing",
+   "title": "Policing",
+   "url": "issues/policing/",
+   "anchor": "policing",
+   "positions": 3,
+   "recorded": 46,
+   "summary": "Police funding, powers and accountability.",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "policing"
+   ]
+  },
+  {
+   "slug": "death-penalty",
+   "title": "Death penalty",
+   "url": "issues/death-penalty/",
+   "anchor": "death_penalty",
+   "positions": 3,
+   "recorded": 19,
+   "summary": "Capital punishment.",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "death_penalty"
+   ]
+  },
+  {
+   "slug": "drug-legalization",
+   "title": "Drug legalization",
+   "url": "issues/drug-legalization/",
+   "anchor": "drug_legalization",
+   "positions": 3,
+   "recorded": 19,
+   "summary": "Legalizing or decriminalizing marijuana and other drugs.",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "drug_legalization"
+   ]
+  },
+  {
+   "slug": "gun-red-flag",
+   "title": "Gun policy: red flag laws",
+   "url": "issues/gun-red-flag/",
+   "anchor": "gun_red_flag",
+   "positions": 3,
+   "recorded": 8,
+   "summary": "Extreme-risk (red flag) orders that let courts remove guns.",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "gun_red_flag"
+   ]
+  },
+  {
+   "slug": "gun-suppressors",
+   "title": "Gun policy: suppressors",
+   "url": "issues/gun-suppressors/",
+   "anchor": "gun_suppressors",
+   "positions": 3,
+   "recorded": 191,
+   "summary": "Removing suppressors from National Firearms Act rules (Hearing Protection Act).",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "gun_suppressors"
+   ]
+  },
+  {
+   "slug": "gun-national-carry",
+   "title": "Gun policy: national concealed carry",
+   "url": "issues/gun-national-carry/",
+   "anchor": "gun_national_carry",
+   "positions": 3,
+   "recorded": 233,
+   "summary": "Nationwide concealed-carry reciprocity.",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "gun_national_carry"
+   ]
+  },
+  {
+   "slug": "jan6-pardons",
+   "title": "January 6 pardons",
+   "url": "issues/jan6-pardons/",
+   "anchor": "jan6_pardons",
+   "positions": 3,
+   "recorded": 5,
+   "summary": "The pardons of people charged over January 6, 2021.",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "jan6_pardons"
+   ]
+  },
+  {
+   "slug": "political-prosecutions",
+   "title": "Political prosecutions",
+   "url": "issues/political-prosecutions/",
+   "anchor": "political_prosecutions",
+   "positions": 3,
+   "recorded": 17,
+   "summary": "Prosecutions seen as politically driven (lawfare), against either side.",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "political_prosecutions"
+   ]
+  },
+  {
+   "slug": "church-state",
+   "title": "Church-state separation",
+   "url": "issues/church-state/",
+   "anchor": "church_state",
+   "positions": 3,
+   "recorded": 6,
+   "summary": "How strictly government should be kept separate from religion.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "church_state"
+   ]
+  },
+  {
+   "slug": "blasphemy-laws",
+   "title": "Blasphemy laws",
+   "url": "issues/blasphemy-laws/",
+   "anchor": "blasphemy_laws",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Laws punishing blasphemy.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "blasphemy_laws"
+   ]
+  },
+  {
+   "slug": "sunday-laws",
+   "title": "Sunday laws",
+   "url": "issues/sunday-laws/",
+   "anchor": "sunday_laws",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Laws restricting commerce or work on Sunday.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "sunday_laws"
+   ]
+  },
+  {
+   "slug": "school-prayer",
+   "title": "School prayer",
+   "url": "issues/school-prayer/",
+   "anchor": "school_prayer",
+   "positions": 3,
+   "recorded": 2,
+   "summary": "Organized prayer in public schools.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "school_prayer"
+   ]
+  },
+  {
+   "slug": "ten-commandments-schools",
+   "title": "Ten Commandments in schools",
+   "url": "issues/ten-commandments-schools/",
+   "anchor": "ten_commandments_schools",
+   "positions": 3,
+   "recorded": 5,
+   "summary": "Laws requiring the Ten Commandments in classrooms.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "ten_commandments_schools"
+   ]
+  },
+  {
+   "slug": "religious-exemptions",
+   "title": "Religious exemptions",
+   "url": "issues/religious-exemptions/",
+   "anchor": "religious_exemptions",
+   "positions": 3,
+   "recorded": 15,
+   "summary": "Religious exemptions from laws (vaccines, anti-discrimination rules, services).",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "religious_exemptions"
+   ]
+  },
+  {
+   "slug": "christian-nation-amendment",
+   "title": "Christian nation amendment",
+   "url": "issues/christian-nation-amendment/",
+   "anchor": "christian_nation_amendment",
+   "positions": 3,
+   "recorded": 3,
+   "summary": "A constitutional amendment naming the U.S.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "christian_nation_amendment"
+   ]
+  },
+  {
+   "slug": "voter-id-mail-ballots",
+   "title": "Voter ID and mail ballots",
+   "url": "issues/voter-id-mail-ballots/",
+   "anchor": "voter_id_mail_ballots",
+   "positions": 3,
+   "recorded": 237,
+   "summary": "Voter ID requirements and mail-in voting.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "voter_id_mail_ballots"
+   ]
+  },
+  {
+   "slug": "filibuster",
+   "title": "Filibuster",
+   "url": "issues/filibuster/",
+   "anchor": "filibuster",
+   "positions": 3,
+   "recorded": 51,
+   "summary": "The Senate legislative filibuster.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "filibuster"
+   ]
+  },
+  {
+   "slug": "term-limits",
+   "title": "Term limits",
+   "url": "issues/term-limits/",
+   "anchor": "term_limits",
+   "positions": 3,
+   "recorded": 134,
+   "summary": "Term limits for members of Congress.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "term_limits"
+   ]
+  },
+  {
+   "slug": "abolish-agencies",
+   "title": "Abolishing agencies",
+   "url": "issues/abolish-agencies/",
+   "anchor": "abolish_agencies",
+   "positions": 3,
+   "recorded": 49,
+   "summary": "Abolishing federal agencies such as the Department of Education, the IRS or the ATF.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "abolish_agencies"
+   ]
+  },
+  {
+   "slug": "schedule-f",
+   "title": "Schedule F and the civil service",
+   "url": "issues/schedule-f/",
+   "anchor": "schedule_f",
+   "positions": 3,
+   "recorded": 13,
+   "summary": "Making more federal jobs political appointments that can be fired at will (Schedule F / Schedule Policy-Career).",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "schedule_f"
+   ]
+  },
+  {
+   "slug": "impoundment",
+   "title": "Impoundment",
+   "url": "issues/impoundment/",
+   "anchor": "impoundment",
+   "positions": 3,
+   "recorded": 3,
+   "summary": "Whether a president may refuse to spend money Congress appropriated.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "impoundment"
+   ]
+  },
+  {
+   "slug": "states-rights-nullification",
+   "title": "States' rights and nullification",
+   "url": "issues/states-rights-nullification/",
+   "anchor": "states_rights_nullification",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "State power against federal law, including nullification.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "states_rights_nullification"
+   ]
+  },
+  {
+   "slug": "secession",
+   "title": "Secession",
+   "url": "issues/secession/",
+   "anchor": "secession",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "Talk of states leaving the union or a national divorce.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "secession"
+   ]
+  },
+  {
+   "slug": "dei",
+   "title": "DEI",
+   "url": "issues/dei/",
+   "anchor": "dei",
+   "positions": 3,
+   "recorded": 122,
+   "summary": "Diversity, equity and inclusion programs.",
+   "being_filled": false,
+   "group": "Culture and race",
+   "covers_axes": [
+    "dei"
+   ]
+  },
+  {
+   "slug": "affirmative-action",
+   "title": "Affirmative action",
+   "url": "issues/affirmative-action/",
+   "anchor": "affirmative_action",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "Race-conscious admissions and hiring.",
+   "being_filled": false,
+   "group": "Culture and race",
+   "covers_axes": [
+    "affirmative_action"
+   ]
+  },
+  {
+   "slug": "reparations",
+   "title": "Reparations",
+   "url": "issues/reparations/",
+   "anchor": "reparations",
+   "positions": 3,
+   "recorded": 18,
+   "summary": "Reparations for slavery.",
+   "being_filled": false,
+   "group": "Culture and race",
+   "covers_axes": [
+    "reparations"
+   ]
+  },
+  {
+   "slug": "confederate-monuments",
+   "title": "Confederate monuments",
+   "url": "issues/confederate-monuments/",
+   "anchor": "confederate_monuments",
+   "positions": 3,
+   "recorded": 46,
+   "summary": "Keeping or removing Confederate monuments and names.",
+   "being_filled": false,
+   "group": "Culture and race",
+   "covers_axes": [
+    "confederate_monuments"
+   ]
+  },
+  {
+   "slug": "heritage-americans",
+   "title": "\"Heritage Americans\"",
+   "url": "issues/heritage-americans/",
+   "anchor": "heritage_americans",
+   "positions": 3,
+   "recorded": 17,
+   "summary": "The idea that descendants of the country's founding-era stock are a distinct group with a special claim.",
+   "being_filled": false,
+   "group": "Culture and race",
+   "covers_axes": [
+    "heritage_americans"
+   ]
+  },
+  {
+   "slug": "western-civ",
+   "title": "Western civilization",
+   "url": "issues/western-civ/",
+   "anchor": "western_civ",
+   "positions": 3,
+   "recorded": 15,
+   "summary": "Whether policy should defend Western civilization as such, and what that means.",
+   "being_filled": false,
+   "group": "Culture and race",
+   "covers_axes": [
+    "western_civ"
+   ]
+  },
+  {
+   "slug": "vaccines-mandates",
+   "title": "Vaccines and mandates",
+   "url": "issues/vaccines-mandates/",
+   "anchor": "vaccines_mandates",
+   "positions": 3,
+   "recorded": 26,
+   "summary": "",
+   "being_filled": false,
+   "group": "Health",
+   "covers_axes": [
+    "vaccines_mandates"
+   ]
+  },
+  {
+   "slug": "maha-food-dyes",
+   "title": "MAHA and food dyes",
+   "url": "issues/maha-food-dyes/",
+   "anchor": "maha_food_dyes",
+   "positions": 3,
+   "recorded": 86,
+   "summary": "Make America Healthy Again goals, such as banning food dyes and additives.",
+   "being_filled": false,
+   "group": "Health",
+   "covers_axes": [
+    "maha_food_dyes"
+   ]
+  },
+  {
+   "slug": "fluoride",
+   "title": "Fluoride",
+   "url": "issues/fluoride/",
+   "anchor": "fluoride",
+   "positions": 3,
+   "recorded": 3,
+   "summary": "Adding fluoride to public water.",
+   "being_filled": false,
+   "group": "Health",
+   "covers_axes": [
+    "fluoride"
+   ]
+  },
+  {
+   "slug": "raw-milk",
+   "title": "Raw milk",
+   "url": "issues/raw-milk/",
+   "anchor": "raw_milk",
+   "positions": 3,
+   "recorded": 10,
+   "summary": "Legal sale of raw (unpasteurized) milk.",
+   "being_filled": false,
+   "group": "Health",
+   "covers_axes": [
+    "raw_milk"
+   ]
+  },
+  {
+   "slug": "climate-policy",
+   "title": "Climate policy",
+   "url": "issues/climate-policy/",
+   "anchor": "climate_policy",
+   "positions": 3,
+   "recorded": 21,
+   "summary": "Government action on climate change.",
+   "being_filled": false,
+   "group": "Energy",
+   "covers_axes": [
+    "climate_policy"
+   ]
+  },
+  {
+   "slug": "nuclear-power",
+   "title": "Nuclear power",
+   "url": "issues/nuclear-power/",
+   "anchor": "nuclear_power",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "Building nuclear power.",
+   "being_filled": false,
+   "group": "Energy",
+   "covers_axes": [
+    "nuclear_power"
+   ]
+  },
+  {
+   "slug": "oil-gas",
+   "title": "Oil and gas",
+   "url": "issues/oil-gas/",
+   "anchor": "oil_gas",
+   "positions": 3,
+   "recorded": 188,
+   "summary": "Expanding oil and gas drilling and pipelines.",
+   "being_filled": false,
+   "group": "Energy",
+   "covers_axes": [
+    "oil_gas"
+   ]
+  },
+  {
+   "slug": "evs",
+   "title": "Electric vehicles",
+   "url": "issues/evs/",
+   "anchor": "evs",
+   "positions": 3,
+   "recorded": 266,
+   "summary": "EV mandates and subsidies.",
+   "being_filled": false,
+   "group": "Energy",
+   "covers_axes": [
+    "evs"
+   ]
+  },
+  {
+   "slug": "in-property-tax",
+   "title": "Indiana property tax reform",
+   "url": "issues/in-property-tax/",
+   "anchor": "in_property_tax",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "",
+   "being_filled": false,
+   "group": "Indiana",
+   "covers_axes": [
+    "in_property_tax"
+   ]
+  },
+  {
+   "slug": "in-school-vouchers",
+   "title": "Indiana school choice vouchers",
+   "url": "issues/in-school-vouchers/",
+   "anchor": "in_school_vouchers",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Indiana's Choice Scholarship (voucher) program and universal school choice in Indiana.",
+   "being_filled": false,
+   "group": "Indiana",
+   "covers_axes": [
+    "in_school_vouchers"
+   ]
+  },
+  {
+   "slug": "data-centers",
+   "title": "Data centers",
+   "url": "issues/data-centers/",
+   "anchor": "data_centers",
+   "positions": 3,
+   "recorded": 16,
+   "summary": "Large data centers across the US: tax breaks and incentives, power-grid and water use, local siting and zoning fights, and moratoria.",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "data_centers"
+   ]
+  },
+  {
+   "slug": "third-parties",
+   "title": "Third parties",
+   "url": "issues/third-parties/",
+   "anchor": "third_parties",
+   "positions": 3,
+   "recorded": 25,
+   "summary": "Backing third parties instead of the two major parties.",
+   "being_filled": false,
+   "group": "Strategy",
+   "covers_axes": [
+    "third_parties"
+   ]
+  },
+  {
+   "slug": "primarying-incumbents",
+   "title": "Primarying incumbents",
+   "url": "issues/primarying-incumbents/",
+   "anchor": "primarying_incumbents",
+   "positions": 3,
+   "recorded": 8,
+   "summary": "Challenging sitting officeholders of one's own party in primaries.",
+   "being_filled": false,
+   "group": "Strategy",
+   "covers_axes": [
+    "primarying_incumbents"
+   ]
+  },
+  {
+   "slug": "working-with-democrats",
+   "title": "Working with Democrats",
+   "url": "issues/working-with-democrats/",
+   "anchor": "working_with_democrats",
+   "positions": 3,
+   "recorded": 11,
+   "summary": "Working with Democrats on specific issues.",
+   "being_filled": false,
+   "group": "Strategy",
+   "covers_axes": [
+    "working_with_democrats"
+   ]
+  },
+  {
+   "slug": "flock-alpr-surveillance",
+   "title": "Flock cameras, license plate readers and mass surveillance",
+   "url": "issues/flock-alpr-surveillance/",
+   "anchor": "flock_alpr_surveillance",
+   "positions": 3,
+   "recorded": 7,
+   "summary": "Automated license plate reader networks such as Flock Safety cameras, and other mass surveillance used by police and local governments.",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "flock_alpr_surveillance"
+   ]
+  },
+  {
+   "slug": "us-empire",
+   "title": "U.S. empire and expansion",
+   "url": "issues/us-empire/",
+   "anchor": "us_empire",
+   "positions": 3,
+   "recorded": 11,
+   "summary": "Whether the United States should see itself as, or act as, an empire (territorial expansion, imperial framing of foreign policy and of the founding).",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "us_empire"
+   ]
+  },
+  {
+   "slug": "evolution-in-schools",
+   "title": "Evolution in public schools",
+   "url": "issues/evolution-in-schools/",
+   "anchor": "evolution_in_schools",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Whether public schools should teach evolution as the account of human origins.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "evolution_in_schools"
+   ]
+  },
+  {
+   "slug": "group-differences-causes",
+   "title": "Causes of group differences: hereditarian vs. environmental",
+   "url": "issues/group-differences-causes/",
+   "anchor": "group_differences_causes",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "What a person says causes average differences between population groups in traits such as measured IQ: mostly genetic (the hereditarian view), mostly environmental (education, income, culture, discrimination), or a mix.",
+   "being_filled": false,
+   "group": "Culture and race",
+   "covers_axes": [
+    "group_differences_causes"
+   ]
+  },
+  {
+   "slug": "health-coverage-system",
+   "title": "Health coverage system",
+   "url": "issues/health-coverage-system/",
+   "anchor": "health_coverage_system",
+   "positions": 3,
+   "recorded": 32,
+   "summary": "How health coverage should be organized: a universal, government-guaranteed system (self-described 'universal health care' / 'Medicare for All') versus coverage through private and market-based insurance (self-described 'free-market' or 'patient-centered' health care), or a mix.",
+   "being_filled": false,
+   "group": "Economy and welfare",
+   "covers_axes": [
+    "health_coverage_system"
+   ]
+  },
+  {
+   "slug": "permitting-reform",
+   "title": "Permitting reform (energy and infrastructure projects)",
+   "url": "issues/permitting-reform/",
+   "anchor": "permitting_reform",
+   "positions": 3,
+   "recorded": 69,
+   "summary": "Whether federal permitting and environmental review (e.g.",
+   "being_filled": false,
+   "group": "Economy and welfare",
+   "covers_axes": [
+    "permitting_reform"
+   ]
+  },
+  {
+   "slug": "immigration-legalization",
+   "title": "Legal status for unauthorized immigrants",
+   "url": "issues/immigration-legalization/",
+   "anchor": "immigration_legalization",
+   "positions": 3,
+   "recorded": 36,
+   "summary": "Whether people living in the country illegally should get a legal status (work and travel permits, protection from removal, a path to residency), as in the Dignity Act (H.R.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "immigration_legalization"
+   ]
+  },
+  {
+   "slug": "wealth-tax",
+   "title": "Taxing very large fortunes",
+   "url": "issues/wealth-tax/",
+   "anchor": "wealth_tax",
+   "positions": 3,
+   "recorded": 9,
+   "summary": "Whether the very wealthiest (billionaires, very large fortunes) should face new or higher taxes on wealth or on unrealized gains.",
+   "being_filled": false,
+   "group": "Economy and welfare",
+   "covers_axes": [
+    "wealth_tax"
+   ]
+  },
+  {
+   "slug": "corporate-pac-money",
+   "title": "Corporate PAC money in campaigns",
+   "url": "issues/corporate-pac-money/",
+   "anchor": "corporate_pac_money",
+   "positions": 3,
+   "recorded": 6,
+   "summary": "Whether candidates should refuse, or the law should restrict, campaign money from corporate PACs and lobbyists.",
+   "being_filled": false,
+   "group": "Government and elections",
+   "covers_axes": [
+    "corporate_pac_money"
+   ]
+  },
+  {
+   "slug": "presidential-term-limit",
+   "title": "Presidential term limit (22nd Amendment)",
+   "url": "issues/presidential-term-limit/",
+   "anchor": "presidential_term_limit",
+   "positions": 3,
+   "recorded": 2,
+   "summary": "Whether the two-term limit on the presidency in the 22nd Amendment should stay, or be repealed or read to allow a third term.",
+   "being_filled": false,
+   "group": "Government",
+   "covers_axes": [
+    "presidential_term_limit"
+   ]
+  },
+  {
+   "slug": "nettr-stated",
+   "title": "No Enemies To The Right (stated)",
+   "url": "issues/nettr-stated/",
+   "anchor": "nettr_stated",
+   "positions": 3,
+   "recorded": 16,
+   "summary": "Whether the person affirms, in their own words, the principle often called 'No Enemies To The Right' or 'NETTR' (no public disavowal of people they regard as on the right; alliances across the right), or rejects it (some figures on the right should be disavowed or refused a place in the movement).",
+   "being_filled": false,
+   "group": "Political strategy",
+   "covers_axes": [
+    "nettr_stated"
+   ]
+  },
+  {
+   "slug": "nettr-practiced",
+   "title": "No Enemies To The Right (practiced)",
+   "url": "issues/nettr-practiced/",
+   "anchor": "nettr_practiced",
+   "positions": 3,
+   "recorded": 8,
+   "summary": "Whether the person's recorded actions follow or break the principle often called 'No Enemies To The Right' or 'NETTR', independent of what they say.",
+   "being_filled": false,
+   "group": "Political strategy",
+   "covers_axes": [
+    "nettr_practiced"
+   ]
+  },
+  {
+   "slug": "religious-slaughter",
+   "title": "Religious slaughter (halal and kosher)",
+   "url": "issues/religious-slaughter/",
+   "anchor": "religious_slaughter",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Whether animal slaughter without pre-stunning, as practised for halal and kosher meat, should be banned or keep its religious exemption.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "religious_slaughter"
+   ]
+  },
+  {
+   "slug": "islamophobia-definition",
+   "title": "Official definitions of Islamophobia",
+   "url": "issues/islamophobia-definition/",
+   "anchor": "islamophobia_definition",
+   "positions": 3,
+   "recorded": 2,
+   "summary": "Whether governments should adopt an official definition of 'Islamophobia' (e.g.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "islamophobia_definition"
+   ]
+  },
+  {
+   "slug": "omnibus-legislation",
+   "title": "Omnibus vs. separate bills",
+   "url": "issues/omnibus-legislation/",
+   "anchor": "omnibus_legislation",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "Whether Congress should pass large omnibus / package bills or move legislation as separate, smaller bills.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "omnibus_legislation"
+   ]
+  },
+  {
+   "slug": "religious-expulsion",
+   "title": "Expulsion on religious or moral grounds",
+   "url": "issues/religious-expulsion/",
+   "anchor": "religious_expulsion",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "Whether people who belong to a religious minority, or who act against the majority religion's moral norms, should be made to leave the country, citizens included.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "religious_expulsion"
+   ]
+  },
+  {
+   "slug": "youth-economic-policy",
+   "title": "Policy for young adults' economic obstacles",
+   "url": "issues/youth-economic-policy/",
+   "anchor": "youth_economic_policy",
+   "positions": 3,
+   "recorded": 5,
+   "summary": "Whether government should adopt new policies or programs aimed at the economic obstacles young adults face (housing, jobs, family formation), or leave them to self-reliance and family.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "youth_economic_policy"
+   ]
+  },
+  {
+   "slug": "election-result-legitimacy",
+   "title": "Legitimacy of the 2020 and 2026 election results",
+   "url": "issues/election-result-legitimacy/",
+   "anchor": "election_result_legitimacy",
+   "positions": 3,
+   "recorded": 10,
+   "summary": "Whether the certified results of the 2020 presidential election and the 2026 midterm elections are accepted as legitimate, or described as stolen or rigged.",
+   "being_filled": false,
+   "group": "Elections",
+   "covers_axes": [
+    "election_result_legitimacy"
+   ]
+  },
+  {
+   "slug": "defamation-law",
+   "title": "Defamation law",
+   "url": "issues/defamation-law/",
+   "anchor": "defamation_law",
+   "positions": 3,
+   "recorded": 2,
+   "summary": "Whether defamation and libel law should be made easier and cheaper to use against publishers, outlets and content creators, or kept at the current bar (or narrowed) to protect speech.",
+   "being_filled": false,
+   "group": "Speech and media",
+   "covers_axes": [
+    "defamation_law"
+   ]
+  },
+  {
+   "slug": "insurrection-act",
+   "title": "Insurrection Act and domestic use of the military",
+   "url": "issues/insurrection-act/",
+   "anchor": "insurrection_act",
+   "positions": 3,
+   "recorded": 5,
+   "summary": "Whether the president should invoke the Insurrection Act or otherwise use the armed forces for domestic law enforcement against unrest or resistance to federal (including immigration) enforcement.",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "insurrection_act"
+   ]
+  },
+  {
+   "slug": "glyphosate-pesticides",
+   "title": "Glyphosate and farm-chemical regulation",
+   "url": "issues/glyphosate-pesticides/",
+   "anchor": "glyphosate_pesticides",
+   "positions": 3,
+   "recorded": 8,
+   "summary": "Whether glyphosate and similar farm chemicals should be more tightly regulated or labeled (for example an EPA 'likely carcinogenic' finding), or kept under current rules.",
+   "being_filled": false,
+   "group": "Health and food",
+   "covers_axes": [
+    "glyphosate_pesticides"
+   ]
+  },
+  {
+   "slug": "property-tax",
+   "title": "Property tax cuts and abolition",
+   "url": "issues/property-tax/",
+   "anchor": "property_tax",
+   "positions": 3,
+   "recorded": 10,
+   "summary": "State and local property tax cuts, caps, homestead changes, and calls to abolish property taxes anywhere in the US (for example abolition efforts in Florida, Texas, Ohio, and Pennsylvania).",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "property_tax"
+   ]
+  },
+  {
+   "slug": "crisis-expectation",
+   "title": "Coming crisis or collapse",
+   "url": "issues/crisis-expectation/",
+   "anchor": "crisis_expectation",
+   "positions": 3,
+   "recorded": 3,
+   "summary": "Whether the person expects a near-term systemic breakdown (a Fourth Turning crisis, civil war or civil conflict, financial or debt collapse, or regime collapse) or rejects that framing.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "crisis_expectation"
+   ]
+  },
+  {
+   "slug": "elite-overproduction",
+   "title": "Elite overproduction and credentialism",
+   "url": "issues/elite-overproduction/",
+   "anchor": "elite_overproduction",
+   "positions": 3,
+   "recorded": 3,
+   "summary": "Whether the person endorses the view that there is an oversupply of credentialed aspirant elites (Peter Turchin's elite overproduction) or attacks credentialism and the managerial-credentialed class, versus rejecting that view.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "elite_overproduction"
+   ]
+  },
+  {
+   "slug": "women-suffrage",
+   "title": "Women's suffrage (19th Amendment)",
+   "url": "issues/women-suffrage/",
+   "anchor": "women_suffrage",
+   "positions": 3,
+   "recorded": 5,
+   "summary": "Whether women should keep the constitutional right to vote (the 19th Amendment), versus calls to repeal the 19th Amendment or replace individual voting with household or head-of-household voting.",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "women_suffrage"
+   ]
+  },
+  {
+   "slug": "lockout-unemployment",
+   "title": "Unemployment benefits for locked-out workers",
+   "url": "issues/lockout-unemployment/",
+   "anchor": "lockout_unemployment",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Whether workers locked out by their employer during a contract dispute should be guaranteed state unemployment benefits (and protected from claw-backs), or whether current eligibility rules should stand.",
+   "being_filled": false,
+   "group": "Economy and labor",
+   "covers_axes": [
+    "lockout_unemployment"
+   ]
+  },
+  {
+   "slug": "church-501c3",
+   "title": "Churches and 501(c)(3) tax-exempt status",
+   "url": "issues/church-501c3/",
+   "anchor": "church_501c3",
+   "positions": 3,
+   "recorded": 2,
+   "summary": "Whether churches should organize as 501(c)(3) tax-exempt bodies (with the limits on political speech that come with it) or refuse that status.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "church_501c3"
+   ]
+  },
+  {
+   "slug": "speech-visa-removal",
+   "title": "Visa revocation or deportation of non-citizens over speech",
+   "url": "issues/speech-visa-removal/",
+   "anchor": "speech_visa_removal",
+   "positions": 3,
+   "recorded": 6,
+   "summary": "Whether a foreign national living in or visiting the country should lose a visa or be deported because of things they have said (as opposed to crimes or immigration violations).",
+   "being_filled": false,
+   "group": "Speech and civil liberties",
+   "covers_axes": [
+    "speech_visa_removal"
+   ]
+  },
+  {
+   "slug": "one-man-rule",
+   "title": "Rule by one man (monarchy or strongman) vs. divided power",
+   "url": "issues/one-man-rule/",
+   "anchor": "one_man_rule",
+   "positions": 2,
+   "recorded": 2,
+   "summary": "Whether political power should be concentrated in a single ruler (a monarch, emperor, 'Caesar' or strongman executive) or kept limited and divided among offices and the people.",
+   "being_filled": false,
+   "group": "Regime and constitution",
+   "covers_axes": [
+    "one_man_rule"
+   ]
+  },
+  {
+   "slug": "white-majority",
+   "title": "Keeping a white demographic majority",
+   "url": "issues/white-majority/",
+   "anchor": "white_majority",
+   "positions": 3,
+   "recorded": 9,
+   "summary": "Whether the country should deliberately keep (or restore) a white, European-descended population majority as a goal of policy.",
+   "being_filled": false,
+   "group": "Culture and race",
+   "covers_axes": [
+    "white_majority"
+   ]
+  },
+  {
+   "slug": "immigrant-assimilation",
+   "title": "Assimilation expected of immigrants",
+   "url": "issues/immigrant-assimilation/",
+   "anchor": "immigrant_assimilation",
+   "positions": 4,
+   "recorded": 14,
+   "summary": "Whether immigrants should be expected to assimilate into the host country's culture (language, customs, civic norms), and whether they can.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "immigrant_assimilation"
+   ]
+  },
+  {
+   "slug": "foreign-lobbying-ban",
+   "title": "Ban on lobbying for foreign interests",
+   "url": "issues/foreign-lobbying-ban/",
+   "anchor": "foreign_lobbying_ban",
+   "positions": 3,
+   "recorded": 5,
+   "summary": "Whether lobbying or advocacy on behalf of foreign governments or foreign interests should be banned in the United States (beyond today's FARA registration).",
+   "being_filled": false,
+   "group": "Government and elections",
+   "covers_axes": [
+    "foreign_lobbying_ban"
+   ]
+  },
+  {
+   "slug": "abortion-mother-penalties",
+   "title": "Criminal penalties for women who obtain abortions",
+   "url": "issues/abortion-mother-penalties/",
+   "anchor": "abortion_mother_penalties",
+   "positions": 3,
+   "recorded": 5,
+   "summary": "Whether a woman who obtains an abortion should face criminal penalties along with providers (the 'abolitionist' position) or be exempt (the mainstream pro-life position).",
+   "being_filled": false,
+   "group": "Life and family",
+   "covers_axes": [
+    "abortion_mother_penalties"
+   ]
+  },
+  {
+   "slug": "kids-online-safety",
+   "title": "Kids' online safety and platform duty of care",
+   "url": "issues/kids-online-safety/",
+   "anchor": "kids_online_safety",
+   "positions": 3,
+   "recorded": 77,
+   "summary": "Whether online platforms should have a legal duty of care to protect minors from harmful content, as in the Kids Online Safety Act (KOSA, S.",
+   "being_filled": false,
+   "group": "Tech and speech",
+   "covers_axes": [
+    "kids_online_safety"
+   ]
+  },
+  {
+   "slug": "ethnic-partiality",
+   "title": "Partiality toward one's own ethnic people (Christian ethics)",
+   "url": "issues/ethnic-partiality/",
+   "anchor": "ethnic_partiality",
+   "positions": 3,
+   "recorded": 8,
+   "summary": "Whether Christians may rightly show preference or partiality toward their own ethnic people (in marriage, church membership, neighborhood or nation), or whether such partiality (including kinism and calls for monoethnic churches) is sin.",
+   "being_filled": false,
+   "group": "Religion and race",
+   "covers_axes": [
+    "ethnic_partiality"
+   ]
+  },
+  {
+   "slug": "institutional-home-buying",
+   "title": "Institutional investors buying single-family homes",
+   "url": "issues/institutional-home-buying/",
+   "anchor": "institutional_home_buying",
+   "positions": 3,
+   "recorded": 7,
+   "summary": "Whether large investors (private equity, hedge funds, other institutional buyers) should be allowed to buy up single-family homes, or be limited, taxed or banned from doing so (including closing the carried-interest loophole as a means).",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "institutional_home_buying"
+   ]
+  },
+  {
+   "slug": "church-migrant-resettlement",
+   "title": "Churches' role in migrant resettlement",
+   "url": "issues/church-migrant-resettlement/",
+   "anchor": "church_migrant_resettlement",
+   "positions": 3,
+   "recorded": 3,
+   "summary": "Whether churches and religious charities (Catholic Charities, USCCB Migration and Refugee Services, World Relief and others) should resettle refugees and serve migrants, including under federal contracts, or should stop or be barred from doing so.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "church_migrant_resettlement"
+   ]
+  },
+  {
+   "slug": "public-immigration-legal-aid",
+   "title": "Public funding of legal help for immigrants",
+   "url": "issues/public-immigration-legal-aid/",
+   "anchor": "public_immigration_legal_aid",
+   "positions": 3,
+   "recorded": 44,
+   "summary": "Whether governments (federal, state, city, public libraries) should fund lawyers or legal clinics for immigrants, including people in removal proceedings or living in the country illegally (universal representation programs, legal-aid grants).",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "public_immigration_legal_aid"
+   ]
+  },
+  {
+   "slug": "franchise-scope",
+   "title": "Who should be allowed to vote",
+   "url": "issues/franchise-scope/",
+   "anchor": "franchise_scope",
+   "positions": 3,
+   "recorded": 9,
+   "summary": "",
+   "being_filled": false,
+   "group": "Democracy and elections",
+   "covers_axes": [
+    "franchise_scope"
+   ]
+  },
+  {
+   "slug": "welfare-benefit-conditions",
+   "title": "Conditions and penalties on means-tested benefits",
+   "url": "issues/welfare-benefit-conditions/",
+   "anchor": "welfare_benefit_conditions",
+   "positions": 3,
+   "recorded": 39,
+   "summary": "Whether means-tested benefits such as SNAP (food stamps) and Medicaid should carry behavior, work, health or eligibility conditions and penalties, or be kept broad and unconditional (separate from entitlements, which covers Social Security and Medicare).",
+   "being_filled": false,
+   "group": "Economy and welfare",
+   "covers_axes": [
+    "welfare_benefit_conditions"
+   ]
+  },
+  {
+   "slug": "hate-speech-laws",
+   "title": "Hate speech rules and laws",
+   "url": "issues/hate-speech-laws/",
+   "anchor": "hate_speech_laws",
+   "positions": 3,
+   "recorded": 10,
+   "summary": "Whether 'hate speech' should be restricted by law, campus rules or government action, or whether such speech is protected (in the U.S., by the First Amendment).",
+   "being_filled": false,
+   "group": "Speech",
+   "covers_axes": [
+    "hate_speech_laws"
+   ]
+  },
+  {
+   "slug": "youth-status-offense-detention",
+   "title": "Jailing children for status offenses",
+   "url": "issues/youth-status-offense-detention/",
+   "anchor": "youth_status_offense_detention",
+   "positions": 3,
+   "recorded": 4,
+   "summary": "Whether minors may be detained for status offenses (skipping school, breaking curfew, running away), as under the valid-court-order exception, or whether such detention should be banned (e.g., the Prohibiting Detention of Youth Status Offenders Act).",
+   "being_filled": false,
+   "group": "Criminal justice",
+   "covers_axes": [
+    "youth_status_offense_detention"
+   ]
+  },
+  {
+   "slug": "assault-weapons-ban",
+   "title": "Bans on semi-automatic rifles ('assault weapons' bans)",
+   "url": "issues/assault-weapons-ban/",
+   "anchor": "assault_weapons_ban",
+   "positions": 3,
+   "recorded": 249,
+   "summary": "Whether governments may ban semi-automatic rifles such as the AR-15 and similar 'assault weapons' (the other gun axes cover red-flag laws, suppressors and national carry).",
+   "being_filled": false,
+   "group": "Guns",
+   "covers_axes": [
+    "assault_weapons_ban"
+   ]
+  },
+  {
+   "slug": "congress-stock-trading-ban",
+   "title": "Ban on stock trading by members of Congress",
+   "url": "issues/congress-stock-trading-ban/",
+   "anchor": "congress_stock_trading_ban",
+   "positions": 3,
+   "recorded": 314,
+   "summary": "Whether sitting members of Congress (and, in some bills, the president and vice president) should be barred from trading individual stocks.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "congress_stock_trading_ban"
+   ]
+  },
+  {
+   "slug": "civil-asset-forfeiture",
+   "title": "Civil asset forfeiture",
+   "url": "issues/civil-asset-forfeiture/",
+   "anchor": "civil_asset_forfeiture",
+   "positions": 3,
+   "recorded": 15,
+   "summary": "Whether governments should be able to seize property tied to alleged offenses without a criminal conviction of the owner.",
+   "being_filled": false,
+   "group": "Law and policing",
+   "covers_axes": [
+    "civil_asset_forfeiture"
+   ]
+  },
+  {
+   "slug": "pref2028",
+   "title": "2028 Republican / right-wing presidential preference",
+   "url": "issues/pref2028/",
+   "anchor": "pref2028",
+   "positions": 7,
+   "recorded": 24,
+   "summary": "Whom a person says (in their own words) they want as the 2028 presidential candidate of the right: Vance, Rubio, Miller, Massie, Fishback, or another named person.",
+   "being_filled": false,
+   "group": "Elections",
+   "covers_axes": [
+    "pref2028"
+   ]
+  },
+  {
+   "slug": "remittance-tax",
+   "title": "Taxes or limits on remittances sent abroad",
+   "url": "issues/remittance-tax/",
+   "anchor": "remittance_tax",
+   "positions": 3,
+   "recorded": 15,
+   "summary": "Whether the government should tax, restrict or block money transfers that immigrants (legal or illegal) send to other countries, including debanking people in the country illegally and their employers.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "remittance_tax"
+   ]
+  },
+  {
+   "slug": "trans-athletes-womens-sports",
+   "title": "Male-born athletes in women's and girls' sports",
+   "url": "issues/trans-athletes-womens-sports/",
+   "anchor": "trans_athletes_womens_sports",
+   "positions": 3,
+   "recorded": 277,
+   "summary": "Whether athletes who were born male and identify as female should be allowed to compete in women's and girls' sports (school, college, professional), including state bans and court rulings on them.",
+   "being_filled": false,
+   "group": "Sex and gender",
+   "covers_axes": [
+    "trans_athletes_womens_sports"
+   ]
+  },
+  {
+   "slug": "epstein-files-release",
+   "title": "Public release of the federal Epstein files",
+   "url": "issues/epstein-files-release/",
+   "anchor": "epstein_files_release",
+   "positions": 3,
+   "recorded": 456,
+   "summary": "Whether the federal government should publicly release its investigative files on Jeffrey Epstein and his associates (including the Epstein Files Transparency Act and its follow-ups), and how much should be withheld.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "epstein_files_release"
+   ]
+  },
+  {
+   "slug": "wealth-inequality-focus",
+   "title": "Treating wealth inequality as a policy problem",
+   "url": "issues/wealth-inequality-focus/",
+   "anchor": "wealth_inequality_focus",
+   "positions": 3,
+   "recorded": 18,
+   "summary": "Whether wealth inequality, and the gap young adults face in marrying and owning a home, should be treated as a problem for government and party policy to address, or whether focusing on it is redistribution that conservatives or free-market supporters should reject.",
+   "being_filled": false,
+   "group": "Economy",
+   "covers_axes": [
+    "wealth_inequality_focus"
+   ]
+  },
+  {
+   "slug": "mosques-us",
+   "title": "Mosques and Islamic centers in the United States",
+   "url": "issues/mosques-us/",
+   "anchor": "mosques_us",
+   "positions": 3,
+   "recorded": 6,
+   "summary": "Whether mosques and Islamic centers should be built and operate in the United States like other houses of worship, or be stopped or barred.",
+   "being_filled": false,
+   "group": "Religion and state",
+   "covers_axes": [
+    "mosques_us"
+   ]
+  },
+  {
+   "slug": "fisa-702",
+   "title": "FISA Section 702 surveillance",
+   "url": "issues/fisa-702/",
+   "anchor": "fisa_702",
+   "positions": 3,
+   "recorded": 9,
+   "summary": "Whether Section 702 of the Foreign Intelligence Surveillance Act, which allows warrantless collection of communications of foreigners abroad and lets agencies query the collected data for Americans, should be reauthorized, extended or reformed (for example with a warrant requirement for queries of Americans' data).",
+   "being_filled": false,
+   "group": "Law and order",
+   "covers_axes": [
+    "fisa_702"
+   ]
+  },
+  {
+   "slug": "census-noncitizens",
+   "title": "Counting non-citizens and unauthorized immigrants in the census",
+   "url": "issues/census-noncitizens/",
+   "anchor": "census_noncitizens",
+   "positions": 3,
+   "recorded": 177,
+   "summary": "Whether unauthorized immigrants and other non-citizens should be counted in the U.S.",
+   "being_filled": false,
+   "group": "Elections and government",
+   "covers_axes": [
+    "census_noncitizens"
+   ]
+  },
+  {
+   "slug": "military-draft",
+   "title": "Military draft and draft registration",
+   "url": "issues/military-draft/",
+   "anchor": "military_draft",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Whether the United States should keep, automate or expand military conscription and Selective Service registration, or end the draft.",
+   "being_filled": false,
+   "group": "Foreign policy and defense",
+   "covers_axes": [
+    "military_draft"
+   ]
+  },
+  {
+   "slug": "foreign-born-judges",
+   "title": "Foreign-born federal judges",
+   "url": "issues/foreign-born-judges/",
+   "anchor": "foreign_born_judges",
+   "positions": 3,
+   "recorded": 2,
+   "summary": "Whether people born outside the United States should be barred from serving as federal judges, raised on 2026-12-23 after a Massachusetts judge born in South Korea stayed the Somali refugee removal policy.",
+   "being_filled": false,
+   "group": "Government",
+   "covers_axes": [
+    "foreign_born_judges"
+   ]
+  },
+  {
+   "slug": "citizenship-on-ids",
+   "title": "Citizenship status on state IDs",
+   "url": "issues/citizenship-on-ids/",
+   "anchor": "citizenship_on_ids",
+   "positions": 3,
+   "recorded": 1,
+   "summary": "Whether driver's licenses, permits and state ID cards should show whether the holder is a U.S.",
+   "being_filled": false,
+   "group": "Immigration",
+   "covers_axes": [
+    "citizenship_on_ids"
+   ]
+  },
+  {
+   "slug": "cuba-military-action",
+   "title": "U.S. military action against Cuba",
+   "url": "issues/cuba-military-action/",
+   "anchor": "cuba_military_action",
+   "positions": 3,
+   "recorded": 50,
+   "summary": "Whether the United States should use military force against Cuba, including the U.S.",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "cuba_military_action"
+   ]
+  },
+  {
+   "slug": "mexico-cartel-military-action",
+   "title": "U.S. military action against Mexican cartels",
+   "url": "issues/mexico-cartel-military-action/",
+   "anchor": "mexico_cartel_military_action",
+   "positions": 3,
+   "recorded": 3,
+   "summary": "Whether the United States should carry out military operations against drug cartels in Mexico.",
+   "being_filled": false,
+   "group": "Foreign policy",
+   "covers_axes": [
+    "mexico_cartel_military_action"
+   ]
+  },
+  {
+   "slug": "trump-impeachment-2026",
+   "title": "Impeaching President Trump in the incoming Congress",
+   "url": "issues/trump-impeachment-2026/",
+   "anchor": "trump_impeachment_2026",
+   "positions": 3,
+   "recorded": 6,
+   "summary": "Whether the Congress taking office in January 2027 should impeach Donald Trump.",
+   "being_filled": false,
+   "group": "Government",
+   "covers_axes": [
+    "trump_impeachment_2026"
+   ]
+  }
+ ]
+}
